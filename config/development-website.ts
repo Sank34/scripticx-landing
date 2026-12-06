@@ -10,7 +10,7 @@ export const developmentWebsite = {
     work: "See our work",
     contactHeading: "Tell us about your website",
     contactDescription:
-      "Tell us what you sell or offer, what visitors should be able to do and when you’d like to launch. The first call is free.",
+      "Tell us what your business needs and when you’d like to launch. We can meet online or visit your business in Brăila. The first discussion is free.",
     questionsHeading: "Cost, timing and support",
     questions: [
       {
@@ -46,7 +46,7 @@ export const developmentWebsite = {
     work: "Vezi proiectele",
     contactHeading: "Spune-ne ce site vrei să faci",
     contactDescription:
-      "Povestește-ne ce oferi, ce vrei să poată face vizitatorii pe site și când ai vrea să îl lansezi. Prima discuție este gratuită.",
+      "Spune-ne ce vrei să facă site-ul și când ai vrea să îl lansezi. Putem discuta online sau veni la sediul firmei tale din Brăila. Prima discuție este gratuită.",
     questionsHeading: "Cost, termen și mentenanță",
     questions: [
       {
