@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { DevelopmentDetails } from "@/components/marketing/DevelopmentDetails";
 import { DevelopmentWork } from "@/components/marketing/DevelopmentWork";
+import { developmentWebsite } from "@/config/development-website";
 import { DivisionApproach } from "@/components/marketing/DivisionApproach";
 import { EducationDetails } from "@/components/marketing/EducationDetails";
 import { PlatformHeroVisual } from "@/components/marketing/PlatformHeroVisual";
@@ -36,10 +37,10 @@ const divisionMetadata = {
     },
   },
   development: {
-    title: { en: "Software Development", ro: "Dezvoltare software" },
+    title: { en: developmentWebsite.en.title, ro: developmentWebsite.ro.title },
     description: {
-      en: "Product strategy, UX design and modern web engineering for clear, reliable digital products.",
-      ro: "Strategie de produs, design UX și inginerie web modernă pentru produse digitale clare și fiabile.",
+      en: developmentWebsite.en.description,
+      ro: developmentWebsite.ro.description,
     },
   },
   platform: {

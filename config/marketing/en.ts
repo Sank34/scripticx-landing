@@ -28,11 +28,11 @@ export const marketingContent = {
       {
         key: "development",
         number: "02",
-        title: "Development",
+        title: "Web design for businesses",
         description:
-          "You bring the idea. We bring product thinking, design and code—plus honest updates while we build it.",
+          "We build business websites and online stores for companies in Brăila, Romania.",
         href: "/development",
-        action: "Build something with us",
+        action: "See web design services",
       },
       {
         key: "platform",

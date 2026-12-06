@@ -9,7 +9,7 @@ export const developmentClientProjects: Record<SiteLocale, DevelopmentContent["w
       domain: "uniqueprintpro.ro",
       category: "Custom print storefront",
       year: "2026",
-      description: "A personalised product catalogue with product configuration, artwork uploads and an order dashboard for the print workshop.",
+      description: "An online catalogue for a print workshop in Brăila, with product configuration, artwork uploads and an order dashboard.",
       overview: "UniquePrint Pro connects product selection with the workshop's order workflow. Individuals and businesses can configure products, attach artwork and instructions to each item, and submit their order for review.",
       capabilities: [
         { title: "Configure each product", description: "Product-specific options cover formats, materials, quantities and personalisation details." },
@@ -65,7 +65,7 @@ export const developmentClientProjects: Record<SiteLocale, DevelopmentContent["w
       domain: "uniqueprintpro.ro",
       category: "Magazin de produse personalizate",
       year: "2026",
-      description: "Catalog de produse personalizate cu configuratoare, încărcare de grafică și dashboard pentru gestionarea comenzilor în atelier.",
+      description: "Catalog online pentru un atelier de print din Brăila, cu configuratoare de produse, încărcare de grafică și panou de comenzi.",
       overview: "UniquePrint Pro conectează alegerea produselor cu procesarea comenzilor în atelier. Persoanele fizice și firmele configurează produsele, atașează grafica și indicațiile fiecărui articol și trimit comanda pentru verificare.",
       capabilities: [
         { title: "Configurare per produs", description: "Opțiunile specifice fiecărui produs includ formate, materiale, cantități și detalii de personalizare." },

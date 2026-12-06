@@ -1,0 +1,74 @@
+export const developmentWebsite = {
+  en: {
+    title: "Web design in Brăila, Romania",
+    description:
+      "ScripticX designs and builds business websites and online stores for companies in Brăila. See our work and request a quote.",
+    heading: "Websites for businesses in Brăila",
+    intro:
+      "We design and build business websites, online stores and redesigns. Tell us what your business needs and we’ll put together a quote.",
+    quote: "Request a quote",
+    work: "See our work",
+    contactHeading: "Tell us about your website",
+    contactDescription:
+      "Tell us what your business needs and when you’d like to launch. We can meet online or visit your business in Brăila. The first discussion is free.",
+    questionsHeading: "Cost, timing and support",
+    questions: [
+      {
+        question: "How much does a business website cost?",
+        answer:
+          "The price depends on the number of pages, the content you already have and the features you need, such as a contact form, product catalogue or online payments. After a free introductory call, we send a written quote with the scope and price.",
+      },
+      {
+        question: "How long does it take to launch?",
+        answer:
+          "We agree on the timeline in the quote. It depends on how much content is ready, the features we’re building and how quickly we can review the design together.",
+      },
+      {
+        question: "What does the quote include?",
+        answer:
+          "We list the pages, features, mobile design, testing and launch work included in the project. We also agree who provides texts and photos and who manages the domain and hosting.",
+      },
+      {
+        question: "Can you help after launch?",
+        answer:
+          "Yes. We can agree on ongoing support for updates, maintenance and improvements once the site is live.",
+      },
+    ],
+  },
+  ro: {
+    title: "Creare site web în Brăila",
+    description:
+      "ScripticX creează site-uri de prezentare și magazine online pentru firme din Brăila. Vezi proiectele noastre și cere o ofertă pentru site-ul tău.",
+    heading: "Site-uri web pentru firme din Brăila",
+    intro:
+      "Facem site-uri de prezentare, magazine online și redesign pentru site-uri existente. Spune-ne ce vrei să facă site-ul pentru afacerea ta și îți trimitem o ofertă.",
+    quote: "Cere o ofertă",
+    work: "Vezi proiectele",
+    contactHeading: "Spune-ne ce site vrei să faci",
+    contactDescription:
+      "Spune-ne ce vrei să facă site-ul și când ai vrea să îl lansezi. Putem discuta online sau veni la sediul firmei tale din Brăila. Prima discuție este gratuită.",
+    questionsHeading: "Cost, termen și mentenanță",
+    questions: [
+      {
+        question: "Cât costă un site de prezentare?",
+        answer:
+          "Prețul depinde de numărul de pagini, de materialele pe care le ai deja și de funcțiile de care ai nevoie, cum ar fi un formular de contact, un catalog sau plăți online. După o discuție gratuită, îți trimitem în scris oferta și prețul.",
+      },
+      {
+        question: "În cât timp putem lansa site-ul?",
+        answer:
+          "Stabilim termenul în ofertă. Contează cât conținut ai pregătit, ce funcții construim și cât de repede putem revizui împreună designul.",
+      },
+      {
+        question: "Ce include oferta?",
+        answer:
+          "Trecem în ofertă paginile, funcțiile, designul pentru mobil, testarea și lansarea. Stabilim și cine pregătește textele și fotografiile și cine se ocupă de domeniu și găzduire.",
+      },
+      {
+        question: "Vă ocupați de site și după lansare?",
+        answer:
+          "Da. Putem stabili separat un plan de suport pentru actualizări, mentenanță și îmbunătățiri după lansare.",
+      },
+    ],
+  },
+} as const;

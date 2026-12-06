@@ -108,7 +108,7 @@ export default function ParallaxHero() {
   return (
     <section
       ref={target}
-      className="relative isolate overflow-hidden border-b lg:min-h-[89rem]"
+      className="relative isolate overflow-hidden border-b"
     >
       <div
         className="pointer-events-none absolute inset-0 -z-20 [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,.9)_28%,rgba(0,0,0,.45)_56%,transparent_86%)]"
@@ -119,7 +119,7 @@ export default function ParallaxHero() {
 
       <motion.div
         style={{ opacity: introOpacity }}
-        className="relative z-20 mx-auto max-w-5xl px-4 pt-20 text-center sm:px-6 sm:pt-24 lg:px-8 lg:pt-28"
+        className="relative z-20 mx-auto max-w-5xl px-4 pt-22 text-center sm:px-6 sm:pt-24 lg:px-8"
       >
         <motion.p
           initial={{ opacity: 0, y: 14 }}
@@ -133,7 +133,7 @@ export default function ParallaxHero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-6 max-w-5xl text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-7xl lg:text-[6rem]"
+          className="mt-4 text-balance text-[clamp(2rem,4.8vw,4rem)] font-semibold leading-[1.04] tracking-[-0.055em] sm:mt-5"
         >
           {content.title}{" "}
           <span className="sx-gradient-text">{content.accent}</span>
@@ -142,7 +142,7 @@ export default function ParallaxHero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-7 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg"
+          className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:mt-5 sm:text-lg"
         >
           {content.description}
         </motion.p>
@@ -150,7 +150,7 @@ export default function ParallaxHero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.28, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"
+          className="mt-6 flex flex-col justify-center gap-3 sm:flex-row"
         >
           <Button size="lg" asChild>
             <Link href="#company">
@@ -167,7 +167,7 @@ export default function ParallaxHero() {
         </motion.div>
       </motion.div>
 
-      <div ref={collage} className="relative z-10 mx-auto mt-10 max-w-2xl px-3 pb-12 sm:mt-12 sm:px-6 sm:pb-16 lg:absolute lg:inset-x-0 lg:top-[42rem] lg:mt-0 lg:h-[51rem] lg:max-w-[100rem] lg:p-0">
+      <div ref={collage} className="relative z-10 mx-auto mt-7 max-w-2xl px-3 pb-12 sm:mt-8 sm:px-6 sm:pb-16 lg:h-[51rem] lg:max-w-[100rem] lg:p-0">
         {/* Mount draggable photos only after the desktop layout can be measured. */}
         {desktopLayout ? photos.map((photo) => (
           <FloatingPhoto
@@ -195,7 +195,7 @@ export default function ParallaxHero() {
             preload
             unoptimized
             sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1023px) 624px, 66vw"
-            className="pt-5 h-auto w-full drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] lg:drop-shadow-[0_36px_50px_rgba(15,23,42,0.2)]"
+            className="h-auto w-full drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] lg:drop-shadow-[0_36px_50px_rgba(15,23,42,0.2)]"
           />
         </motion.div>
 

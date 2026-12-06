@@ -1,4 +1,5 @@
 import { developmentContent } from "@/config/development";
+import { developmentWebsite } from "@/config/development-website";
 import { divisionContent } from "@/config/divisions";
 import type { SiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
@@ -58,6 +59,27 @@ const brailaAddress = {
   addressLocality: organization.locality,
   addressCountry: organization.countryCode,
 } as const;
+
+export function webDesignStructuredData(locale: SiteLocale) {
+  const url = pageUrl("/development", locale);
+  const content = developmentWebsite[locale];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#web-design`,
+    name: content.title,
+    description: content.description,
+    url,
+    mainEntityOfPage: url,
+    provider: { "@id": organizationId },
+    areaServed: {
+      "@type": "City",
+      name: organization.locality,
+      containedInPlace: { "@type": "Country", name: organization.countryName[locale] },
+    },
+  };
+}
 
 function service(
   name: string,
