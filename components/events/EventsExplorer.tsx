@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
+import Link from "@/components/LocalizedLink";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EventCard } from "./EventCard";
@@ -146,10 +147,10 @@ export function EventsExplorer({
                     {content.emptyDescription}
                   </p>
                   <Button variant="secondary" className="mt-7" asChild>
-                    <a href={links.contact}>
+                    <Link href={links.contact}>
                       {content.emptyAction}
                       <ArrowRight />
-                    </a>
+                    </Link>
                   </Button>
                 </div>
               </div>

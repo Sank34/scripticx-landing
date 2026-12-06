@@ -6,6 +6,7 @@ export const navigationItems = [
   { href: "/partners", key: "partners" },
   { href: "/knowledge", key: "resources" },
   { href: "/blog", key: "blog" },
+  { href: "/contact", key: "contact" },
 ] as const;
 
 export const footerGroups = [

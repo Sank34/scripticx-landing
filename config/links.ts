@@ -1,9 +1,12 @@
 const platformUrl = "https://platform.scripticx.org";
+const contact = "/contact";
 
 export const links = {
   platform: platformUrl,
-  contact: `${platformUrl}/contact`,
-  developmentContact: (locale: "ro" | "en") => `${platformUrl}/contact?source=development&lang=${locale}`,
+  contact,
+  developmentContact: `${contact}?source=development`,
+  platformContact: `${platformUrl}/contact`,
+  contactApi: process.env.NEXT_PUBLIC_CONTACT_API_URL || `${platformUrl}/api/contact`,
   login: `${platformUrl}/login`,
   examples: `${platformUrl}/examples`,
   roadmap: `${platformUrl}/roadmap`,

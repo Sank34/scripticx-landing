@@ -69,6 +69,12 @@ npm run dev
 
 Create `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; the app starts at `http://localhost:3000`.
 
+### Landing contact form
+
+The form submits to the ScripticX platform's `/api/contact` endpoint. For local testing, run the platform on a separate port, then set `NEXT_PUBLIC_CONTACT_API_URL=http://localhost:3039/api/contact` in the landing's `.env.local`. The platform allows the landing dev server at `http://localhost:3000`.
+
+Apply the contact-topic migrations and release the platform API before deploying the landing contact page.
+
 ## Tech stack
 
 ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white)

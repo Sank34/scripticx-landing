@@ -24,7 +24,7 @@ export function DevelopmentHero({ locale }: { locale: SiteLocale }) {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild className="min-h-11 px-5">
-              <Link href={links.developmentContact(locale)}>{content.quote}</Link>
+              <Link href={links.developmentContact}>{content.quote}</Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11 px-5">
               <Link href="#work">

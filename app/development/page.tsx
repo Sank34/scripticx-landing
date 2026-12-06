@@ -48,7 +48,7 @@ export default async function DevelopmentPage() {
             {content.contactDescription}
           </p>
           <Button asChild className="mt-7 min-h-11 px-5">
-            <Link href={links.developmentContact(locale)}>{content.quote}</Link>
+            <Link href={links.developmentContact}>{content.quote}</Link>
           </Button>
         </section>
       </main>

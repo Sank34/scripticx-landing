@@ -231,7 +231,7 @@ export default async function KnowledgePage() {
             </p>
           </div>
           <Button asChild>
-            <a href={links.contact}>
+            <a href={links.platformContact}>
               {isRomanian ? "Contactează suportul" : "Contact support"}
               <ArrowRight />
             </a>
