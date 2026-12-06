@@ -47,15 +47,16 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
     },
     work: {
       eyebrow: "Portfolio",
-      title: "Selected work. Built with purpose.",
+      title: "Websites we built",
       description:
-        "Explore our work in product design and software development, from the initial idea to the finished experience.",
+        "Open a project to see what the client needed and what we built.",
       openLabel: "View project",
       showcaseEyebrow: "Product showcase",
       scopeLabel: "What we built",
       techStackLabel: "Tech stack",
       visitLabel: "Visit project",
       items: [
+        ...developmentClientProjects.en,
         {
           key: "platform",
           name: "ScripticX Platform",
@@ -99,7 +100,6 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
           ],
           cover: "/scripticx-mac-mockup-new.png",
         },
-        ...developmentClientProjects.en,
       ],
     },
     process: {
@@ -272,15 +272,16 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
     },
     work: {
       eyebrow: "Portofoliu",
-      title: "Proiecte alese. Construite cu un scop.",
+      title: "Site-uri pe care le-am construit",
       description:
-        "Descoperă munca noastră în design de produs și dezvoltare software, de la ideea inițială până la experiența finală.",
+        "Deschide un proiect ca să vezi ce avea nevoie clientul și ce am construit.",
       openLabel: "Vezi proiectul",
       showcaseEyebrow: "Prezentare de produs",
       scopeLabel: "Ce am construit",
       techStackLabel: "Tech stack",
       visitLabel: "Vizitează proiectul",
       items: [
+        ...developmentClientProjects.ro,
         {
           key: "platform",
           name: "Platforma ScripticX",
@@ -324,7 +325,6 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
           ],
           cover: "/scripticx-mac-mockup-new.png",
         },
-        ...developmentClientProjects.ro,
       ],
     },
     process: {

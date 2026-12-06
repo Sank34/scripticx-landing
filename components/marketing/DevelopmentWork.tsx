@@ -31,9 +31,10 @@ export function DevelopmentWork({ locale }: { locale: SiteLocale }) {
               <Dialog>
                 <DialogTrigger asChild>
                   <button
+                    id={`project-${project.key}`}
                     type="button"
                     aria-label={`${content.openLabel}: ${project.name}`}
-                    className={`group grid h-full w-full min-w-0 overflow-hidden border-y bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${multipleProjects ? "grid-rows-[auto_1fr]" : "lg:grid-cols-[1.28fr_.72fr]"}`}
+                    className={`group grid h-full w-full min-w-0 scroll-mt-20 overflow-hidden border-y bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${multipleProjects ? "grid-rows-[auto_1fr]" : "lg:grid-cols-[1.28fr_.72fr]"}`}
                   >
                     <span className="relative block aspect-[16/10] w-full overflow-hidden bg-muted/40">
                       {project.cover ? (

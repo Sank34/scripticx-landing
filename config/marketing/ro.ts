@@ -28,11 +28,11 @@ export const marketingContent = {
       {
         key: "development",
         number: "02",
-        title: "Development",
+        title: "Web design pentru firme",
         description:
-          "Tu vii cu ideea. Noi venim cu gândirea de produs, designul și codul—plus update-uri sincere pe tot parcursul.",
+          "Creăm site-uri de prezentare și magazine online pentru firme din Brăila.",
         href: "/development",
-        action: "Construiește ceva cu noi",
+        action: "Vezi serviciile de web design",
       },
       {
         key: "platform",

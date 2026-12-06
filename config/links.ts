@@ -3,6 +3,7 @@ const platformUrl = "https://platform.scripticx.org";
 export const links = {
   platform: platformUrl,
   contact: `${platformUrl}/contact`,
+  developmentContact: (locale: "ro" | "en") => `${platformUrl}/contact?source=development&lang=${locale}`,
   login: `${platformUrl}/login`,
   examples: `${platformUrl}/examples`,
   roadmap: `${platformUrl}/roadmap`,
