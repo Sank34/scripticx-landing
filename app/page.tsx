@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import StudioAlbum from "@/components/marketing/StudioAlbum";
+import { BracketWaveField } from "@/components/events/BracketWaveField";
+import { ConstellationField } from "@/components/marketing/ConstellationField";
+import MiniScriptDemo from "@/components/marketing/MiniScriptDemo";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
@@ -22,7 +25,9 @@ const home = {
     lessons: "Începem cu ce știi deja. La cursuri lucrăm individual sau în grup, de la bazele programării până la algoritmi de concurs și machine learning.",
     workshop: "La atelierele gratuite din Brăila, uneori codul prinde roți. Dacă robotul o ia la stânga în loc de dreapta, avem de unde începe.",
     workshops: "Vezi evenimentele",
-    practice: "Pentru acasă",
+    practice: "Câți pași până la șoricel?",
+    demo: "Schimbă numărul din bucla WHILE și apasă „Rulează”. Cu „Pas” vezi ce face fiecare linie în MiniScript+, limbajul nostru de pe platforma ScripticX.",
+    editor: "Deschide editorul ScripticX",
     platform: "Lecții și probleme pe platformă",
     video: "Lecții pe YouTube",
     projects: "Proiecte pentru clienți",
@@ -45,7 +50,9 @@ const home = {
     lessons: "We start with what you already know. Learn one-on-one or in a group, from programming basics to competition algorithms and machine learning.",
     workshop: "At our free workshops in Brăila, code sometimes grows wheels. If the robot turns left instead of right, we’ve got our first bug to fix.",
     workshops: "Browse events",
-    practice: "Practice at home",
+    practice: "How far away is the mouse?",
+    demo: "Change the number in the WHILE loop and hit Run. Use Step to follow each line of MiniScript+, the language we built for the ScripticX platform.",
+    editor: "Open the ScripticX editor",
     platform: "Lessons and problems on our platform",
     video: "Lessons on YouTube",
     projects: "Client projects",
@@ -82,6 +89,7 @@ export default async function Page() {
     <>
       <main className="sx-brand pt-16">
         <section className="studio-intro">
+          <div className="studio-wave"><BracketWaveField theme="light" animateOnce /></div>
           <div className={container + " grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.12fr_1fr] lg:gap-6 lg:py-24"}>
           <div className="relative z-10 text-center lg:text-left">
             <h1 className="text-[min(9vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">
@@ -104,7 +112,10 @@ export default async function Page() {
         </section>
 
         <section id="work" className="studio-work sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
-          <div className={container}>
+          <div className="studio-projects pointer-events-none absolute inset-0 overflow-hidden opacity-65">
+            <ConstellationField prominent />
+          </div>
+          <div className={container + " relative"}>
             <div className="flex flex-wrap items-center justify-between gap-5">
               <h2 className={heading}>{copy.projects}</h2>
               <Button asChild size="lg" className={action}>
@@ -116,7 +127,7 @@ export default async function Page() {
                 <Link key={project.key} href={`/development#project-${project.key}`} className="group">
                   <div className="relative aspect-[1.45] overflow-hidden rounded-xl border-4 border-white">
                     {project.cover && <Image src={project.cover} fill sizes="(min-width: 768px) 32vw, 100vw" alt=""
-                      className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />}
+                      className="object-cover object-top motion-safe:transition-[object-position] motion-safe:duration-[1800ms] motion-safe:group-hover:object-bottom motion-safe:group-focus-visible:object-bottom" />}
                   </div>
                   <h3 className="mt-5 text-2xl font-semibold tracking-tight group-hover:underline">{project.name}</h3>
                   <p className="mt-2 max-w-md leading-6 text-muted-foreground">{project.description}</p>
@@ -148,10 +159,20 @@ export default async function Page() {
               className="absolute -bottom-[10%] -left-[5%] w-[16%] -rotate-6" />
             </div>
           </div>
-          <div className="mt-8 flex flex-col items-start gap-x-8 rounded-2xl bg-secondary px-6 py-5 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14 lg:px-9">
-            <h3 className="mr-auto text-xl font-semibold tracking-tight">{copy.practice}</h3>
-            <Link href="/platform" className={textLink}>{copy.platform}</Link>
-            <Link href={links.youtube} className={textLink}>{copy.video}</Link>
+          <div id="demo" className="relative mt-14 grid items-center gap-8 overflow-hidden rounded-3xl bg-secondary p-4 sm:p-9 lg:mt-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-14 lg:p-14">
+            <div className="sx-dot-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
+            <div className="relative">
+              <h3 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">{copy.practice}</h3>
+              <p className="mt-4 max-w-md leading-7 text-muted-foreground">{copy.demo}</p>
+              <Button asChild size="lg" className="mt-6 min-h-12 max-w-full rounded-xl px-4 font-semibold whitespace-normal">
+                <Link href={links.editor}>{copy.editor}</Link>
+              </Button>
+              <div className="mt-3 flex flex-wrap gap-x-5 text-sm">
+                <Link href="/platform" className={textLink}>{copy.platform}</Link>
+                <Link href={links.youtube} className={textLink}>{copy.video}</Link>
+              </div>
+            </div>
+            <MiniScriptDemo romanian={locale === "ro"} />
           </div>
         </section>
 

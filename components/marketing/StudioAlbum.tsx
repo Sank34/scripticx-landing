@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
 
@@ -15,6 +16,7 @@ type Frame = {
 export default function StudioAlbum({ frames, romanian }: { frames: Frame[]; romanian: boolean }) {
   const [index, setIndex] = useState(0);
   const current = frames[index];
+  const reduced = useReducedMotion();
 
   function turn(step: number) {
     setIndex(value => (value + step + frames.length) % frames.length);
@@ -22,7 +24,11 @@ export default function StudioAlbum({ frames, romanian }: { frames: Frame[]; rom
 
   return (
     <div className="studio-album relative mx-auto w-[86%] max-w-[34rem]">
-      <div className="studio-print relative rotate-3 bg-white p-[2.4%] text-foreground">
+      <motion.div
+        className="studio-print relative rotate-3 bg-white p-[2.4%] text-foreground"
+        whileHover={reduced ? undefined : { rotate: -2, y: -5 }}
+        transition={{ type: "spring", stiffness: 180, damping: 20 }}
+      >
         <Link href={current.href} className="group block">
           <div className="relative aspect-[1.4] overflow-hidden bg-muted">
             {frames.map((frame, position) => (
@@ -39,7 +45,7 @@ export default function StudioAlbum({ frames, romanian }: { frames: Frame[]; rom
         </Link>
         <Image src="/brand/mascota-robotel.png" width={1355} height={1212} alt=""
           className="pointer-events-none absolute -right-[10%] -bottom-[11%] w-[33%] -rotate-12 drop-shadow-sm" />
-      </div>
+      </motion.div>
       <div className="mt-8 flex items-center justify-center gap-4">
         <Button size="icon" variant="outline" aria-label={romanian ? "Imaginea anterioară" : "Previous image"}
           className="size-11 cursor-pointer rounded-full border-input bg-transparent" onClick={() => turn(-1)}>

@@ -75,8 +75,10 @@ function drawGlyph(
 
 export function BracketWaveField({
   theme = "dark",
+  animateOnce = false,
 }: {
   theme?: "light" | "dark";
+  animateOnce?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -189,7 +191,9 @@ export function BracketWaveField({
         draw(timestamp);
         lastFrame = timestamp;
       }
-      frame = window.requestAnimationFrame(animate);
+      if (!animateOnce || timestamp - startedAt < 4000) {
+        frame = window.requestAnimationFrame(animate);
+      }
     };
 
     const observer = new ResizeObserver(() => {
@@ -206,7 +210,7 @@ export function BracketWaveField({
       observer.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [theme]);
+  }, [theme, animateOnce]);
 
   return (
     <div

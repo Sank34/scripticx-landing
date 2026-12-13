@@ -104,13 +104,13 @@
 
 @layer base {
   .sx-brand {
-    --paper: #fff9e9;
-    --marker: #ffcd58;
-    --leaf: #b6ef9e;
-    --foreground: #142d22;
+    --paper: #f5faf7;
+    --marker: #6ee7b7;
+    --leaf: #91efc9;
+    --foreground: #111f1c;
     --primary: var(--foreground);
     --primary-foreground: #fff;
-    --secondary: #f0f8ee;
+    --secondary: #e9f7f1;
     --secondary-foreground: var(--foreground);
     --muted: #e2f0e2;
     --muted-foreground: #43584b;
@@ -121,7 +121,7 @@
   }
 
   .sx-brand-inverse {
-    --background: #142d22;
+    --background: #101716;
     --foreground: #fff;
     --muted-foreground: #d3e2d7;
     --primary: var(--leaf);
@@ -132,8 +132,36 @@
 }
 
 .studio-intro {
+  position: relative;
   background: var(--paper);
   overflow: clip;
+}
+
+.studio-wave {
+  position: absolute;
+  opacity: 0.63;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 52% 42% at 29% 48%, transparent 42%, black 100%);
+}
+
+@media (width < 64rem) {
+  .studio-wave {
+    mask-image: radial-gradient(ellipse 64% 32% at 50% 20%, transparent 48%, black 100%);
+  }
+}
+
+.studio-projects .sx-constellation-plane,
+.studio-projects .sx-constellation-dust,
+.studio-projects .sx-constellation-star,
+.studio-projects .sx-constellation-line {
+  animation: none;
+}
+
+.studio-track {
+  height: 7.5rem;
+  background-size: calc(100% / 9) 100%;
+  background-image: linear-gradient(to right, #96b5aa 1px, transparent 1px);
 }
 
 .studio-album::before {
