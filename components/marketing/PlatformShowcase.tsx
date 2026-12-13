@@ -30,10 +30,10 @@ function watchLayout(notify: () => void) {
   return () => media.removeEventListener("change", notify);
 }
 
-export default function PlatformShowcase({ locale }: { locale: SiteLocale }) {
+export default function PlatformShowcase({ locale, active }: { locale: SiteLocale; active: boolean }) {
   const ro = locale === "ro";
   const stage = useRef<HTMLDivElement>(null);
-  const visible = useInView(stage, { amount: .45 });
+  const visible = useInView(stage, { amount: .25, margin: "-64px 0px 0px 0px" });
   const reduced = useReducedMotion();
   const vertical = useSyncExternalStore(watchLayout, () => sidebarLayout().matches, () => false);
   const [collapsed, setCollapsed] = useState(false);
@@ -146,7 +146,7 @@ export default function PlatformShowcase({ locale }: { locale: SiteLocale }) {
               onClickCapture={interact} onKeyDownCapture={interact} onFocusCapture={interact}
               className="relative min-w-0 data-[state=inactive]:hidden">
               {(id === current.id || manual.includes(id)) && (
-                <Scene key={versions[id] ?? 0} locale={locale} playing={playing && visible && id === current.id}
+                <Scene key={versions[id] ?? 0} locale={locale} playing={active && playing && visible && id === current.id}
                   manual={manual.includes(id) || finished} nextTarget={nextTarget} onEnd={advance} />
               )}
             </TabsContent>

@@ -3,10 +3,8 @@ import { getLocale } from "next-intl/server";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
-import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { createDivisionPageMetadata } from "@/components/marketing/DivisionPage";
-import PlatformShowcase from "@/components/marketing/PlatformShowcase";
-import { StarField } from "@/components/marketing/StarField";
+import PlatformZoom from "@/components/marketing/PlatformZoom";
 import { action, container, heading, StudioNight, textLink } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { getSiteLocale } from "@/config/languages";
@@ -29,9 +27,8 @@ export default async function PlatformPage() {
   return (
     <>
       <main className="sx-brand overflow-x-clip pt-16">
-        <section className="platform-hero sx-brand-inverse relative bg-background text-foreground">
-          <StarField />
-          <div className={container + " relative grid items-center gap-12 pt-14 pb-20 sm:pt-16 sm:pb-24 lg:grid-cols-[.95fr_1.05fr] lg:gap-6 lg:pt-24 lg:pb-28"}>
+        <PlatformZoom locale={locale}
+          intro={
             <div className="text-center lg:text-left">
               <h1 className="flex items-center justify-center gap-[.13em] text-[min(9.1vw,4rem)] leading-none font-semibold tracking-[-.055em] lg:justify-start lg:text-[min(4.5vw,4rem)]">
                 <Image src="/logo-text.svg" alt="ScripticX" width={203} height={41} priority className="h-[1.09em] w-auto invert" />
@@ -50,20 +47,9 @@ export default async function PlatformPage() {
                 </a>
               </div>
             </div>
-            <div className="relative mx-auto w-full max-w-[43rem]">
-              <Image src="/scripticx-mac-mockup-new.png" width={3304} height={1999}
-                alt={ro ? "Panoul ScripticX cu provocarea zilei și progresul la probleme" : "ScripticX dashboard with the daily challenge and problem progress"}
-                priority sizes="(min-width: 1376px) 686px, (min-width: 1024px) 51vw, (min-width: 750px) 688px, 95vw"
-                className="h-auto w-full" />
-              <Image src="/brand/mascota-soricel.png" width={402} height={677} alt="" sizes="(min-width: 1024px) 100px, 15vw"
-                className="absolute -right-[1%] -bottom-[3%] h-auto w-[15%] -rotate-6" />
-            </div>
-          </div>
-        </section>
-        <section className="studio-intro" aria-labelledby="demo">
-          <div className="studio-wave opacity-30!" aria-hidden><BracketWaveField theme="light" animateOnce /></div>
-          <div className={container + " relative pt-12 pb-20 sm:pt-16 sm:pb-24"}>
-            <div className="mx-auto mb-7 flex max-w-[75rem] flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          }
+          caption={
+            <>
               <h2 id="demo" tabIndex={-1} className="text-balance text-[min(9.2vw,2.25rem)] leading-tight font-bold tracking-[-.05em] sm:text-5xl">
                 {ro ? "Încearcă fără cont" : "Try it without an account"}
               </h2>
@@ -71,10 +57,9 @@ export default async function PlatformPage() {
                 {ro ? "Urmărește cursorul sau apasă în editor și încearcă tu." :
                   "Follow the cursor or click in the editor to take over."}
               </p>
-            </div>
-            <PlatformShowcase locale={locale} />
-          </div>
-        </section>
+            </>
+          }
+        />
         <StudioNight id="practice">
           <div className="mx-auto grid max-w-[75rem] items-start gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
             <h2 className={heading}>{ro ? "Ce exersezi azi?" : "Time to practise"}</h2>
