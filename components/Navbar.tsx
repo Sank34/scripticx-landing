@@ -30,7 +30,7 @@ export default function Navbar() {
   return (
     <header className="sx-brand fixed inset-x-0 top-0 z-50 border-b bg-background">
       <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:px-8">
-        <BrandMark className="min-h-11 text-xl tracking-tight" />
+        <BrandMark className="studio-wordmark min-h-11 text-xl font-bold sm:text-2xl" />
 
         <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label={translate("ariaLabel")}>
           {navigationItems.map((item) => {
@@ -58,7 +58,7 @@ export default function Navbar() {
               <ArrowUpRight />
             </Link>
           </Button>
-          <Button asChild className="min-h-11 rounded-full px-5">
+          <Button asChild className="min-h-11 rounded-xl px-5">
             <Link href={links.contact}>{translate("contact")}</Link>
           </Button>
         </div>

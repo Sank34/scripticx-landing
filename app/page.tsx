@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import StudioAlbum from "@/components/marketing/StudioAlbum";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
@@ -11,15 +12,12 @@ import { teamMembers } from "@/config/team";
 const home = {
   ro: {
     teaching: "Predăm informatică.",
-    building: "Construim software.",
-    intro: "Suntem ScripticX, o echipă din Brăila. Îi ajutăm pe elevi să scrie primele linii de cod și dezvoltăm site-uri și aplicații pentru firme.",
+    building: "Dezvoltăm software.",
+    intro: "La ScripticX, în Brăila, dezvoltăm site-uri și aplicații pentru firme. La cursuri le arătăm elevilor cum se scrie codul din spatele lor.",
     courses: "Vezi programele",
     work: "Vezi proiectele",
-    photos: [
-      "Elevi care programează un robot la atelierul ScripticX",
-      "Un mentor lucrează cu elevii la o problemă de programare",
-      "Echipa explică un exercițiu în fața grupei",
-    ],
+    workshopCaption: "Atelier de programare, Brăila",
+    robotCaption: "Primul test pe roți",
     education: "Cursuri și ateliere",
     lessons: "Începem cu ce știi deja. La cursuri lucrăm individual sau în grup, de la bazele programării până la algoritmi de concurs și machine learning.",
     workshop: "La atelierele gratuite din Brăila, uneori codul prinde roți. Dacă robotul o ia la stânga în loc de dreapta, avem de unde începe.",
@@ -27,11 +25,10 @@ const home = {
     practice: "Pentru acasă",
     platform: "Lecții și probleme pe platformă",
     video: "Lecții pe YouTube",
-    projects: "Site-uri și aplicații",
-    services: "Am făcut un magazin unde îți poți decupa pozele înainte de print și un site unde echipa Velocity își povestește fiecare sezon de robotică.",
+    projects: "Proiecte pentru clienți",
     serviceLink: "Vezi serviciile de dezvoltare",
     quote: "Discută un proiect",
-    team: "Echipa din Brăila",
+    team: "Echipa ScripticX",
     about: "Despre ScripticX",
     partners: "Partenerii noștri",
     contact: "Scrie-ne",
@@ -39,14 +36,11 @@ const home = {
   en: {
     teaching: "We teach coding.",
     building: "We build software.",
-    intro: "We’re ScripticX, a team in Brăila, Romania. We teach students to code and develop websites and apps for businesses.",
+    intro: "At ScripticX in Brăila, Romania, we build websites and apps for businesses. In our classes, we teach students how the code behind them works.",
     courses: "Explore programs",
     work: "See our work",
-    photos: [
-      "Students programming a robot at a ScripticX workshop",
-      "A mentor working through a programming problem with students",
-      "The team explaining an exercise to the group",
-    ],
+    workshopCaption: "Coding workshop in Brăila",
+    robotCaption: "First test on wheels",
     education: "Courses and workshops",
     lessons: "We start with what you already know. Learn one-on-one or in a group, from programming basics to competition algorithms and machine learning.",
     workshop: "At our free workshops in Brăila, code sometimes grows wheels. If the robot turns left instead of right, we’ve got our first bug to fix.",
@@ -54,11 +48,10 @@ const home = {
     practice: "Practice at home",
     platform: "Lessons and problems on our platform",
     video: "Lessons on YouTube",
-    projects: "Websites and apps",
-    services: "We’ve built a store where you can crop photos before ordering prints and a home for a robotics team’s competition archive. Take a look around.",
+    projects: "Client projects",
     serviceLink: "Explore development services",
     quote: "Discuss a project",
-    team: "Our team in Brăila",
+    team: "The ScripticX team",
     about: "About ScripticX",
     partners: "Our partners",
     contact: "Get in touch",
@@ -67,46 +60,70 @@ const home = {
 
 const workshopPath = "/events/workshops/programming-1-3-july-26";
 const container = "mx-auto max-w-[86rem] px-5 sm:px-8";
-const heading = "text-balance text-[clamp(2rem,4vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.055em]";
-const action = "min-h-12 rounded-full px-5 font-semibold sm:px-7 sm:text-base";
+const heading = "text-balance text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.05] font-bold tracking-[-0.055em]";
+const action = "min-h-12 rounded-xl px-5 font-semibold sm:px-7 sm:text-base";
 const textLink = "inline-flex min-h-11 items-center font-medium underline decoration-current/40 underline-offset-5 hover:decoration-current";
 
 export default async function Page() {
   const locale = getSiteLocale(await getLocale());
   const copy = home[locale];
+  const team = await getTranslations("Team.roles");
+  const projects = developmentClientProjects[locale];
+  const frames = [
+    { src: `${workshopPath}/IMG_1178.jpg`, caption: copy.workshopCaption, href: "/events" },
+    ...projects.flatMap(project => project.cover ? [{
+      src: project.cover,
+      caption: project.name,
+      href: `/development#project-${project.key}`,
+    }] : []),
+    { src: `${workshopPath}/IMG_1126.jpg`, caption: copy.robotCaption, href: "/education" },
+  ];
   return (
     <>
       <main className="sx-brand pt-16">
-        <section className="bg-secondary pt-14 sm:pt-20 lg:pt-24">
-          <div className="relative mx-auto max-w-[86rem] px-3 text-center">
-            <h1 className="text-[9.3vw] leading-[1.04] font-semibold tracking-[-0.048em] sm:text-[min(6.7vw,6.25rem)]">
-              {copy.teaching}<br />{copy.building}
+        <section className="studio-intro">
+          <div className={container + " grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.12fr_1fr] lg:gap-6 lg:py-24"}>
+          <div className="relative z-10 text-center lg:text-left">
+            <h1 className="text-[min(9vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">
+              {copy.building}<br />{copy.teaching}
             </h1>
-            <p className="mx-auto mt-6 max-w-[36rem] px-3 text-balance leading-relaxed text-muted-foreground sm:w-2/3 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-[33rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">
               {copy.intro}
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Button asChild size="lg" className={action}>
-                <Link href="/education">{copy.courses}</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className={action + " border-input bg-transparent"}>
                 <Link href="#work">{copy.work}</Link>
               </Button>
+              <Button asChild size="lg" variant="outline" className={action + " border-input bg-transparent"}>
+                <Link href="/education">{copy.courses}</Link>
+              </Button>
             </div>
-            <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
-              className="pointer-events-none absolute -bottom-[4.3rem] left-[10%] w-9 sm:top-[22%] sm:left-[6%] sm:w-[8%] sm:-rotate-12" />
-            <Image src="/brand/mascota-robotel.png" width={1355} height={1212} alt=""
-              className="pointer-events-none absolute -bottom-[4.3rem] right-[7%] w-16 sm:top-[20%] sm:right-[2%] sm:w-[15%] sm:rotate-9" />
           </div>
-          <div className="mx-auto mt-14 grid max-w-[110rem] grid-cols-[1fr_1.6fr_1fr] items-end gap-2 overflow-hidden px-2 sm:mt-16 sm:gap-4 sm:px-5">
-            {["1126", "1047", "1094"].map((id, index) => (
-              <div key={id} className={index === 1
-                ? "relative aspect-[.84] overflow-hidden rounded-t-2xl sm:aspect-[1.65]"
-                : "relative aspect-[.63] overflow-hidden rounded-t-2xl sm:aspect-[1.15]"}>
-                <Image src={`${workshopPath}/IMG_${id}.jpg`} alt={copy.photos[index]}
-                  fill sizes={index === 1 ? "44vw" : "28vw"} loading="eager" className="object-cover" />
-              </div>
-            ))}
+            <StudioAlbum frames={frames} romanian={locale === "ro"} />
+          </div>
+        </section>
+
+        <section id="work" className="studio-work sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
+          <div className={container}>
+            <div className="flex flex-wrap items-center justify-between gap-5">
+              <h2 className={heading}>{copy.projects}</h2>
+              <Button asChild size="lg" className={action}>
+                <Link href={links.developmentContact}>{copy.quote}</Link>
+              </Button>
+            </div>
+            <div className="mt-12 mb-6 grid gap-10 md:grid-cols-3 md:gap-6">
+              {projects.map(project => (
+                <Link key={project.key} href={`/development#project-${project.key}`} className="group">
+                  <div className="relative aspect-[1.45] overflow-hidden rounded-xl border-4 border-white">
+                    {project.cover && <Image src={project.cover} fill sizes="(min-width: 768px) 32vw, 100vw" alt=""
+                      className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />}
+                  </div>
+                  <h3 className="mt-5 text-2xl font-semibold tracking-tight group-hover:underline">{project.name}</h3>
+                  <p className="mt-2 max-w-md leading-6 text-muted-foreground">{project.description}</p>
+                </Link>
+              ))}
+            </div>
+            <Link className={textLink} href="/development">{copy.serviceLink}</Link>
           </div>
         </section>
 
@@ -123,9 +140,13 @@ export default async function Page() {
                 <Link className={textLink} href="/events">{copy.workshops}</Link>
               </div>
             </div>
+            <div className="relative mx-3 mb-5 rotate-[-2deg]">
             <Image src={`${workshopPath}/IMG_1131.jpg`} width={1200} height={800}
               sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
-              className="aspect-[3/2] w-full rounded-2xl object-cover" />
+              className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
+            <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
+              className="absolute -bottom-[10%] -left-[5%] w-[16%] -rotate-6" />
+            </div>
           </div>
           <div className="mt-8 flex flex-col items-start gap-x-8 rounded-2xl bg-secondary px-6 py-5 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14 lg:px-9">
             <h3 className="mr-auto text-xl font-semibold tracking-tight">{copy.practice}</h3>
@@ -134,32 +155,7 @@ export default async function Page() {
           </div>
         </section>
 
-        <section id="work" className="sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
-          <div className={container}>
-            <h2 className={heading}>{copy.projects}</h2>
-            <p className="mt-5 max-w-xl leading-7 text-muted-foreground sm:text-lg">{copy.services}</p>
-            <div className="my-10 grid gap-8 md:grid-cols-3 md:gap-5">
-              {developmentClientProjects[locale].map(project => (
-                <Link key={project.key} href={`/development#project-${project.key}`} className="group">
-                  <div className="relative aspect-[1.45] overflow-hidden rounded-xl">
-                    <Image src={project.cover!} fill sizes="(min-width: 768px) 32vw, 100vw" alt=""
-                      className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-medium group-hover:underline">{project.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{project.category}</p>
-                </Link>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Button asChild size="lg" className={action}>
-                <Link href={links.developmentContact}>{copy.quote}</Link>
-              </Button>
-              <Link className={textLink} href="/development">{copy.serviceLink}</Link>
-            </div>
-          </div>
-        </section>
-
-        <section id="team" className={container + " scroll-mt-16 py-16 sm:py-24"}>
+        <section id="team" className={container + " border-t py-16 sm:py-24"}>
           <h2 className={heading}>{copy.team}</h2>
           <div className="my-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
             {teamMembers.map(member => (
@@ -167,6 +163,9 @@ export default async function Page() {
                 <Image src={member.image} width={360} height={400} alt="" sizes="(min-width:1024px) 16vw, 45vw"
                   className="mb-3 aspect-[.9] w-full rounded-xl object-cover object-top" />
                 {member.name}
+                <span className="mt-1 block text-sm font-normal text-muted-foreground">
+                  {member.roles.map(role => team(role)).join(", ")}
+                </span>
               </Link>
             ))}
           </div>
