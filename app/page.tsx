@@ -4,6 +4,7 @@ import StudioAlbum from "@/components/marketing/StudioAlbum";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { ConstellationField } from "@/components/marketing/ConstellationField";
 import MiniScriptDemo from "@/components/marketing/MiniScriptDemo";
+import Mousey from "@/components/marketing/Mousey";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
@@ -151,12 +152,11 @@ export default async function Page() {
                 <Link className={textLink} href="/events">{copy.workshops}</Link>
               </div>
             </div>
-            <div className="relative mx-3 mb-5 rotate-[-2deg]">
-            <Image src={`${workshopPath}/IMG_1131.jpg`} width={1200} height={800}
-              sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
-              className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
-            <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
-              className="absolute -bottom-[10%] -left-[5%] w-[16%] -rotate-6" />
+            <div id="mousey" className="relative mx-3 mb-5 rotate-[-2deg]">
+              <Image src={`${workshopPath}/IMG_1131.jpg`} width={1200} height={800}
+                sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
+                className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
+              <Mousey romanian={locale === "ro"} />
             </div>
           </div>
           <div id="demo" className="relative mt-14 grid items-center gap-8 overflow-hidden rounded-3xl bg-secondary p-4 sm:p-9 lg:mt-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-14 lg:p-14">
