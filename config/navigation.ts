@@ -3,6 +3,7 @@ import { links } from "./links";
 export const navigationItems = [
   { href: "/education", key: "education" },
   { href: "/development", key: "development" },
+  { href: "/platform", key: "platform" },
   { href: "/events", key: "events" },
   { href: "/about", key: "about" },
 ] as const;

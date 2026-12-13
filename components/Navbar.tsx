@@ -29,8 +29,8 @@ export default function Navbar() {
 
   return (
     <header className="sx-brand fixed inset-x-0 top-0 z-50 border-b bg-background">
-      <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:px-8">
-        <BrandMark className="studio-wordmark min-h-11 text-xl font-bold sm:text-2xl" />
+      <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:gap-2 xl:gap-5 xl:px-8">
+        <BrandMark className="studio-wordmark min-h-11 shrink-0 text-xl font-bold sm:text-2xl" />
 
         <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label={translate("ariaLabel")}>
           {navigationItems.map((item) => {
@@ -40,7 +40,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-muted",
+                  "rounded-lg px-2 py-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-muted xl:px-3",
                   active && "bg-muted text-foreground",
                 )}
               >
@@ -50,7 +50,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-3 lg:flex">
+        <div className="ml-auto hidden items-center gap-1 lg:flex xl:gap-3">
           <LanguageSwitcher />
           <Button variant="ghost" className="min-h-11" asChild>
             <Link href={links.platform}>
