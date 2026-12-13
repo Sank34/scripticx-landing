@@ -11,6 +11,8 @@ export const links = {
   examples: `${platformUrl}/examples`,
   roadmap: `${platformUrl}/roadmap`,
   editor: `${platformUrl}/editor`,
+  graphs: `${platformUrl}/workspace/student/graph`,
+  learn: `${platformUrl}/learn`,
   teacher: `${platformUrl}/teacher`,
   feedback: "https://forms.gle/T1sqKSPVyMzpYDSV9",
   github: "https://github.com/Sank34/scripticx",
