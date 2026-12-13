@@ -47,7 +47,7 @@ export default async function Footer() {
   const translate = await getTranslations("MarketingFooter");
 
   return (
-    <footer className="border-t bg-muted/25">
+    <footer className="sx-brand border-t bg-secondary">
       <div className="mx-auto max-w-[var(--sx-max-content)] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
           <div>
@@ -98,7 +98,7 @@ export default async function Footer() {
                     <li key={key}>
                       <Link
                         href={href}
-                        className="inline-flex min-h-11 items-center text-sm text-neutral-600 transition-colors hover:text-foreground"
+                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
                         {translate(`links.${key}`)}
                       </Link>

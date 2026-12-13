@@ -102,6 +102,37 @@
   --sx-scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 94%, transparent);
 }
 
+@layer base {
+  .sx-brand {
+    --foreground: #142d22;
+    --primary: var(--foreground);
+    --primary-foreground: #fff;
+    --secondary: #f0f8ee;
+    --secondary-foreground: var(--foreground);
+    --muted: #e2f0e2;
+    --muted-foreground: #43584b;
+    --border: #cdded1;
+    --input: #718b79;
+    --ring: #287452;
+    color: var(--foreground);
+  }
+
+  .sx-brand-inverse {
+    --background: #142d22;
+    --foreground: #fff;
+    --muted-foreground: #d3e2d7;
+    --primary: #c4f7b7;
+    --primary-foreground: var(--background);
+    --ring: var(--primary);
+  }
+
+}
+
+.sx-brand :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);

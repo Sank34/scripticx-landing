@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getLocale } from "next-intl/server";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
 import { developmentClientProjects } from "@/config/development-projects";
 import { getSiteLocale } from "@/config/languages";
@@ -67,9 +68,7 @@ const home = {
 const workshopPath = "/events/workshops/programming-1-3-july-26";
 const container = "mx-auto max-w-[86rem] px-5 sm:px-8";
 const heading = "text-balance text-[clamp(2rem,4vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.055em]";
-const action = "inline-flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors sm:px-7 sm:text-base";
-const primary = action + " bg-[#142d22] text-white hover:bg-[#28583d]";
-const secondary = action + " border border-[#93aa9c] hover:bg-white";
+const action = "min-h-12 rounded-full px-5 font-semibold sm:px-7 sm:text-base";
 const textLink = "inline-flex min-h-11 items-center font-medium underline decoration-current/40 underline-offset-5 hover:decoration-current";
 
 export default async function Page() {
@@ -77,18 +76,22 @@ export default async function Page() {
   const copy = home[locale];
   return (
     <>
-      <main className="pt-16 text-[#142d22]">
-        <section className="bg-[#f3f9f1] pt-14 sm:pt-20 lg:pt-24">
+      <main className="sx-brand pt-16">
+        <section className="bg-secondary pt-14 sm:pt-20 lg:pt-24">
           <div className="relative mx-auto max-w-[86rem] px-3 text-center">
             <h1 className="text-[9.3vw] leading-[1.04] font-semibold tracking-[-0.048em] sm:text-[min(6.7vw,6.25rem)]">
               {copy.teaching}<br />{copy.building}
             </h1>
-            <p className="mx-auto mt-6 max-w-[36rem] px-3 text-balance leading-relaxed text-[#43584b] sm:w-2/3 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-[36rem] px-3 text-balance leading-relaxed text-muted-foreground sm:w-2/3 sm:text-lg">
               {copy.intro}
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link className={primary} href="/education">{copy.courses}</Link>
-              <Link className={secondary} href="#work">{copy.work}</Link>
+              <Button asChild size="lg" className={action}>
+                <Link href="/education">{copy.courses}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={action + " border-input bg-transparent"}>
+                <Link href="#work">{copy.work}</Link>
+              </Button>
             </div>
             <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
               className="pointer-events-none absolute -bottom-[4.3rem] left-[10%] w-9 sm:top-[22%] sm:left-[6%] sm:w-[8%] sm:-rotate-12" />
@@ -111,10 +114,12 @@ export default async function Page() {
           <div id="workshops" className="grid scroll-mt-24 items-center gap-9 md:grid-cols-2 lg:gap-24">
             <div>
               <h2 className={heading}>{copy.education}</h2>
-              <p className="mt-6 max-w-xl leading-7 text-[#43584b] sm:text-lg">{copy.lessons}</p>
-              <p className="mt-4 max-w-xl leading-7 text-[#43584b] sm:text-lg">{copy.workshop}</p>
+              <p className="mt-6 max-w-xl leading-7 text-muted-foreground sm:text-lg">{copy.lessons}</p>
+              <p className="mt-4 max-w-xl leading-7 text-muted-foreground sm:text-lg">{copy.workshop}</p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link className={primary} href="/education">{copy.courses}</Link>
+                <Button asChild size="lg" className={action}>
+                  <Link href="/education">{copy.courses}</Link>
+                </Button>
                 <Link className={textLink} href="/events">{copy.workshops}</Link>
               </div>
             </div>
@@ -122,17 +127,17 @@ export default async function Page() {
               sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
               className="aspect-[3/2] w-full rounded-2xl object-cover" />
           </div>
-          <div className="mt-8 flex flex-col items-start gap-x-8 rounded-2xl bg-[#f3f9f1] px-6 py-5 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14 lg:px-9">
+          <div className="mt-8 flex flex-col items-start gap-x-8 rounded-2xl bg-secondary px-6 py-5 sm:flex-row sm:flex-wrap sm:items-center lg:mt-14 lg:px-9">
             <h3 className="mr-auto text-xl font-semibold tracking-tight">{copy.practice}</h3>
             <Link href="/platform" className={textLink}>{copy.platform}</Link>
             <Link href={links.youtube} className={textLink}>{copy.video}</Link>
           </div>
         </section>
 
-        <section id="work" className="bg-[#142d22] py-16 text-white sm:py-24">
+        <section id="work" className="sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
           <div className={container}>
             <h2 className={heading}>{copy.projects}</h2>
-            <p className="mt-5 max-w-xl leading-7 text-[#d3e2d7] sm:text-lg">{copy.services}</p>
+            <p className="mt-5 max-w-xl leading-7 text-muted-foreground sm:text-lg">{copy.services}</p>
             <div className="my-10 grid gap-8 md:grid-cols-3 md:gap-5">
               {developmentClientProjects[locale].map(project => (
                 <Link key={project.key} href={`/development#project-${project.key}`} className="group">
@@ -141,12 +146,14 @@ export default async function Page() {
                       className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                   </div>
                   <h3 className="mt-4 text-xl font-medium group-hover:underline">{project.name}</h3>
-                  <p className="mt-1 text-sm text-[#d3e2d7]">{project.category}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{project.category}</p>
                 </Link>
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link className={action + " bg-[#c4f7b7] text-[#142d22] hover:bg-white"} href={links.developmentContact}>{copy.quote}</Link>
+              <Button asChild size="lg" className={action}>
+                <Link href={links.developmentContact}>{copy.quote}</Link>
+              </Button>
               <Link className={textLink} href="/development">{copy.serviceLink}</Link>
             </div>
           </div>
@@ -164,7 +171,9 @@ export default async function Page() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link className={primary} href={links.contact}>{copy.contact}</Link>
+            <Button asChild size="lg" className={action}>
+              <Link href={links.contact}>{copy.contact}</Link>
+            </Button>
             <Link className={textLink} href="/about">{copy.about}</Link>
             <Link className={textLink} href="/partners">{copy.partners}</Link>
           </div>

@@ -28,7 +28,7 @@ export default function Navbar() {
   const pathname = stripLocale(usePathname() ?? "/");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b bg-white text-[#142d22]">
+    <header className="sx-brand fixed inset-x-0 top-0 z-50 border-b bg-background">
       <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:px-8">
         <BrandMark className="min-h-11 text-xl tracking-tight" />
 
@@ -58,7 +58,7 @@ export default function Navbar() {
               <ArrowUpRight />
             </Link>
           </Button>
-          <Button asChild className="min-h-11 rounded-full bg-[#142d22] px-5">
+          <Button asChild className="min-h-11 rounded-full px-5">
             <Link href={links.contact}>{translate("contact")}</Link>
           </Button>
         </div>
@@ -71,7 +71,7 @@ export default function Navbar() {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-[min(88vw,360px)] overflow-y-auto p-0">
+            <SheetContent className="sx-brand w-[min(88vw,360px)] overflow-y-auto p-0">
               <SheetHeader className="border-b p-5 text-left">
                 <SheetTitle>
                   <BrandMark className="text-lg" />
@@ -95,7 +95,9 @@ export default function Navbar() {
                   <Link href={links.platform}>{translate("openPlatform")}</Link>
                 </Button>
                 <SheetClose asChild>
-                  <Link className="rounded-full bg-[#142d22] py-3 text-center text-sm font-medium text-white" href={links.contact}>{translate("contact")}</Link>
+                  <Button asChild className="min-h-11 rounded-full">
+                    <Link href={links.contact}>{translate("contact")}</Link>
+                  </Button>
                 </SheetClose>
               </div>
             </SheetContent>
