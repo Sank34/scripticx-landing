@@ -17,10 +17,16 @@ export function StarField({ compact = false }: { compact?: boolean }) {
     <div ref={field} aria-hidden data-visible={visible}
       className="sx-stars pointer-events-none absolute inset-0 overflow-hidden"
       style={{ opacity: compact ? .48 : 1 }}>
+      <div className="sx-star-depth">
+        <div className="sx-star-layer sx-star-far" />
+        <div className="sx-star-layer sx-star-middle" />
+        <div className="sx-star-layer sx-star-near" />
+      </div>
       {glints.map(([left, top, size], i) => (
         <span key={left} className="sx-glint" style={{
           left: left + "%", top: top + "%", width: size, height: size,
-          animationDelay: ((i * 3.7) % 8).toFixed(1) + "s",
+          animationDelay: -((i * 3.7) % 8) + "s",
+          animationDuration: (7 + (i % 5)) + "s",
         }} />
       ))}
       {!compact && <span className="sx-meteor" />}
