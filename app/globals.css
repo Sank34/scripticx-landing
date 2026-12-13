@@ -151,11 +151,22 @@
   }
 }
 
-.studio-projects .sx-constellation-plane,
-.studio-projects .sx-constellation-dust,
-.studio-projects .sx-constellation-star,
-.studio-projects .sx-constellation-line {
-  animation: none;
+.sx-northern-sky {
+  background: url("/sky/north.svg") center / cover no-repeat;
+  mask-image: radial-gradient(ellipse at center, #0002 28%, #000 84%);
+}
+
+.sx-orion {
+  color: #b7cfcf;
+  font: italic clamp(13px, 1.15vw, 16px) Georgia, serif;
+}
+
+.sx-orion::before {
+  content: "";
+  position: absolute;
+  inset: -40% -40% -40% -160%;
+  background: url("/sky/orion.svg") center / contain no-repeat;
+  mask-image: radial-gradient(ellipse 42% 60% at 70% 50%, #000 31%, #0006 67%, transparent 100%);
 }
 
 .studio-track {
@@ -224,6 +235,13 @@
 
 .studio-work {
   position: relative;
+}
+
+.studio-work#practice {
+  overflow: clip;
+  overflow-clip-margin: 16px;
+  background-color: #0c1719;
+  --background: #0c1719;
 }
 
 .studio-work::before {
@@ -331,28 +349,6 @@
   50% { background-position: 100% 50%; }
 }
 
-@keyframes sx-constellation-drift {
-  0% { transform: translate3d(-0.8%, 1.2%, 0) scale(1.015); }
-  50% { transform: translate3d(0.7%, -0.7%, 0) scale(1.025); }
-  100% { transform: translate3d(1.1%, 0.4%, 0) scale(1.018); }
-}
-
-@keyframes sx-constellation-dust-drift {
-  0% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-18px, 10px, 0); }
-  100% { transform: translate3d(-36px, 0, 0); }
-}
-
-@keyframes sx-constellation-pulse {
-  0%, 100% { opacity: 0.34; transform: scale(0.78); }
-  48% { opacity: 1; transform: scale(1.4); }
-  68% { opacity: 0.62; transform: scale(0.94); }
-}
-
-@keyframes sx-constellation-trace {
-  0%, 100% { opacity: 0.3; stroke-dashoffset: 0; }
-  50% { opacity: 0.72; stroke-dashoffset: -22; }
-}
 
 @keyframes sx-mascot-float {
   0%,
@@ -432,46 +428,6 @@
     mask-image: linear-gradient(to bottom right, black, transparent 78%);
   }
 
-  .sx-constellation-field {
-    opacity: 1;
-    mask-image: linear-gradient(to top, black 3%, rgba(0, 0, 0, 0.98) 42%, rgba(0, 0, 0, 0.42) 82%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to top, black 3%, rgba(0, 0, 0, 0.98) 42%, rgba(0, 0, 0, 0.42) 82%, transparent 100%);
-  }
-
-  .sx-constellation-plane {
-    animation: sx-constellation-drift 34s ease-in-out infinite alternate;
-    transform-origin: center bottom;
-    will-change: transform;
-  }
-
-  .sx-constellation-dust {
-    background-image:
-      radial-gradient(circle, rgba(255, 255, 255, 0.72) 0 0.7px, transparent 1.1px),
-      radial-gradient(circle, rgba(158, 215, 255, 0.42) 0 0.8px, transparent 1.25px),
-      radial-gradient(circle, rgba(167, 243, 208, 0.38) 0 0.6px, transparent 1px);
-    background-position: 18px 24px, 74px 91px, 131px 42px;
-    background-size: 137px 157px, 223px 197px, 311px 277px;
-    opacity: 0.58;
-    animation: sx-constellation-dust-drift 46s linear infinite;
-    will-change: transform;
-  }
-
-  .sx-constellation-star {
-    animation: sx-constellation-pulse 5.8s ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .sx-constellation-line {
-    animation: sx-constellation-trace 13s ease-in-out infinite;
-    stroke-dasharray: 2 8;
-  }
-
-  .sx-constellation-line-prominent {
-    animation: none;
-    opacity: 0.66;
-    stroke-dasharray: 4 6;
-  }
 
   .sx-dot-grid {
     background-image: radial-gradient(currentColor 0.7px, transparent 0.7px);
@@ -543,10 +499,6 @@
 
   .sx-gradient-text,
   .sx-gradient-text-dark,
-  .sx-constellation-plane,
-  .sx-constellation-dust,
-  .sx-constellation-star,
-  .sx-constellation-line,
   .sx-mascot-float {
     animation: none;
   }

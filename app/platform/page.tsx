@@ -6,6 +6,7 @@ import Link from "@/components/LocalizedLink";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { createDivisionPageMetadata } from "@/components/marketing/DivisionPage";
 import PlatformShowcase from "@/components/marketing/PlatformShowcase";
+import { Orion } from "@/components/marketing/ConstellationField";
 import { action, container, heading, StudioNight, textLink } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { getSiteLocale } from "@/config/languages";
@@ -27,18 +28,18 @@ export default async function PlatformPage() {
 
   return (
     <>
-      <main className="sx-brand pt-16">
+      <main className="sx-brand overflow-x-clip pt-16">
         <section className="studio-intro">
           <div className="studio-wave max-lg:opacity-40!" aria-hidden><BracketWaveField theme="light" animateOnce /></div>
           <div className={container + " relative pt-8 pb-20 sm:pt-12 sm:pb-24"}>
-            <div className="mx-auto mb-6 flex max-w-[70rem] flex-wrap items-center justify-between gap-5">
+            <div className="mx-auto mb-7 flex max-w-[75rem] flex-wrap items-center justify-between gap-5">
               <div>
                 <h1 className="text-[min(9.2vw,4.6rem)] leading-[1.05] font-extrabold tracking-[-0.055em] lg:text-[min(5.3vw,4.6rem)]">
                   {ro ? "Platforma ScripticX" : "ScripticX Platform"}
                 </h1>
                 <p className="mt-3 max-w-xl text-pretty leading-6 text-muted-foreground sm:text-lg">
-                  {ro ? "Încearcă editorul, mută nodurile unui graf sau rezolvă un quiz. Nu ai nevoie de cont pentru tur." :
-                    "Try the editor, move nodes in a graph or take a quiz. You don’t need an account for the tour."}
+                  {ro ? "Urmărește turul sau apasă în editor și încearcă tu. Fără cont." :
+                    "Watch the tour or click in the editor to take over. No account needed."}
                 </p>
               </div>
               <Button asChild size="lg" className={action + " hidden sm:inline-flex"}>
@@ -48,22 +49,25 @@ export default async function PlatformPage() {
             <PlatformShowcase locale={locale} />
           </div>
         </section>
-        <StudioNight>
-          <div className="mx-auto max-w-[70rem]">
-            <h2 className={heading}>{ro ? "Ce vrei să exersezi?" : "What do you want to practise?"}</h2>
-            <div className="mt-10 divide-y divide-white/20 border-y border-white/20">
-              {resources.map(item => (
-                <Link key={item.href} href={item.href} className="group grid grid-cols-[1fr_auto] items-center gap-3 py-7 md:grid-cols-[.8fr_1fr_auto] md:gap-10">
-                  <span className="text-xl font-semibold tracking-tight group-hover:text-primary sm:text-2xl">{item.title}</span>
-                  <span className="col-start-1 leading-6 text-muted-foreground md:col-auto">{item.detail}</span>
-                  <ArrowUpRight className="col-start-2 row-start-1 text-primary md:col-auto md:row-auto" />
-                </Link>
-              ))}
+        <StudioNight id="practice" sky={false}>
+          <div className="mx-auto grid max-w-[75rem] items-center gap-8 md:grid-cols-[1.15fr_1fr] lg:gap-16">
+            <div className="relative z-10">
+              <h2 className={heading}>{ro ? "Ce exersezi azi?" : "Time to practise"}</h2>
+              <div className="mt-9 divide-y divide-white/20 border-y border-white/20">
+                {resources.map(item => (
+                  <Link key={item.href} href={item.href} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 py-5">
+                    <span className="text-xl font-semibold tracking-tight group-hover:text-primary sm:text-2xl">{item.title}</span>
+                    <span className="col-start-1 max-w-md leading-6 text-muted-foreground">{item.detail}</span>
+                    <ArrowUpRight className="col-start-2 row-start-1 text-primary motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </Link>
+                ))}
+              </div>
             </div>
+            <Orion />
           </div>
         </StudioNight>
         <section className={container + " py-16 sm:py-24"}>
-          <div className="mx-auto flex max-w-[70rem] items-center justify-between gap-6">
+          <div className="mx-auto flex max-w-[75rem] items-center justify-between gap-6">
             <div>
               <h2 className={heading}>{ro ? "Predai informatică?" : "Teaching computer science?"}</h2>
               <p className="mt-5 max-w-xl leading-7 text-muted-foreground">

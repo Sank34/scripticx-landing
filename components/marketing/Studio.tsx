@@ -43,12 +43,10 @@ export function StudioHero({ title, intro, primary, secondary, children }: {
   );
 }
 
-export function StudioNight({ id, children }: { id?: string; children: ReactNode }) {
+export function StudioNight({ id, children, sky = true }: { id?: string; children: ReactNode; sky?: boolean }) {
   return (
     <section id={id} className="studio-work sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
-      <div aria-hidden="true" className="studio-projects pointer-events-none absolute inset-0 overflow-hidden opacity-65">
-        <ConstellationField prominent />
-      </div>
+      {sky && <ConstellationField />}
       <div className={container + " relative"}>{children}</div>
     </section>
   );

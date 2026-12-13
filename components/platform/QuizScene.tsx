@@ -31,7 +31,7 @@ const questions: LessonQuizQuestion[] = [
   },
 ];
 
-export default function QuizScene({ locale, playing, manual, onEnd }: SceneProps) {
+export default function QuizScene({ locale, playing, manual, onEnd, nextTarget }: SceneProps) {
   const name = useId();
   const ro = locale === "ro";
   const [items, setItems] = useState(questions);
@@ -56,7 +56,7 @@ export default function QuizScene({ locale, playing, manual, onEnd }: SceneProps
   }
 
   return (
-    <div className="dark flex min-h-[29rem] flex-col bg-background px-4 py-4 text-foreground sm:px-8">
+    <div className="dark flex min-h-[32rem] flex-col px-4 py-4 text-foreground sm:px-8">
       <div className="flex items-center gap-3">
         <CheckCircle2 className="size-6" />
         <div>
@@ -109,7 +109,7 @@ export default function QuizScene({ locale, playing, manual, onEnd }: SceneProps
           </Button>
         </div>
       </div>
-      {!manual && <Guide playing={playing} onEnd={onEnd} duration={12100} cues={[
+      {!manual && <Guide playing={playing} nextTarget={nextTarget} onEnd={onEnd} duration={13700} cues={[
         { at: 2400, target: "choice1", action: () => select(1) },
         { at: 3850, target: "check", action: proceed },
         { at: 5460, target: "check", action: proceed },
