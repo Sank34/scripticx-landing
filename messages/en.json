@@ -410,6 +410,7 @@
     "copyright": "ScripticX"
   },
   "MarketingNav": {
+    "about": "About us",
     "blog": "Blog",
     "contact": "Contact",
     "education": "Education",
@@ -425,10 +426,10 @@
     "menuDescription": "Explore the ScripticX company, services and platform."
   },
   "MarketingFooter": {
-    "description": "A modern place to learn programming, practice deliberately, and grow with others.",
+    "description": "Programming courses, free workshops and software development in Brăila.",
     "contact": "Say hello",
     "socials": "Find us out there",
-    "registered": "Education · Development · Platform",
+    "registered": "Brăila, Romania",
     "groups": {
       "company": "Company",
       "resources": "Resources",
@@ -436,6 +437,7 @@
     },
     "links": {
       "about": "About ScripticX",
+      "login": "Sign in",
       "education": "Education Center",
       "events": "Events & workshops",
       "development": "Development",

@@ -410,11 +410,12 @@
     "copyright": "ScripticX"
   },
   "MarketingNav": {
+    "about": "Despre noi",
     "blog": "Blog",
     "contact": "Contact",
     "education": "Educație",
     "events": "Evenimente",
-    "development": "Development",
+    "development": "Dezvoltare",
     "platform": "Platformă",
     "partners": "Parteneri",
     "resources": "Resurse",
@@ -425,10 +426,10 @@
     "menuDescription": "Explorează compania, serviciile și platforma ScripticX."
   },
   "MarketingFooter": {
-    "description": "Un loc modern în care înveți programare, exersezi intenționat și evoluezi alături de ceilalți.",
+    "description": "Cursuri de informatică, ateliere gratuite și dezvoltare software în Brăila.",
     "contact": "Scrie-ne",
     "socials": "Ne găsești și aici",
-    "registered": "Educație · Development · Platformă",
+    "registered": "Brăila, România",
     "groups": {
       "company": "Companie",
       "resources": "Resurse",
@@ -436,9 +437,10 @@
     },
     "links": {
       "about": "Despre ScripticX",
-      "education": "Education Center",
+      "login": "Autentificare",
+      "education": "Centrul educațional",
       "events": "Evenimente și workshop-uri",
-      "development": "Development",
+      "development": "Dezvoltare software",
       "platform": "Platformă",
       "team": "Echipa noastră",
       "partners": "Parteneri și sponsori",

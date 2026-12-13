@@ -1,12 +1,10 @@
+import { links } from "./links";
+
 export const navigationItems = [
   { href: "/education", key: "education" },
   { href: "/development", key: "development" },
-  { href: "/platform", key: "platform" },
   { href: "/events", key: "events" },
-  { href: "/partners", key: "partners" },
-  { href: "/knowledge", key: "resources" },
-  { href: "/blog", key: "blog" },
-  { href: "/contact", key: "contact" },
+  { href: "/about", key: "about" },
 ] as const;
 
 export const footerGroups = [
@@ -26,6 +24,7 @@ export const footerGroups = [
     key: "resources",
     links: [
       { key: "knowledge", href: "/knowledge" },
+      { key: "login", href: links.login },
       { key: "blog", href: "/blog" },
       { key: "docs", href: "/docs" },
       { key: "trust", href: "/trust" },

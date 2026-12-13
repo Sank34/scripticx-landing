@@ -27,7 +27,7 @@ export default function LanguageSwitcher() {
 
   return (
     <div
-      className="inline-flex h-8 items-center rounded-lg border bg-background p-0.5 text-xs"
+      className="inline-flex items-center bg-background text-xs"
       aria-label="Language"
     >
       {languageSettings.supportedLocales.map((option) => (
@@ -37,8 +37,8 @@ export default function LanguageSwitcher() {
           onClick={() => setLocale(option)}
           aria-pressed={locale === option}
           className={cn(
-            "h-6 rounded-md px-2 font-medium uppercase text-muted-foreground transition-colors",
-            locale === option && "bg-muted text-foreground",
+            "size-11 cursor-pointer rounded-full font-medium uppercase text-neutral-600 transition-colors hover:bg-muted",
+            locale === option && "font-bold text-foreground underline underline-offset-4",
           )}
         >
           {option}

@@ -66,7 +66,7 @@ export default async function Footer() {
                     rel="noreferrer"
                     aria-label={`ScripticX on ${label}`}
                     title={label}
-                    className="flex size-9 items-center justify-center rounded-[var(--sx-radius-control)] border bg-background transition-colors hover:border-foreground/20 hover:bg-muted hover:text-foreground"
+                    className="flex size-11 items-center justify-center rounded-[var(--sx-radius-control)] border bg-background transition-colors hover:border-foreground/20 hover:bg-muted hover:text-foreground"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -82,7 +82,7 @@ export default async function Footer() {
 
             <Link
               href={links.contact}
-              className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+              className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium hover:underline"
             >
               {translate("contact")}
               <ArrowUpRight className="size-4" />
@@ -93,12 +93,12 @@ export default async function Footer() {
             {footerGroups.map((group) => (
               <div key={group.key}>
                 <h2 className="text-sm font-medium">{translate(`groups.${group.key}`)}</h2>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-2">
                   {group.links.map(({ key, href }) => (
                     <li key={key}>
                       <Link
                         href={href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        className="inline-flex min-h-11 items-center text-sm text-neutral-600 transition-colors hover:text-foreground"
                       >
                         {translate(`links.${key}`)}
                       </Link>

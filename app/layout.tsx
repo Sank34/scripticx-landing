@@ -32,23 +32,25 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+function homeSocialImage(locale: string) {
+  return createSocialImageUrl({
+    title: locale === "ro"
+      ? "Predăm informatică. Construim software."
+      : "We teach coding. We build software.",
+    description: getSiteDescription(locale),
+    section: locale === "ro" ? "Brăila, România" : "Brăila, Romania",
+    path: "/",
+  });
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isRomanian = locale === "ro";
   const title = isRomanian
-    ? "ScripticX: pregătire la informatică, dezvoltare web și platformă de programare"
-    : "ScripticX: programming education, web development and a learning platform";
+    ? "ScripticX | Cursuri de informatică și dezvoltare software în Brăila"
+    : "ScripticX | Programming courses and software development in Brăila";
   const description = getSiteDescription(locale);
-  const socialImage = createSocialImageUrl({
-    title: isRomanian
-      ? "Educație, dezvoltare și programare."
-      : "Education, development and programming.",
-    description,
-    section: isRomanian
-      ? "Educație · Development · Platform"
-      : "Education · Development · Platform",
-    path: "/",
-  });
+  const socialImage = homeSocialImage(locale);
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -144,18 +146,7 @@ export default async function RootLayout({
 }) {
   const locale = await getLocale();
   const description = getSiteDescription(locale);
-  const socialImage = createSocialImageUrl({
-    title:
-      locale === "ro"
-        ? "Pregătire la informatică și probleme de programare."
-        : "Programming education and coding practice.",
-    description,
-    section:
-      locale === "ro"
-        ? "Educație · Development · Platform"
-        : "Education · Development · Platform",
-    path: "/",
-  });
+  const socialImage = homeSocialImage(locale);
   const structuredData = siteStructuredData({
     locale: locale === "ro" ? "ro" : "en",
     description,
