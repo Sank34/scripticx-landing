@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "@/components/LocalizedLink";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
-import { ConstellationField } from "@/components/marketing/ConstellationField";
+import { StarField } from "@/components/marketing/StarField";
 import { Button } from "@/components/ui/button";
 
 export const container = "mx-auto max-w-[86rem] px-5 sm:px-8";
@@ -43,10 +43,10 @@ export function StudioHero({ title, intro, primary, secondary, children }: {
   );
 }
 
-export function StudioNight({ id, children, sky = true }: { id?: string; children: ReactNode; sky?: boolean }) {
+export function StudioNight({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <section id={id} className="studio-work sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
-      {sky && <ConstellationField />}
+      <StarField />
       <div className={container + " relative"}>{children}</div>
     </section>
   );

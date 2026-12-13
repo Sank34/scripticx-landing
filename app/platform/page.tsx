@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { getLocale } from "next-intl/server";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { createDivisionPageMetadata } from "@/components/marketing/DivisionPage";
 import PlatformShowcase from "@/components/marketing/PlatformShowcase";
-import { Orion } from "@/components/marketing/ConstellationField";
+import { StarField } from "@/components/marketing/StarField";
 import { action, container, heading, StudioNight, textLink } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { getSiteLocale } from "@/config/languages";
@@ -29,41 +29,64 @@ export default async function PlatformPage() {
   return (
     <>
       <main className="sx-brand overflow-x-clip pt-16">
-        <section className="studio-intro">
-          <div className="studio-wave max-lg:opacity-40!" aria-hidden><BracketWaveField theme="light" animateOnce /></div>
-          <div className={container + " relative pt-8 pb-20 sm:pt-12 sm:pb-24"}>
-            <div className="mx-auto mb-7 flex max-w-[75rem] flex-wrap items-center justify-between gap-5">
-              <div>
-                <h1 className="text-[min(9.2vw,4.6rem)] leading-[1.05] font-extrabold tracking-[-0.055em] lg:text-[min(5.3vw,4.6rem)]">
-                  {ro ? "Platforma ScripticX" : "ScripticX Platform"}
-                </h1>
-                <p className="mt-3 max-w-xl text-pretty leading-6 text-muted-foreground sm:text-lg">
-                  {ro ? "Urmărește turul sau apasă în editor și încearcă tu. Fără cont." :
-                    "Watch the tour or click in the editor to take over. No account needed."}
-                </p>
+        <section className="platform-hero sx-brand-inverse relative bg-background text-foreground">
+          <StarField />
+          <div className={container + " relative grid items-center gap-12 pt-14 pb-20 sm:pt-16 sm:pb-24 lg:grid-cols-[.95fr_1.05fr] lg:gap-6 lg:pt-24 lg:pb-28"}>
+            <div className="text-center lg:text-left">
+              <h1 className="flex items-center justify-center gap-[.13em] text-[min(9.1vw,4rem)] leading-none font-semibold tracking-[-.055em] lg:justify-start lg:text-[min(4.5vw,4rem)]">
+                <Image src="/logo-text.svg" alt="ScripticX" width={203} height={41} priority className="h-[1.09em] w-auto invert" />
+                <span className="text-primary">Platform</span>
+              </h1>
+              <p className="mx-auto mt-6 max-w-[29rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">
+                {ro ? "Înveți informatică direct în browser. Deschizi o lecție, scrii cod și vezi ce face, linie cu linie." :
+                  "Learn programming in your browser. Open a lesson, write some code and see what it does, line by line."}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 max-[380px]:gap-x-3 max-[380px]:text-sm lg:justify-start">
+                <Button asChild size="lg" className={action + " max-[380px]:px-2.5"}>
+                  <Link href={links.platform}>{ro ? "Deschide platforma" : "Open platform"}<ArrowUpRight /></Link>
+                </Button>
+                <a className="group inline-flex min-h-12 items-center gap-2 font-semibold hover:text-primary" href="#demo">
+                  {ro ? "Vezi turul" : "Take the tour"}<ArrowDown className="size-4 motion-safe:transition-transform group-hover:translate-y-1" />
+                </a>
               </div>
-              <Button asChild size="lg" className={action + " hidden sm:inline-flex"}>
-                <Link href={links.platform}>{ro ? "Deschide platforma" : "Open platform"}<ArrowUpRight /></Link>
-              </Button>
+            </div>
+            <div className="relative mx-auto w-full max-w-[43rem]">
+              <Image src="/scripticx-mac-mockup-new.png" width={3304} height={1999}
+                alt={ro ? "Panoul ScripticX cu provocarea zilei și progresul la probleme" : "ScripticX dashboard with the daily challenge and problem progress"}
+                priority sizes="(min-width: 1376px) 686px, (min-width: 1024px) 51vw, (min-width: 750px) 688px, 95vw"
+                className="h-auto w-full" />
+              <Image src="/brand/mascota-soricel.png" width={402} height={677} alt="" sizes="(min-width: 1024px) 100px, 15vw"
+                className="absolute -right-[1%] -bottom-[3%] h-auto w-[15%] -rotate-6" />
+            </div>
+          </div>
+        </section>
+        <section className="studio-intro" aria-labelledby="demo">
+          <div className="studio-wave opacity-30!" aria-hidden><BracketWaveField theme="light" animateOnce /></div>
+          <div className={container + " relative pt-12 pb-20 sm:pt-16 sm:pb-24"}>
+            <div className="mx-auto mb-7 flex max-w-[75rem] flex-wrap items-center justify-between gap-x-8 gap-y-3">
+              <h2 id="demo" tabIndex={-1} className="text-balance text-[min(9.2vw,2.25rem)] leading-tight font-bold tracking-[-.05em] sm:text-5xl">
+                {ro ? "Încearcă fără cont" : "Try it without an account"}
+              </h2>
+              <p className="max-w-md text-pretty leading-6 text-muted-foreground">
+                {ro ? "Urmărește cursorul sau apasă în editor și încearcă tu." :
+                  "Follow the cursor or click in the editor to take over."}
+              </p>
             </div>
             <PlatformShowcase locale={locale} />
           </div>
         </section>
-        <StudioNight id="practice" sky={false}>
-          <div className="mx-auto grid max-w-[75rem] items-center gap-8 md:grid-cols-[1.15fr_1fr] lg:gap-16">
-            <div className="relative z-10">
-              <h2 className={heading}>{ro ? "Ce exersezi azi?" : "Time to practise"}</h2>
-              <div className="mt-9 divide-y divide-white/20 border-y border-white/20">
-                {resources.map(item => (
-                  <Link key={item.href} href={item.href} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 py-5">
-                    <span className="text-xl font-semibold tracking-tight group-hover:text-primary sm:text-2xl">{item.title}</span>
-                    <span className="col-start-1 max-w-md leading-6 text-muted-foreground">{item.detail}</span>
-                    <ArrowUpRight className="col-start-2 row-start-1 text-primary motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </Link>
-                ))}
-              </div>
+        <StudioNight id="practice">
+          <div className="mx-auto grid max-w-[75rem] items-start gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+            <h2 className={heading}>{ro ? "Ce exersezi azi?" : "Time to practise"}</h2>
+            <div className="divide-y divide-white/20 border-y border-white/20">
+              {resources.map(item => (
+                <Link key={item.href} href={item.href} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 py-5">
+                  <span className="text-xl font-semibold tracking-tight group-hover:text-primary sm:text-2xl">{item.title}</span>
+                  <span className="col-start-1 max-w-md leading-6 text-muted-foreground">{item.detail}</span>
+                  <ArrowUpRight className="col-start-2 row-start-1 text-primary motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </Link>
+              ))}
             </div>
-            <Orion />
           </div>
         </StudioNight>
         <section className={container + " py-16 sm:py-24"}>

@@ -6,7 +6,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/BrandMark";
-import { ConstellationField } from "@/components/marketing/ConstellationField";
+import { StarField } from "@/components/marketing/StarField";
 import { SparkleField } from "@/components/marketing/SparkleField";
 import { getSiteLocale, type SiteLocale } from "@/config/languages";
 import { marketingContent } from "@/config/marketing";
@@ -130,7 +130,7 @@ export default function StoryScroller() {
 
   return (
     <section className="relative isolate overflow-x-clip bg-[#0d0e10] py-24 text-white sm:py-32">
-      <ConstellationField />
+      <StarField />
       <div className="relative z-10 px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <div className="max-w-3xl"><p className="text-sm font-medium text-white/55">{content.eyebrow}</p><h2 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">{content.title}</h2><p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-white/58 sm:text-lg">{content.description}</p></div>
         <div className="mt-16 grid gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(26rem,0.98fr)] lg:items-start lg:gap-8">
