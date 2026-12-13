@@ -240,6 +240,18 @@
   outline-offset: 3px;
 }
 
+.sx-brand [data-slot="dialog-close"] {
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-brand[data-slot="dialog-content"] {
+    animation: none;
+  }
+}
+
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -340,25 +352,6 @@
 @keyframes sx-constellation-trace {
   0%, 100% { opacity: 0.3; stroke-dashoffset: 0; }
   50% { opacity: 0.72; stroke-dashoffset: -22; }
-}
-
-@keyframes sx-education-hero-cycle {
-  0% {
-    opacity: 0;
-    transform: scale(1.02);
-  }
-  5% {
-    opacity: 1;
-    transform: scale(1.025);
-  }
-  25% {
-    opacity: 1;
-    transform: scale(1.055);
-  }
-  32%, 100% {
-    opacity: 0;
-    transform: scale(1.07);
-  }
 }
 
 @keyframes sx-mascot-float {
@@ -486,16 +479,6 @@
     color: currentColor;
   }
 
-  .sx-education-hero-frame {
-    opacity: 0;
-    animation: sx-education-hero-cycle 28s ease-in-out infinite;
-    will-change: opacity, transform;
-  }
-
-  .sx-education-hero-frame-first {
-    opacity: 1;
-  }
-
   .sx-mascot-float {
     animation: sx-mascot-float 6.8s ease-in-out infinite;
     filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.14));
@@ -564,7 +547,6 @@
   .sx-constellation-dust,
   .sx-constellation-star,
   .sx-constellation-line,
-  .sx-education-hero-frame,
   .sx-mascot-float {
     animation: none;
   }
@@ -581,14 +563,6 @@
     animation: none;
   }
 
-  .sx-education-hero-frame {
-    opacity: 0;
-    transform: none;
-  }
-
-  .sx-education-hero-frame-first {
-    opacity: 1;
-  }
 }
 
 @layer components {

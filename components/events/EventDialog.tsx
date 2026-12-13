@@ -66,22 +66,20 @@ export function EventDialog({
   return (
     <Dialog open={Boolean(event)} onOpenChange={onOpenChange}>
       <DialogContent
-        aria-label={content.close}
-        className="max-h-[calc(100svh-1rem)] w-[min(calc(100vw-1.5rem),920px)] gap-0 overflow-hidden rounded-[18px] p-0 sm:max-h-[min(92svh,900px)] sm:overflow-y-auto sm:max-w-none"
+        className="sx-brand max-h-[calc(100svh-1rem)] w-[min(calc(100vw-1.5rem),920px)] gap-0 overflow-y-auto rounded-[18px] p-0 sm:max-h-[min(92svh,900px)] sm:max-w-none"
       >
         <div>
-          <div className="relative h-24 overflow-hidden bg-muted sm:h-64">
+          <div className={showGallery ? "relative aspect-[1.4] max-h-[50svh] overflow-hidden bg-foreground sm:aspect-video" : "relative h-40 overflow-hidden bg-muted sm:h-56"}>
             <Image
               src={activeImage}
               alt=""
               fill
               sizes="920px"
-              className="object-cover"
+              className={showGallery ? "object-contain" : "object-cover"}
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-5 flex flex-wrap items-center gap-2 sm:left-7">
-              <p className="rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+            <div className="absolute bottom-4 left-5 hidden items-center gap-2 sm:left-7 sm:flex">
+              <p className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-white">
                 {content.category[event.category]}
               </p>
               {ongoing ? (
@@ -91,11 +89,12 @@ export function EventDialog({
               ) : null}
             </div>
             {showGallery ? (
-              <div className="absolute bottom-4 right-5 flex items-center gap-1.5 sm:right-7">
+              <div className="absolute right-4 bottom-3 flex items-center gap-2 sm:right-7">
                 <Button
                   type="button"
                   size="icon"
                   variant="secondary"
+                  className="size-11 cursor-pointer rounded-full"
                   aria-label={`${content.galleryPrevious} (${galleryIndex + 1}/${galleryImages.length})`}
                   onClick={() =>
                     updateGalleryIndex(
@@ -105,13 +104,14 @@ export function EventDialog({
                 >
                   <ArrowLeft />
                 </Button>
-                <span className="rounded-md border border-white/20 bg-black/55 px-2.5 py-1.5 font-mono text-[10px] text-white backdrop-blur-md">
+                <span aria-live="polite" className="rounded-md bg-foreground px-2.5 py-1.5 text-sm text-white tabular-nums">
                   {galleryIndex + 1}/{galleryImages.length}
                 </span>
                 <Button
                   type="button"
                   size="icon"
                   variant="secondary"
+                  className="size-11 cursor-pointer rounded-full"
                   aria-label={`${content.galleryNext} (${galleryIndex + 1}/${galleryImages.length})`}
                   onClick={() =>
                     updateGalleryIndex((current) => (current + 1) % galleryImages.length)
@@ -122,17 +122,17 @@ export function EventDialog({
               </div>
             ) : null}
           </div>
-          <div className="p-3 sm:px-7 sm:py-6">
-            <DialogHeader className="pr-8 text-left">
+          <div className="p-5 sm:px-7 sm:py-6">
+            <DialogHeader className="text-left">
               <DialogTitle className="text-balance text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">
                 {event.title}
               </DialogTitle>
-              <DialogDescription className="max-w-3xl text-xs leading-4 sm:text-sm sm:leading-6">
+              <DialogDescription className="max-w-3xl text-sm leading-6 sm:text-base">
                 {event.description}
               </DialogDescription>
             </DialogHeader>
 
-            <div className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-[12px] border bg-border sm:mt-5">
+            <div className="mt-5 grid gap-3 border-y py-4 sm:grid-cols-3">
               {[
                 {
                   icon: CalendarDays,
@@ -142,7 +142,7 @@ export function EventDialog({
                 {
                   icon: MapPin,
                   label: content.location,
-                  value: event.location,
+                  value: event.location === "BJPIBR" ? content.library : event.location,
                 },
                 {
                   icon: UsersRound,
@@ -152,12 +152,9 @@ export function EventDialog({
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.label} className="bg-background p-2 sm:p-3.5">
-                    <Icon className="size-3.5 sm:size-4" />
-                    <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-muted-foreground sm:mt-3 sm:text-[10px] sm:tracking-[0.13em]">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-xs leading-4 sm:text-sm sm:leading-5">{item.value}</p>
+                  <div key={item.label} className="grid gap-1 text-sm">
+                    <p className="flex items-center gap-2 font-semibold"><Icon aria-hidden className="size-4" />{item.label}</p>
+                    <p className="text-muted-foreground">{item.value}</p>
                   </div>
                 );
               })}

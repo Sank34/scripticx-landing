@@ -87,7 +87,7 @@ export const marketingContent = {
     ],
   },
   showcase: {
-    title: "All the useful bits. One platform.",
+    title: "How the platform works",
     tabs: [
       {
         key: "editor",

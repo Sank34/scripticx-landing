@@ -5,7 +5,7 @@ export const developmentWebsite = {
       "ScripticX designs and builds business websites and online stores for companies in Brăila. See our work and request a quote.",
     heading: "Websites for businesses in Brăila",
     intro:
-      "We design and build business websites, online stores and redesigns. Tell us what your business needs and we’ll put together a quote.",
+      "We build business websites, online stores and apps. Already have a site? Tell us what gets in your way.",
     quote: "Request a quote",
     work: "See our work",
     contactHeading: "Tell us about your website",
@@ -31,7 +31,7 @@ export const developmentWebsite = {
       {
         question: "Can you help after launch?",
         answer:
-          "Yes. We can agree on ongoing support for updates, maintenance and improvements once the site is live.",
+          "Yes. We offer a monthly retainer for ongoing maintenance, updates and improvements. We agree on priorities and how much time to set aside each month.",
       },
     ],
   },
@@ -41,7 +41,7 @@ export const developmentWebsite = {
       "ScripticX creează site-uri de prezentare și magazine online pentru firme din Brăila. Vezi proiectele noastre și cere o ofertă pentru site-ul tău.",
     heading: "Site-uri web pentru firme din Brăila",
     intro:
-      "Facem site-uri de prezentare, magazine online și redesign pentru site-uri existente. Spune-ne ce vrei să facă site-ul pentru afacerea ta și îți trimitem o ofertă.",
+      "Facem site-uri de prezentare, magazine online și aplicații. Dacă ai deja un site, putem începe cu ce te încurcă la el.",
     quote: "Cere o ofertă",
     work: "Vezi proiectele",
     contactHeading: "Spune-ne ce site vrei să faci",
@@ -67,7 +67,7 @@ export const developmentWebsite = {
       {
         question: "Vă ocupați de site și după lansare?",
         answer:
-          "Da. Putem stabili separat un plan de suport pentru actualizări, mentenanță și îmbunătățiri după lansare.",
+          "Da. Oferim un abonament lunar pentru mentenanță, actualizări și îmbunătățiri. Stabilim împreună prioritățile și cât timp rezervăm în fiecare lună.",
       },
     ],
   },

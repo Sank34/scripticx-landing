@@ -62,7 +62,7 @@ export function ContactForm({ locale, quote }: { locale: SiteLocale; quote: bool
   }
 
   return (
-    <section aria-labelledby="contact-form-heading" className="rounded-2xl border bg-card p-5 sm:p-8">
+    <section aria-labelledby="contact-form-heading" className="min-w-0 rounded-2xl border bg-card p-5 shadow-[6px_7px_0_var(--marker)] sm:p-8">
       <h2 id="contact-form-heading" className="text-balance text-2xl font-semibold tracking-tight">
         {quote ? content.quoteForm : content.form}
       </h2>
@@ -117,7 +117,7 @@ export function ContactForm({ locale, quote }: { locale: SiteLocale; quote: bool
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <Button type="submit" disabled={sending} className="min-h-11 px-5">
+          <Button type="submit" disabled={sending} className="min-h-12 max-w-full rounded-xl px-5 font-semibold whitespace-normal">
             {sending ? content.sending : quote ? content.submitQuote : content.submit}
           </Button>
           <Link href="/legal/privacy" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">

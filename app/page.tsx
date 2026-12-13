@@ -2,9 +2,8 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import StudioAlbum from "@/components/marketing/StudioAlbum";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
-import { ConstellationField } from "@/components/marketing/ConstellationField";
+import { action, container, heading, StudioNight, textLink, workshopPath } from "@/components/marketing/Studio";
 import MiniScriptDemo from "@/components/marketing/MiniScriptDemo";
-import Mousey from "@/components/marketing/Mousey";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
@@ -66,12 +65,6 @@ const home = {
   },
 };
 
-const workshopPath = "/events/workshops/programming-1-3-july-26";
-const container = "mx-auto max-w-[86rem] px-5 sm:px-8";
-const heading = "text-balance text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.05] font-bold tracking-[-0.055em]";
-const action = "min-h-12 rounded-xl px-5 font-semibold sm:px-7 sm:text-base";
-const textLink = "inline-flex min-h-11 items-center font-medium underline decoration-current/40 underline-offset-5 hover:decoration-current";
-
 export default async function Page() {
   const locale = getSiteLocale(await getLocale());
   const copy = home[locale];
@@ -112,11 +105,7 @@ export default async function Page() {
           </div>
         </section>
 
-        <section id="work" className="studio-work sx-brand-inverse bg-background py-16 text-foreground sm:py-24">
-          <div className="studio-projects pointer-events-none absolute inset-0 overflow-hidden opacity-65">
-            <ConstellationField prominent />
-          </div>
-          <div className={container + " relative"}>
+        <StudioNight id="work">
             <div className="flex flex-wrap items-center justify-between gap-5">
               <h2 className={heading}>{copy.projects}</h2>
               <Button asChild size="lg" className={action}>
@@ -136,8 +125,7 @@ export default async function Page() {
               ))}
             </div>
             <Link className={textLink} href="/development">{copy.serviceLink}</Link>
-          </div>
-        </section>
+        </StudioNight>
 
         <section id="company" className={container + " scroll-mt-16 py-16 sm:py-24 lg:py-32"}>
           <div id="workshops" className="grid scroll-mt-24 items-center gap-9 md:grid-cols-2 lg:gap-24">
@@ -152,11 +140,12 @@ export default async function Page() {
                 <Link className={textLink} href="/events">{copy.workshops}</Link>
               </div>
             </div>
-            <div id="mousey" className="relative mx-3 mb-5 rotate-[-2deg]">
-              <Image src={`${workshopPath}/IMG_1131.jpg`} width={1200} height={800}
-                sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
-                className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
-              <Mousey romanian={locale === "ro"} />
+            <div className="relative mx-3 mb-5 rotate-[-2deg]">
+            <Image src={`${workshopPath}/IMG_1131.jpg`} width={1200} height={800}
+              sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
+              className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
+            <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
+              className="absolute -bottom-[10%] -left-[5%] w-[16%] -rotate-6" />
             </div>
           </div>
           <div id="demo" className="relative mt-14 grid items-center gap-8 overflow-hidden rounded-3xl bg-secondary p-4 sm:p-9 lg:mt-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-14 lg:p-14">

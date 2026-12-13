@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
 import { ContactForm } from "@/components/marketing/ContactForm";
+import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { contactContent, contactDepartments, type ContactDepartment } from "@/config/contact";
 import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
@@ -28,11 +29,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="pt-16">
-        <div className="mx-auto max-w-[74rem] px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <main className="studio-intro sx-brand pt-16">
+        <div className="studio-wave bottom-auto! h-[25rem]" aria-hidden="true"><BracketWaveField theme="light" animateOnce /></div>
+        <div className="relative mx-auto max-w-[78rem] px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
           <header className="max-w-xl">
-            <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.05em] sm:text-6xl">{content.title}</h1>
-            <p className="mt-4 text-pretty leading-7 text-muted-foreground sm:text-lg">{content.description}</p>
+            <h1 className="text-5xl font-extrabold leading-[1.05] tracking-[-0.05em] sm:text-7xl">{content.title}</h1>
             <Link href="#contact-team" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4 lg:hidden">
               {content.team}
             </Link>
@@ -42,7 +43,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <ContactForm locale={locale} quote={source === "development"} />
 
             <section id="contact-team" aria-labelledby="contact-team-heading" className="min-w-0 scroll-mt-20 lg:pt-3">
-              <h2 id="contact-team-heading" className="text-xl font-semibold tracking-tight">{content.team}</h2>
+              <h2 id="contact-team-heading" className="flex items-end justify-between gap-4 text-2xl font-bold tracking-tight">
+                {content.team}
+                <Image src="/brand/mascota-soricel.png" width={402} height={677} alt="" className="-mt-16 -mb-5 mr-4 w-16 rotate-6" />
+              </h2>
               <ul className="mt-4 divide-y border-y">
                 {departments.map((department) => {
                   const person = teamMembers.find(({ slug }) => slug === contactDepartments[department]);

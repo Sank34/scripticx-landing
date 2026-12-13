@@ -1,118 +1,36 @@
 "use client";
 
-import type { SiteLocale } from "@/config/languages";
-import type { ScripticxEvent } from "@/types/events";
-import { eventSettings } from "@/config/events";
+import { ArrowUpRight } from "lucide-react";
 import { eventsContent } from "@/config/events-content";
-import { formatEventDate, formatEventMonth } from "@/lib/event-dates";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight, MapPin, UsersRound } from "lucide-react";
+import type { SiteLocale } from "@/config/languages";
+import { formatEventDate } from "@/lib/event-dates";
 import { isOngoingEvent } from "@/lib/events-data";
+import type { ScripticxEvent } from "@/types/events";
 
-function EventArtwork({
-  event,
-  priority = false,
-}: {
-  event: ScripticxEvent;
-  priority?: boolean;
-}) {
-  return (
-    <Image
-      src={event.image ?? eventSettings.defaultImage}
-      alt=""
-      fill
-      priority={priority}
-      sizes="(max-width: 768px) 100vw, 42vw"
-      className={
-        event.imageFit === "contain"
-          ? "object-contain"
-          : "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-      }
-    />
-  );
-}
-
-export function EventCard({
-  event,
-  locale,
-  index,
-  now,
-  onSelect,
-}: {
+export function EventCard({ event, locale, now, onSelect }: {
   event: ScripticxEvent;
   locale: SiteLocale;
-  index: number;
   now: Date;
   onSelect: (event: ScripticxEvent) => void;
 }) {
   const content = eventsContent[locale];
-  const ongoing = isOngoingEvent(event, now);
-
   return (
-    <motion.button
+    <button
       type="button"
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{
-        duration: 0.42,
-        delay: index * 0.045,
-        ease: [0.22, 1, 0.36, 1],
-      }}
       onClick={() => onSelect(event)}
-      aria-label={`${content.details}: ${event.title}`}
-      className="group grid w-full overflow-hidden rounded-[16px] border bg-background text-left transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_18px_50px_rgba(15,23,42,.08)] sm:grid-cols-[13rem_1fr]"
+      aria-haspopup="dialog"
+      aria-label={content.details + ": " + event.title + ", " + formatEventDate(event, locale)}
+      className="group grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-3 border-t py-6 text-left hover:bg-secondary focus-visible:bg-secondary sm:px-4 md:grid-cols-[1fr_13rem_auto] md:gap-6"
     >
-      <div
-        className="relative min-h-[13rem] overflow-hidden bg-muted sm:h-60 sm:min-h-0"
-        style={{ backgroundColor: event.imageBackground }}
-      >
-        <EventArtwork event={event} priority={index === 0} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-        <div className="absolute bottom-4 left-4 rounded-[10px] border border-white/20 bg-black/55 px-3.5 py-2.5 text-white backdrop-blur-md">
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/75">
-            {formatEventMonth(event.startAt, locale)}
-          </p>
-        </div>
-      </div>
-      <div className="flex min-h-[15rem] flex-col p-5 sm:h-60 sm:min-h-0">
-        <div className="flex items-center justify-between gap-5">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="rounded-full border px-2.5 py-1 text-[11px] text-muted-foreground">
-              {content.category[event.category]}
-            </span>
-            {ongoing ? (
-              <span className="rounded-full bg-foreground px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-background">
-                {content.ongoing}
-              </span>
-            ) : null}
-          </div>
-          <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
-        </div>
-        <div className="mt-auto pt-5">
-          <p className="text-xs font-medium text-muted-foreground">
-            {formatEventDate(event, locale)}
-          </p>
-          <h3 className="mt-2 text-balance text-2xl font-semibold tracking-[-0.03em]">
-            {event.title}
-          </h3>
-          <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-5 text-muted-foreground">
-            {event.summary}
-          </p>
-          <div className="mt-4 flex min-w-0 gap-5 border-t pt-3 text-xs text-muted-foreground">
-            <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
-              <MapPin className="size-3.5 shrink-0" />
-              {event.location}
-            </span>
-            <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
-              <UsersRound className="size-3.5 shrink-0" />
-              {event.audience}
-            </span>
-          </div>
-        </div>
-      </div>
-    </motion.button>
+      <span>
+        <span className="text-sm font-medium text-muted-foreground">
+          {formatEventDate(event, locale)} · {content.category[event.category]}
+          {isOngoingEvent(event, now) && " · " + content.ongoing}
+        </span>
+        <span className="mt-1 block text-balance text-xl font-semibold tracking-tight sm:text-2xl">{event.title}</span>
+      </span>
+      <span className="col-start-1 text-sm text-muted-foreground md:col-auto">{event.location === "BJPIBR" ? content.library : event.location}</span>
+      <ArrowUpRight aria-hidden className="col-start-2 row-start-1 motion-safe:transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 md:col-auto md:row-auto" />
+    </button>
   );
 }

@@ -12,8 +12,8 @@ export const siteConfig = {
    * and in the Organization structured data so every source says the same thing.
    */
   definitions: {
-    ro: "ScripticX este o organizație din România cu trei direcții: Centrul Educațional (programe de informatică și machine learning, workshop-uri gratuite), ScripticX Development (site-uri și aplicații pentru clienți, cu un portal dedicat fiecărui client) și Platforma ScripticX (un spațiu de învățare construit în jurul limbajului MiniScript+).",
-    en: "ScripticX is a Romanian organization with three parts: the Education Center (informatics and machine learning programs, free workshops), ScripticX Development (websites and apps for clients, with a dedicated client portal), and the ScripticX Platform (a learning workspace built around the MiniScript+ language).",
+    ro: "La ScripticX, în Brăila, dezvoltăm site-uri și aplicații pentru clienți și predăm informatică elevilor. Am construit și platforma pe care exersăm împreună.",
+    en: "At ScripticX in Brăila, Romania, we build websites and apps for clients and teach computer science to students. We also built the platform we use to practise together.",
   },
   organization: {
     foundingDate: "2026-02",

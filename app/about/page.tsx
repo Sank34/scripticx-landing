@@ -1,199 +1,103 @@
 import type { Metadata } from "next";
-import { getLocale } from "next-intl/server";
-
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
-import { Reveal } from "@/components/marketing/Reveal";
+import { action, container, heading, StudioHero, StudioNight, textLink, workshopPath } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { aboutContent } from "@/config/about";
 import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
-import { partners } from "@/config/partners";
 import { teamMembers } from "@/config/team";
-import { formatEventDate } from "@/lib/event-dates";
-import { getEvents, hasConfirmedDate } from "@/lib/events-data";
 import { absoluteUrl, createPageMetadata, localizedPath, siteConfig } from "@/lib/metadata";
 import { JsonLd, organizationId, websiteId } from "@/lib/structured-data";
 import { getTeamMember } from "@/lib/team-data";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
   return createPageMetadata({
-    locale,
+    locale: await getLocale(),
     path: "/about",
     title: { en: aboutContent.en.metadata.title, ro: aboutContent.ro.metadata.title },
-    description: {
-      en: aboutContent.en.metadata.description,
-      ro: aboutContent.ro.metadata.description,
-    },
+    description: { en: aboutContent.en.metadata.description, ro: aboutContent.ro.metadata.description },
   });
 }
 
-const sectionTitle = "text-2xl font-semibold tracking-[-0.03em] sm:text-3xl";
-const sectionLead = "mt-3 max-w-2xl text-pretty text-base leading-7 text-muted-foreground";
-const textLink = "font-medium underline decoration-foreground/30 underline-offset-4 transition hover:decoration-foreground";
-
 export default async function AboutPage() {
   const locale = getSiteLocale(await getLocale());
+  const ro = locale === "ro";
   const content = aboutContent[locale];
+  const roles = await getTranslations("Team.roles");
   const founder = getTeamMember(siteConfig.organization.founderSlug)!;
-  const organizedEvents = getEvents(locale)
-    .filter(hasConfirmedDate)
-    .sort((a, b) => b.startAt.localeCompare(a.startAt));
-
   const pageUrl = absoluteUrl(localizedPath("/about", locale));
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          "@id": pageUrl,
-          url: pageUrl,
-          name: content.metadata.title,
-          description: content.metadata.description,
-          inLanguage: locale,
-          isPartOf: { "@id": websiteId },
-          mainEntity: { "@id": organizationId },
-        }}
-      />
-      <main className="pt-16">
-        <section className="border-b">
-          <div className="mx-auto max-w-[var(--sx-max-content)] px-4 pb-14 pt-16 sm:px-6 sm:pt-20 lg:px-8 lg:pb-20 lg:pt-24">
-            <Reveal>
-              <p className="text-sm font-medium text-muted-foreground">{content.eyebrow}</p>
-              <h1 className="mt-4 text-balance text-5xl font-semibold tracking-[-0.05em] sm:text-6xl lg:text-7xl">
-                {content.title}
-              </h1>
-              <p className="mt-8 max-w-3xl text-pretty text-xl leading-9 sm:text-2xl sm:leading-10">
-                {siteConfig.definitions[locale]}
-              </p>
-            </Reveal>
-
-            <dl className="mt-12 grid border-l border-t sm:grid-cols-3">
-              <div className="border-b border-r p-5">
-                <dt className="text-sm text-muted-foreground">{content.facts.founded}</dt>
-                <dd className="mt-1 text-lg font-medium">{content.facts.foundedValue}</dd>
-              </div>
-              <div className="border-b border-r p-5">
-                <dt className="text-sm text-muted-foreground">{content.facts.founder}</dt>
-                <dd className="mt-1 text-lg font-medium">
-                  <Link href={`/members/${founder.slug}`} className={textLink}>
-                    {founder.name}
-                  </Link>
-                </dd>
-              </div>
-              <div className="border-b border-r p-5">
-                <dt className="text-sm text-muted-foreground">{content.facts.location}</dt>
-                <dd className="mt-1 text-lg font-medium">{content.facts.locationValue}</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
-        <section className="border-b py-16 sm:py-20">
-          <div className="mx-auto max-w-[var(--sx-max-content)] px-4 sm:px-6 lg:px-8">
-            <h2 className={sectionTitle}>{content.parts.title}</h2>
-            <div className="mt-8 grid border-l border-t lg:grid-cols-3">
-              {content.parts.items.map((part) => (
-                <article key={part.key} className="flex flex-col border-b border-r p-6 sm:p-8">
-                  <h3 className="text-xl font-semibold tracking-[-0.025em]">{part.name}</h3>
-                  <p className="mt-4 flex-1 text-pretty leading-7 text-muted-foreground">{part.description}</p>
-                  <Link href={part.href} className={`mt-6 self-start ${textLink}`}>
-                    {part.link}
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b py-16 sm:py-20">
-          <div className="mx-auto grid max-w-[var(--sx-max-content)] gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-end lg:px-8">
-            <div>
-              <h2 className={sectionTitle}>{content.free.title}</h2>
-              <p className={sectionLead}>{content.free.description}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" asChild>
-                <Link href={links.youtube} target="_blank" rel="noreferrer">
-                  {content.free.youtube}
+    <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": pageUrl,
+        url: pageUrl,
+        name: content.metadata.title,
+        description: content.metadata.description,
+        inLanguage: locale,
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": organizationId },
+      }} />
+      <main className="sx-brand pt-16">
+        <StudioHero
+          title={content.title}
+          intro={siteConfig.definitions[locale]}
+          primary={{ href: links.contact, label: ro ? "Scrie-ne" : "Get in touch" }}
+          secondary={{ href: "/partners", label: content.partners.all }}
+        >
+          <ul id="team" aria-label={content.team.title} className="mx-auto grid w-[96%] grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+            {teamMembers.map(member => (
+              <li key={member.slug} className="relative odd:-rotate-3 even:rotate-2 hover:z-10 focus-within:z-10">
+                <Link href={"/members/" + member.slug} className="group studio-print block bg-white p-2 pb-3 text-center motion-safe:transition-transform motion-safe:hover:-translate-y-2 motion-safe:focus-visible:-translate-y-2">
+                  <Image src={member.image} width={330} height={330} alt="" sizes="(min-width:1024px) 15vw, 40vw" className="aspect-square w-full object-cover object-top" />
+                  <span className="mt-2 block text-sm font-semibold group-hover:underline sm:text-base">{member.name}</span>
+                  <span className="block text-xs leading-5 text-muted-foreground">{roles(member.roles[0])}</span>
                 </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href={links.platform}>{content.free.platform}</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b py-16 sm:py-20">
-          <div className="mx-auto max-w-[var(--sx-max-content)] px-4 sm:px-6 lg:px-8">
-            <h2 className={sectionTitle}>{content.events.title}</h2>
-            <p className={sectionLead}>{content.events.description}</p>
-            <ul className="mt-8 border-t">
-              {organizedEvents.map((event) => (
-                <li
-                  key={event.id}
-                  className="grid gap-1 border-b py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-6"
-                >
-                  <span className="text-sm text-muted-foreground">{formatEventDate(event, locale)}</span>
-                  <span className="font-medium">{event.title}</span>
-                  <span className="text-sm text-muted-foreground">{event.location}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/events" className={`mt-6 inline-block ${textLink}`}>
-              {content.events.all}
-            </Link>
-          </div>
-        </section>
-
-        <section className="border-b py-16 sm:py-20">
-          <div className="mx-auto grid max-w-[var(--sx-max-content)] gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+              </li>
+            ))}
+          </ul>
+        </StudioHero>
+        <StudioNight>
+          <dl className="grid gap-8 sm:grid-cols-3">
             <div>
-              <h2 className={sectionTitle}>{content.partners.title}</h2>
-              <p className={sectionLead}>{content.partners.description}</p>
-              <ul className="mt-6 border-t">
-                {partners.map((partner) => (
-                  <li key={partner.name} className="border-b">
-                    <Link
-                      href={partner.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block py-3 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {partner.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/partners" className={`mt-6 inline-block ${textLink}`}>
-                {content.partners.all}
-              </Link>
+              <dt className="text-primary">{content.facts.founded}</dt>
+              <dd className="mt-2 text-2xl font-bold tracking-tight lg:text-4xl">{content.facts.foundedValue}</dd>
             </div>
-
             <div>
-              <h2 className={sectionTitle}>{content.team.title}</h2>
-              <p className={sectionLead}>{content.team.description}</p>
-              <ul className="mt-6 border-t">
-                {teamMembers.map((member) => (
-                  <li key={member.slug} className="border-b">
-                    <Link
-                      href={`/members/${member.slug}`}
-                      className="block py-3 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {member.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <dt className="text-primary">{content.facts.founder}</dt>
+              <dd className="mt-2 text-2xl tracking-tight lg:text-4xl">
+                <Link href={"/members/" + founder.slug} className={textLink + " font-bold!"}>{founder.name}</Link>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-primary">{content.facts.location}</dt>
+              <dd className="mt-2 text-2xl font-bold tracking-tight lg:text-4xl">{content.facts.locationValue}</dd>
+            </div>
+          </dl>
+        </StudioNight>
+        <section className={container + " grid items-center gap-12 py-16 sm:py-24 md:grid-cols-2 lg:gap-24"}>
+          <div className="mx-3 -rotate-2">
+            <Image src={workshopPath + "/IMG_1178.jpg"} width={1200} height={800} alt={ro ? "Atelier de programare în Brăila" : "Coding workshop in Brăila"} sizes="(min-width:768px) 45vw, 90vw" className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
+          </div>
+          <div>
+            <h2 className={heading}>{ro ? "Unde ne găsești" : "Where to find us"}</h2>
+            <p className="mt-6 max-w-lg leading-7 text-muted-foreground">{content.events.description}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Button asChild size="lg" className={action}><Link href="/events">{content.events.all}</Link></Button>
+              <Link href={links.youtube} className={textLink}>{content.free.youtube}</Link>
             </div>
           </div>
         </section>
+        <nav className={container + " flex flex-wrap gap-x-8 gap-y-2 border-t py-10"}>
+          {content.parts.items.map(part => <Link key={part.key} href={part.href} className={textLink}>{part.link}</Link>)}
+        </nav>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

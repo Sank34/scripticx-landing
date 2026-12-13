@@ -9,6 +9,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Footer from "@/components/Footer";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
 import { Reveal } from "@/components/marketing/Reveal";
+import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { Button } from "@/components/ui/button";
 import { absoluteUrl, createPageMetadata, localizedPath, siteConfig } from "@/lib/metadata";
 import { getPersonId, getTeamMember } from "@/lib/team-data";
@@ -101,24 +102,23 @@ export default async function MemberPage({ params }: MemberPageProps) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <main className="pt-16">
-        <section className="relative overflow-hidden border-b">
-          <div className="sx-grid-fade absolute inset-0 -z-20" aria-hidden="true" />
-          <div className="sx-hero-aura absolute inset-x-0 top-0 -z-10 h-[44rem]" aria-hidden="true" />
-          <div className="mx-auto max-w-[var(--sx-max-content)] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <main className="sx-brand pt-16">
+        <section className="studio-intro">
+          <div className="studio-wave opacity-30!" aria-hidden="true"><BracketWaveField theme="light" animateOnce /></div>
+          <div className="relative mx-auto max-w-[78rem] px-5 py-10 sm:px-8 lg:py-16">
             <Reveal>
               <Link
-                href="/#team"
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                href="/about#team"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ArrowLeft className="size-4" />
                 {translate("profile.back")}
               </Link>
             </Reveal>
 
-            <div className="mt-8 grid items-stretch border-l border-t bg-background lg:grid-cols-[0.92fr_1.08fr]">
-              <Reveal className="border-b border-r p-3 sm:p-5" distance={16}>
-                <div className="relative min-h-[28rem] h-full overflow-hidden bg-muted sm:min-h-[38rem]">
+            <div className="mt-8 grid items-center gap-12 pb-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+              <Reveal className="studio-print relative mx-auto w-[86%] max-w-md -rotate-2 bg-white p-3 pb-7" distance={16}>
+                <div className="relative aspect-[.88] overflow-hidden bg-muted">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -130,15 +130,14 @@ export default async function MemberPage({ params }: MemberPageProps) {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.08} className="flex min-h-full flex-col border-b border-r p-6 sm:p-10 lg:p-14" distance={16}>
-                <p className="text-sm font-medium text-muted-foreground">{translate("profile.eyebrow")}</p>
-                <h1 className="mt-4 text-balance text-5xl font-semibold tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+              <Reveal delay={0.08} className="flex flex-col" distance={16}>
+                <h1 className="text-balance text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl lg:text-7xl">
                   {member.name}
                 </h1>
 
                 <div className="mt-7 flex flex-wrap gap-2">
                   {member.roles.map((role) => (
-                    <span key={role} className="rounded-full border bg-background px-3 py-1.5 text-sm text-muted-foreground">
+                    <span key={role} className="bg-(--leaf) px-2 py-1 text-sm font-semibold">
                       {translate(`roles.${role}`)}
                     </span>
                   ))}
@@ -155,14 +154,14 @@ export default async function MemberPage({ params }: MemberPageProps) {
                   <div className="border-t pt-8">
                     <h2 className="text-sm font-medium">{translate("profile.contact")}</h2>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <Button asChild>
+                      <Button asChild size="lg" className="min-h-12 rounded-xl">
                         <Link href={emailHref}>
                           <Mail />
                           {member.email ? translate("email") : translate("contactMember")}
                         </Link>
                       </Button>
                       {member.linkedin && (
-                        <Button variant="outline" asChild>
+                        <Button variant="outline" asChild size="lg" className="min-h-12 rounded-xl">
                           <Link href={member.linkedin} target="_blank" rel="noreferrer">
                             <LinkedInIcon className="size-4" />
                             {translate("linkedin")}

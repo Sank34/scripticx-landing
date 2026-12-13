@@ -27,7 +27,7 @@ export function DevelopmentCapabilities({ items }: { items: DevelopmentContent["
   }, [items]);
 
   return (
-    <div className="mt-14 border-t" style={{ minHeight: reservedHeight }} data-capabilities-accordion>
+    <div className="min-w-0 border-t" style={{ minHeight: active ? reservedHeight : undefined }} data-capabilities-accordion>
       {items.map((item, index) => {
         const expanded = active === item.key;
         const triggerId = `${id}-${item.key}-trigger`;
@@ -41,17 +41,17 @@ export function DevelopmentCapabilities({ items }: { items: DevelopmentContent["
                 type="button"
                 aria-expanded={expanded}
                 aria-controls={panelId}
-                onClick={() => setActive(item.key)}
+                onClick={() => setActive(expanded ? "" : item.key)}
                 onKeyDown={event => {
                   const next = event.key === "ArrowDown" ? (index + 1) % items.length
                     : event.key === "ArrowUp" ? (index + items.length - 1) % items.length
                     : event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : undefined;
                   if (next !== undefined) { event.preventDefault(); buttons.current[next]?.focus(); }
                 }}
-                className="flex min-h-24 w-full items-center gap-5 py-7 text-left focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-10"
+                className="flex min-h-16 w-full cursor-pointer items-center gap-3 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-8"
               >
                 <span className="font-mono text-xs font-normal tracking-normal text-muted-foreground">0{index + 1}</span>
-                <span className="text-2xl font-semibold tracking-[-0.035em] sm:text-4xl">{item.title}</span>
+                <span className="text-xl font-semibold tracking-[-0.035em] sm:text-3xl">{item.title}</span>
                 <Plus aria-hidden="true" className={`ml-auto size-6 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${expanded ? "rotate-45" : ""}`} />
               </button>
             </h3>
