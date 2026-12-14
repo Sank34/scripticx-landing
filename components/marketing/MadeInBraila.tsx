@@ -8,11 +8,18 @@ export function MadeInBraila({ romanian }: { romanian: boolean }) {
       <div className={container + " relative grid items-center gap-12 md:grid-cols-[1fr_.85fr] lg:gap-24"}>
         <div>
           <h2 className={heading}>Made in Brăila</h2>
-          <p className="mt-5 max-w-xl text-pretty leading-7 text-muted-foreground sm:text-lg">
-            {romanian
-              ? "La Biblioteca Județeană „Panait Istrati” am făcut loc printre cărți pentru un robot LEGO. Timp de trei zile, elevii au scris cod, iar robotul le-a urmat instrucțiunile. Uneori chiar prea literal."
-              : "At the Panait Istrati County Library, we made room for a LEGO robot among the books. For three days, students wrote code and the robot followed their instructions. Sometimes a little too literally."}
-          </p>
+          <div className="mt-5 max-w-xl space-y-4 text-pretty leading-7 text-muted-foreground sm:text-lg">
+            <p>
+              {romanian
+                ? "ScripticX a pornit de la o lucrare de atestat la informatică, într-un liceu din Brăila. Mai întâi a fost MiniScript+, un limbaj gândit să-i ajute pe copii să scrie primele linii de cod. A urmat editorul, iar în jurul lui a crescut platforma ScripticX."
+                : "What started as a high school computer science project in Brăila grew into ScripticX. First came MiniScript+, a language designed to help kids write their first lines of code. Then came the editor, and the learning platform grew around it."}
+            </p>
+            <p>
+              {romanian
+                ? "Azi, echipa noastră dezvoltă platforma și pregătește lecții și probleme de programare. La atelierele gratuite din Brăila, îi ajutăm pe copii să pună un robot în mișcare cu doar câteva linii de cod."
+                : "Today, our team develops the platform and writes lessons and coding challenges. At our free workshops in Brăila, we help kids get a robot moving with just a few lines of code."}
+            </p>
+          </div>
           <div className="mt-5 flex flex-wrap gap-x-7">
             <Link href="/partners" className={textLink}>{romanian ? "Partenerii noștri" : "Our partners"}</Link>
             <Link href="/events" className={textLink}>{romanian ? "Evenimente în Brăila" : "Events in Brăila"}</Link>
