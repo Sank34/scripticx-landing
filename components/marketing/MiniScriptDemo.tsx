@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Pause, Play, RotateCcw, StepForward } from "lucide-react";
+import { Heart, Pause, Play, RotateCcw, StepForward } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,7 +90,7 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
   ];
 
   return (
-    <div className="sx-brand-inverse relative min-w-0 overflow-hidden rounded-2xl bg-background text-foreground">
+    <div data-mouse-game className="sx-brand-inverse relative min-w-0 overflow-hidden rounded-2xl bg-background text-foreground">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 p-3 sm:px-5">
         <span className="font-mono text-sm">robot.msp</span>
         <div className="flex gap-2">
@@ -120,7 +120,10 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
           : `${romanian ? "Linia" : "Line"} ${line + 1} · ${variable} = ${step ? position : "?"}`}
       </div>
       <div className="studio-track relative h-24 bg-white" aria-hidden="true">
-        <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
+        {finished && position === target && (
+          <Heart className="absolute bottom-1/2 left-[67%] size-6 fill-emerald-300 text-emerald-900 motion-safe:animate-in motion-safe:zoom-in" />
+        )}
+        <Image data-mouse-stop src="/brand/mascota-soricel.png" width={402} height={677} alt=""
           className="absolute bottom-2 max-h-12 w-[10%] object-contain" style={{ left: `${target * 100 / 9}%` }} />
         <Image src="/brand/mascota-robotel.png" width={1355} height={1212} alt=""
           className="absolute max-h-12 w-[11%] object-contain motion-safe:transition-[left,bottom] motion-safe:duration-300"

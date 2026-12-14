@@ -1,0 +1,93 @@
+<svg viewBox="0 0 1440 310" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#153c35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Brăila • Dunărea, Turnul de Apă și podul suspendat</title>
+  <defs>
+    <g id="tree">
+      <path fill="#66d5a7" d="M-15 0c-14-1-18-22-6-28-3-15 21-27 28-10 14-7 25 12 16 21C30-2 12 5 5 0Z"/>
+      <path d="M0 13v-38m0 14-8-7m8 13 10-13"/>
+    </g>
+    <g id="poplar">
+      <path fill="#99ebbf" d="M-3 0c-18-2-9-67 3-68 9 0 27 68-3 68Z"/>
+      <path d="M0 17v-55m0 19 6-10"/>
+    </g>
+    <g id="house">
+      <path fill="#fffdf3" d="M0 0v-44h73V0"/>
+      <path fill="#56c696" d="M-4-44 12-65h48l17 21Z"/>
+      <path d="M7-39h59m-51 9v9m15-9v9m13-9v9m15-9v9M15-10v9m43-9v9" stroke-width="4"/>
+      <path fill="#96dfc5" d="M28 0v-6a8 8 0 0 1 16 0v6"/>
+    </g>
+    <g id="tower" fill="#ecfff5">
+      <path d="M-13 195-7 16h14l6 179h-7L2 66h-4l-4 129Z"/>
+      <path d="M-6 28H6m-12 8H6m-11 13H5m-12-27h14M-9 152H9m-17 8H8"/>
+      <path fill="#6ee7b7" d="M-17 194h34l5 8h-44Z"/>
+    </g>
+    <g id="bird"><path d="M0 0q11-3 16 7Q20-7 34-7"/></g>
+    <g id="lamp">
+      <path d="M0 0v-44q0-9 10-8m-4 2h7"/>
+    </g>
+    <path id="reflection" d="M0 0h22m8 0h48m-36 8h21"/>
+  </defs>
+
+  <!-- Far bank -->
+  <g fill="#beeeda" stroke="none">
+    <path d="M0 146q114-32 212-6c100 30 157-35 247 5s165-19 264 16 174-10 255-6c214 15 298-54 462-10v77H0Z"/>
+    <path d="M42 110V83h42v-9h9v12h17v24m461 80v-67h56v-13h16v16h46v64m558 0v-63h46v-19h24v13h35v69"/>
+  </g>
+  <g stroke="#3b9879" stroke-width="2">
+    <path d="M38 61h153m-129-1c4-17 20-21 34-16 9-30 58-26 60 4q15-4 20 12m-27 11h65m546 0h99m-83 0q1-12 15-11c7-21 34-15 36 2q10-2 13 8m351-30h124m-100-1c8-13 17-11 22-10 3-29 40-28 43-3q18-4 19 13"/>
+  </g>
+  <use href="#bird" x="540" y="46"/><use href="#bird" transform="translate(591 26) scale(.67)"/>
+  <use href="#bird" transform="translate(1073 71) scale(.8)"/>
+  <use href="#bird" transform="translate(1110 52) scale(.57)"/>
+
+  <!-- Suspension cables, vertical hangers and deck -->
+  <g stroke-width="1.7" stroke="#378d74">
+    <path d="M548 134v22m23-32v31m23-41v40m23-55v54m23-69v68m23-85v84m23-106v105m46-108v106m23-87v86m23-71v70m23-57v56m23-46v45m23-37v37m23-31v30m23-25v25m23-21v21m23-19v19m23-19v19m23-21v21m23-25v25m23-31v31m23-38v39m23-47v47m23-57v58m23-72v73m23-89v90m23-109v110m46-106v108m23-86v87m23-68v69m23-53v54m23-43v44m23-31v32m23-21v22m23-15v16"/>
+  </g>
+  <path d="M461 152Q612 142 709 20C819 157 1081 157 1192 20Q1295 146 1440 152"/>
+  <use href="#tower" x="709"/><use href="#tower" x="1192"/>
+  <path fill="#8fecc0" d="M432 161Q957 126 1450 161v8q-489-35-1018 0Z"/>
+  <path d="M577 162v39m9-39v39m727-40v36m10-36v36"/>
+  <path fill="#8deec2" d="M844 143v-9h22l6 8m222 1v-10h18v10"/>
+  <path d="M119 193h1321"/>
+
+  <!-- The water tower and old town -->
+  <use href="#house" x="25" y="202"/><use href="#house" x="102" y="202"/>
+  <use href="#poplar" x="188" y="166"/><use href="#poplar" x="219" y="157"/>
+  <use href="#house" x="210" y="193"/><use href="#house" x="394" y="200"/>
+  <path fill="#fff8d3" d="M288 195 293 89h53l5 106Z"/>
+  <path fill="#fdfcf2" d="m291 90-7-11-3-30 15-14h48l15 14-3 30-10 11Z"/>
+  <path fill="#56c696" d="M279 48q41-41 82 0Zm4 26h74v6h-74Z"/>
+  <path d="M320 27V12m-39 42h78m-55 0v19m31-19v19M296 88l-2 102m13-100-1 100m26-100 1 100m10-101 3 101m-27-87v12m0 15v12m0 15v12"/>
+  <path stroke-width="4" d="M291 60v7m6-7v7m16-7v7m7-7v7m7-7v7m16-7v7m6-7v7"/>
+  <use href="#poplar" x="365" y="164"/><use href="#poplar" transform="translate(387 171) scale(.8)"/>
+  <use href="#tree" x="466" y="179"/><use href="#tree" x="507" y="188"/>
+  <use href="#tree" x="5" y="185"/><use href="#tree" x="91" y="178"/><use href="#tree" x="136" y="190"/>
+  <use href="#tree" x="272" y="190"/><use href="#tree" x="367" y="194"/>
+  <use href="#lamp" x="55" y="203"/><use href="#lamp" x="200" y="203"/><use href="#lamp" x="405" y="203"/>
+  <path fill="#27765c" d="M-4 202q180-4 402 0l132-3 26 18H-4Z"/>
+  <path fill="#8edcba" d="M0 210h537v13H0"/>
+  <path fill="#a5efd2" stroke="none" d="M0 223h547l33-20 247 5 285-4 328 2v104H0Z"/>
+  <path d="M0 223h547l33-20h60m55 2h29m427 0h93m51-2h145"/>
+  <g stroke="#419d82" stroke-width="2">
+    <use href="#reflection" x="20" y="254"/><use href="#reflection" x="172" y="279"/>
+    <use href="#reflection" x="294" y="244"/><use href="#reflection" x="530" y="283"/>
+    <use href="#reflection" x="660" y="225"/><use href="#reflection" x="737" y="266"/>
+    <use href="#reflection" x="995" y="234"/><use href="#reflection" x="1112" y="273"/>
+    <use href="#reflection" x="1180" y="219"/><use href="#reflection" x="1335" y="257"/>
+    <path d="M118 237h72m209 55h40m49-48h72m358 43h93m291-12h92"/>
+  </g>
+
+  <!-- Small river ferry -->
+  <style>@media(prefers-reduced-motion:no-preference){#ferry{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translate(-3px,2px)}}}</style>
+  <g id="ferry">
+    <path fill="#fffdf3" d="M833 235v-35h85v35m-47-35v-17h39v17"/>
+    <path fill="#66d5a7" d="M827 200v-6h94v6Zm39-18h48v-5h-48Z"/>
+    <path d="M848 192v-14m42-1v-22m-48 54v10m12-10v10m12-10v10m12-10v10m12-10v10m12-10v10"/>
+    <path fill="#ffdb78" d="M889 157q-13 5-28-2v12q15 7 28 2Z"/>
+    <path fill="#195745" d="M809 227h99l35-10-19 34H824Z"/>
+    <path stroke="#baf8df" d="M820 235h87l21-6"/>
+    <circle cx="884" cy="234" r="8" fill="#fff9e0"/><circle cx="884" cy="234" r="3"/>
+    <path d="M796 252h140m-118 8h61m9 0h15"/>
+  </g>
+  <path stroke="#fff" stroke-width="4" d="M57 285h42m153-23h47m322-13h48m295 13h78m190-14h65"/>
+</svg>

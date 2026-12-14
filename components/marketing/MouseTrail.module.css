@@ -1,0 +1,50 @@
+.trail { position: relative; }
+.stop {
+  position: absolute;
+  cursor: pointer;
+  min-width: 44px;
+  max-width: 76px;
+  color: #207050;
+  z-index: 2;
+}
+.stop img {
+  width: 100%;
+  filter: drop-shadow(0 3px 1px #142d2224);
+}
+.paws {
+  width: 125%;
+  position: absolute;
+  right: 100%;
+  bottom: 3%;
+  opacity: .7;
+}
+.trail [data-mouse-stop][inert] { opacity: 0; pointer-events: none; }
+.whisper {
+  visibility: hidden;
+  position: absolute;
+  bottom: 112%;
+  right: 0;
+  white-space: nowrap;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #111f1c;
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 12px 12px 0 12px;
+  padding: 5px 10px;
+}
+.stop:is(:hover, :focus-visible) .whisper { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .trail [data-mouse-stop] { transition: opacity .16s; }
+  .stop:not([inert]) .paws g { animation: footprint .16s backwards; }
+  .stop:not([inert]) img { animation: scurry .53s .12s backwards ease-out; }
+  @keyframes footprint { from { opacity: 0; } }
+  .stop img { transition: transform .24s; transform-origin: 50% 100%; }
+  .stop:is(:hover, :focus-visible) img { transform: translateY(-9%) rotate(9deg); }
+  @keyframes scurry {
+    0% { opacity: 0; transform: translateX(-85%) rotate(-12deg); }
+    45% { opacity: 1; transform: translate(-36%, -12%) rotate(6deg); }
+    73% { transform: translate(-12%, 0); }
+    90% { transform: translate(-4%, -4%); }
+  }
+}

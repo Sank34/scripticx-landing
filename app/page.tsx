@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import StudioAlbum from "@/components/marketing/StudioAlbum";
+import StudioDesk from "@/components/marketing/StudioDesk";
+import { MouseStop, MouseTrail } from "@/components/marketing/MouseTrail";
+import { MadeInBraila } from "@/components/marketing/MadeInBraila";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { action, container, heading, StudioNight, textLink, workshopPath } from "@/components/marketing/Studio";
 import MiniScriptDemo from "@/components/marketing/MiniScriptDemo";
@@ -19,7 +21,7 @@ const home = {
     intro: "La ScripticX, în Brăila, dezvoltăm site-uri și aplicații pentru firme. La cursuri le arătăm elevilor cum se scrie codul din spatele lor.",
     courses: "Vezi programele",
     work: "Vezi proiectele",
-    workshopCaption: "Atelier de programare, Brăila",
+    workshopCaption: "Atelier în Brăila",
     robotCaption: "Primul test pe roți",
     education: "Cursuri și ateliere",
     lessons: "Începem cu ce știi deja. La cursuri lucrăm individual sau în grup, de la bazele programării până la algoritmi de concurs și machine learning.",
@@ -35,7 +37,6 @@ const home = {
     quote: "Discută un proiect",
     team: "Echipa ScripticX",
     about: "Despre ScripticX",
-    partners: "Partenerii noștri",
     contact: "Scrie-ne",
   },
   en: {
@@ -45,7 +46,7 @@ const home = {
     courses: "Explore programs",
     work: "See our work",
     workshopCaption: "Coding workshop in Brăila",
-    robotCaption: "First test on wheels",
+    robotCaption: "First test run",
     education: "Courses and workshops",
     lessons: "We start with what you already know. Learn one-on-one or in a group, from programming basics to competition algorithms and machine learning.",
     workshop: "At our free workshops in Brăila, code sometimes grows wheels. If the robot turns left instead of right, we’ve got our first bug to fix.",
@@ -60,7 +61,6 @@ const home = {
     quote: "Discuss a project",
     team: "The ScripticX team",
     about: "About ScripticX",
-    partners: "Our partners",
     contact: "Get in touch",
   },
 };
@@ -70,23 +70,19 @@ export default async function Page() {
   const copy = home[locale];
   const team = await getTranslations("Team.roles");
   const projects = developmentClientProjects[locale];
-  const frames = [
-    { src: `${workshopPath}/IMG_1178.jpg`, caption: copy.workshopCaption, href: "/events" },
-    ...projects.flatMap(project => project.cover ? [{
-      src: project.cover,
-      caption: project.name,
-      href: `/development#project-${project.key}`,
-    }] : []),
-    { src: `${workshopPath}/IMG_1126.jpg`, caption: copy.robotCaption, href: "/education" },
+  const photos = [
+    { src: `${workshopPath}/IMG_1178.jpg`, caption: copy.workshopCaption },
+    { src: `${workshopPath}/IMG_1126.jpg`, caption: copy.robotCaption },
+    { src: `${workshopPath}/IMG_1094.jpg`, caption: locale === "ro" ? "La tablă" : "At the whiteboard" },
   ];
   return (
     <>
-      <main className="sx-brand pt-16">
+      <MouseTrail>
         <section className="studio-intro">
           <div className="studio-wave"><BracketWaveField theme="light" animateOnce /></div>
           <div className={container + " grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.12fr_1fr] lg:gap-6 lg:py-24"}>
           <div className="relative z-10 text-center lg:text-left">
-            <h1 className="text-[min(9vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">
+            <h1 className="text-[min(8.7vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">
               {copy.building}<br />{copy.teaching}
             </h1>
             <p className="mx-auto mt-6 max-w-[33rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">
@@ -101,7 +97,7 @@ export default async function Page() {
               </Button>
             </div>
           </div>
-            <StudioAlbum frames={frames} romanian={locale === "ro"} />
+            <StudioDesk photos={photos} romanian={locale === "ro"} />
           </div>
         </section>
 
@@ -124,7 +120,10 @@ export default async function Page() {
                 </Link>
               ))}
             </div>
-            <Link className={textLink} href="/development">{copy.serviceLink}</Link>
+            <div className="relative flex min-h-24 items-center pr-28">
+              <Link className={textLink} href="/development">{copy.serviceLink}</Link>
+              <MouseStop className="right-[3%] bottom-0 w-12 text-emerald-200! sm:right-[13%] sm:w-16" romanian={locale === "ro"} />
+            </div>
         </StudioNight>
 
         <section id="company" className={container + " scroll-mt-16 py-16 sm:py-24 lg:py-32"}>
@@ -144,8 +143,7 @@ export default async function Page() {
             <Image src={`${workshopPath}/IMG_1131.jpg`} width={1200} height={800}
               sizes="(min-width: 768px) 48vw, 100vw" alt={locale === "ro" ? "Robot pe roți lângă laptopul de la atelier" : "Wheeled robot beside a workshop laptop"}
               className="aspect-[3/2] w-full rounded-xl object-cover shadow-[8px_8px_0_var(--marker)]" />
-            <Image src="/brand/mascota-soricel.png" width={402} height={677} alt=""
-              className="absolute -bottom-[10%] -left-[5%] w-[16%] -rotate-6" />
+            <MouseStop className="-bottom-[10%] left-[24%] w-[16%]" romanian={locale === "ro"} />
             </div>
           </div>
           <div id="demo" className="relative mt-14 grid items-center gap-8 overflow-hidden rounded-3xl bg-secondary p-4 sm:p-9 lg:mt-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-14 lg:p-14">
@@ -184,10 +182,10 @@ export default async function Page() {
               <Link href={links.contact}>{copy.contact}</Link>
             </Button>
             <Link className={textLink} href="/about">{copy.about}</Link>
-            <Link className={textLink} href="/partners">{copy.partners}</Link>
           </div>
         </section>
-      </main>
+        <MadeInBraila romanian={locale === "ro"} />
+      </MouseTrail>
       <Footer />
     </>
   );
