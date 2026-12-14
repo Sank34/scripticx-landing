@@ -57,56 +57,55 @@ export function KnowledgeSearch() {
         variant="outline"
         size="sm"
         aria-label="Search the Knowledge Center"
-        className="h-9 w-9 justify-center gap-2 bg-background px-0 text-muted-foreground shadow-none sm:w-64 sm:justify-start sm:px-3"
+        className="h-11 w-11 cursor-pointer justify-center gap-2 rounded-xl border-border bg-background px-0 text-sm text-muted-foreground shadow-none sm:h-10 sm:w-72 sm:justify-start sm:px-3 lg:w-80"
         onClick={() => setOpen(true)}
       >
         <Search className="size-4" />
-        <span className="hidden flex-1 text-left sm:inline">
-          Search knowledge
-        </span>
-        <kbd className="hidden rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+        <span className="hidden flex-1 text-left sm:inline">Search knowledge</span>
+        <kbd className="hidden rounded border bg-[var(--paper)] px-1.5 py-0.5 font-mono text-xs sm:inline">
           ⌘ K
         </kbd>
       </Button>
 
       <CommandDialog
+        className="sx-brand top-[14svh] rounded-2xl! sm:max-w-xl"
         open={open}
         onOpenChange={setOpen}
         title="Search ScripticX Knowledge"
         description="Search documentation, trust, and legal articles."
       >
-        <Command>
-          <CommandInput placeholder="Search articles..." />
-          <CommandList>
-            <CommandEmpty>
-              No article found.
-            </CommandEmpty>
-            {sections.map(
-              (section) => (
-                <CommandGroup key={section.id} heading={section.title}>
-                  {knowledgeArticles
-                    .filter((article) => article.section === section.id)
-                    .map((article) => {
-                      const Icon = sectionIcons[article.section];
-                      return (
-                        <CommandItem
-                          key={article.href}
-                          value={`${article.title} ${article.description}`}
-                          onSelect={() => selectArticle(article.href)}
-                        >
-                          <Icon className="text-muted-foreground" />
-                          <div>
-                            <div>{article.title}</div>
-                            <div className="line-clamp-1 text-xs text-muted-foreground">
-                              {article.description}
-                            </div>
+        <Command className="p-2 **:data-[slot=input-group]:h-12! **:data-[slot=input-group]:bg-[var(--paper)] **:data-[slot=input-group]:focus-within:border-ring **:data-[slot=input-group]:focus-within:ring-2 **:data-[slot=input-group]:focus-within:ring-ring/20">
+          <CommandInput
+            className="min-w-0 pr-2 text-base focus-visible:outline-none!"
+            placeholder="Search articles..."
+          />
+          <CommandList className="mt-1 max-h-[min(26rem,55svh)]">
+            <CommandEmpty>No article found.</CommandEmpty>
+            {sections.map((section) => (
+              <CommandGroup key={section.id} heading={section.title}>
+                {knowledgeArticles
+                  .filter((article) => article.section === section.id)
+                  .map((article) => {
+                    const Icon = sectionIcons[article.section];
+                    return (
+                      <CommandItem
+                        className="cursor-pointer gap-3 p-3 data-selected:bg-[#def6ea]"
+                        key={article.href}
+                        value={`${article.title} ${article.description}`}
+                        onSelect={() => selectArticle(article.href)}
+                      >
+                        <Icon className="text-muted-foreground" />
+                        <div className="min-w-0">
+                          <div className="font-medium">{article.title}</div>
+                          <div className="line-clamp-1 text-xs text-muted-foreground">
+                            {article.description}
                           </div>
-                        </CommandItem>
-                      );
-                    })}
-                </CommandGroup>
-              )
-            )}
+                        </div>
+                      </CommandItem>
+                    );
+                  })}
+              </CommandGroup>
+            ))}
           </CommandList>
         </Command>
       </CommandDialog>

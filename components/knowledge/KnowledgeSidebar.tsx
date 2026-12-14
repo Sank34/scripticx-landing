@@ -3,14 +3,7 @@
 import Link from "@/components/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { stripLocale } from "@/lib/locale-path";
-import {
-  BookOpen,
-  Code2,
-  FileText,
-  LayoutGrid,
-  Menu,
-  ShieldCheck,
-} from "lucide-react";
+import { BookOpen, Code2, FileText, LayoutGrid, PanelLeft, ShieldCheck } from "lucide-react";
 import { useLocale } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -41,48 +34,29 @@ function SidebarContent({ closeOnSelect = false }: { closeOnSelect?: boolean }) 
   // Navigation chrome stays English; only article titles follow the locale.
   const sections = getKnowledgeSections("en");
 
+  const overview = (
+    <Link
+      href="/knowledge"
+      aria-current={pathname === "/knowledge" ? "page" : undefined}
+      className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm font-semibold hover:bg-muted/60 aria-[current=page]:bg-[#cdf4df] aria-[current=page]:text-[#124930]"
+    >
+      <LayoutGrid className="size-4" />
+      Overview
+    </Link>
+  );
+
   return (
-    <nav aria-label="Knowledge Center navigation" className="space-y-8">
-      <div>
-        {closeOnSelect ? (
-          <SheetClose asChild>
-            <Link
-              href="/knowledge"
-              className={cn(
-                "flex items-center gap-2 border-l-2 px-3 py-2 text-sm transition-colors",
-                pathname === "/knowledge"
-                  ? "border-foreground bg-muted/70 font-medium text-foreground"
-                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
-              )}
-            >
-              <LayoutGrid className="size-3.5" />
-              Overview
-            </Link>
-          </SheetClose>
-        ) : (
-          <Link
-            href="/knowledge"
-            className={cn(
-              "flex items-center gap-2 border-l-2 px-3 py-2 text-sm transition-colors",
-              pathname === "/knowledge"
-                ? "border-foreground bg-muted/70 font-medium text-foreground"
-                : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
-            )}
-          >
-            <LayoutGrid className="size-3.5" />
-            Overview
-          </Link>
-        )}
-      </div>
+    <nav aria-label="Knowledge Center navigation" className="space-y-6 p-1">
+      {closeOnSelect ? <SheetClose asChild>{overview}</SheetClose> : overview}
       {sections.map((section) => {
         const Icon = sectionIcons[section.id];
         return (
           <div key={section.id}>
-            <div className="mb-2 flex items-center gap-2 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-              <Icon className="size-3.5" />
+            <div className="mb-1.5 flex items-center gap-2.5 px-3 text-sm font-semibold">
+              <Icon className="size-4 text-[#216447]" />
               {section.title}
             </div>
-            <div className="space-y-1">
+            <div className="ml-5 border-l pl-2">
               {articles
                 .filter((article) => article.section === section.id)
                 .map((article) => {
@@ -92,10 +66,10 @@ function SidebarContent({ closeOnSelect = false }: { closeOnSelect?: boolean }) 
                       href={article.href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "block border-l-2 px-3 py-2 text-sm transition-colors",
+                        "flex min-h-11 items-center rounded-lg px-3 py-2 text-sm leading-5 transition-colors lg:min-h-9",
                         isActive
-                          ? "border-foreground bg-muted/70 font-medium text-foreground"
-                          : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+                          ? "bg-[#cdf4df] font-semibold text-[#124930]"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                       )}
                     >
                       {article.title}
@@ -120,9 +94,9 @@ function SidebarContent({ closeOnSelect = false }: { closeOnSelect?: boolean }) 
 
 export function KnowledgeSidebar() {
   return (
-    <aside className="sticky top-[7.5rem] hidden h-[calc(100svh-7.5rem)] w-[17rem] shrink-0 self-start border-r bg-muted/[0.16] lg:block xl:w-[18rem]">
-      <div className="h-full px-5 py-8 xl:px-7">
-        <ScrollArea className="h-full pb-8">
+    <aside className="sticky top-[7.5rem] hidden h-[calc(100svh-7.5rem)] w-[16rem] shrink-0 self-start border-r lg:block xl:w-[18rem]">
+      <div className="h-full px-3 py-5 xl:px-4">
+        <ScrollArea className="h-full pr-1">
           <SidebarContent />
         </ScrollArea>
       </div>
@@ -137,25 +111,21 @@ export function KnowledgeMobileNavigation() {
         <Button
           variant="outline"
           size="sm"
-          className="h-9 px-2.5 lg:hidden"
+          className="h-11 min-w-11 cursor-pointer rounded-xl px-2.5 sm:h-10 lg:hidden"
           aria-label="Open navigation"
         >
-          <Menu className="size-4" />
-          <span className="hidden sm:inline">
-            Browse
-          </span>
+          <PanelLeft className="size-4" />
+          <span className="hidden sm:inline">Browse</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[min(88vw,330px)] p-0">
+      <SheetContent side="left" className="sx-brand w-[min(88vw,330px)] gap-0 p-0">
         <SheetHeader className="border-b">
-          <SheetTitle>
-            Knowledge Center
-          </SheetTitle>
+          <SheetTitle>Knowledge Center</SheetTitle>
           <SheetDescription className="sr-only">
             Browse ScripticX guides and policies.
           </SheetDescription>
         </SheetHeader>
-        <ScrollArea className="flex-1 px-5 py-6">
+        <ScrollArea className="min-h-0 flex-1 px-3 py-4">
           <SidebarContent closeOnSelect />
         </ScrollArea>
       </SheetContent>

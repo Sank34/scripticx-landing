@@ -1,23 +1,23 @@
-"use client";
-
 import Link from "@/components/LocalizedLink";
+import { BookOpen } from "lucide-react";
 import { KnowledgeSearch } from "@/components/knowledge/KnowledgeSearch";
 import { KnowledgeMobileNavigation } from "@/components/knowledge/KnowledgeSidebar";
 
 export function KnowledgeHeader() {
   return (
-    <div className="sticky top-16 z-30 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <div className="sticky top-16 z-30 border-b bg-[var(--paper)]">
+      <div className="mx-auto flex h-14 max-w-[96rem] items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link
           href="/knowledge"
-          className="shrink-0 text-sm font-semibold tracking-tight transition-opacity hover:opacity-65 sm:text-base"
+          className="flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold tracking-tight hover:underline sm:text-lg"
         >
+          <BookOpen className="size-5 text-[#216447]" />
           Knowledge Center
         </Link>
-        <span className="hidden text-xs text-muted-foreground sm:inline">
+        <span className="hidden border-l pl-4 text-sm text-muted-foreground md:inline">
           ScripticX
         </span>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
           <KnowledgeSearch />
           <KnowledgeMobileNavigation />
         </div>
