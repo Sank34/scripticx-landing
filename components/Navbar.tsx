@@ -32,7 +32,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:gap-2 xl:gap-5 xl:px-8">
         <BrandMark className="studio-wordmark min-h-11 shrink-0 text-xl font-bold sm:text-2xl" />
 
-        <nav className="ml-auto hidden items-center lg:flex xl:gap-1" aria-label={translate("ariaLabel")}>
+        <nav className="ml-auto hidden items-center min-[69rem]:flex xl:gap-1" aria-label={translate("ariaLabel")}>
           {navigationItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -50,7 +50,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-1 lg:flex xl:gap-3">
+        <div className="ml-auto hidden items-center gap-1 min-[69rem]:flex xl:gap-3">
           <LanguageSwitcher />
           <Button variant="ghost" className="min-h-11" asChild>
             <Link href={links.platform}>
@@ -63,7 +63,7 @@ export default function Navbar() {
           </Button>
         </div>
 
-        <div className="ml-auto flex items-center gap-2 lg:hidden">
+        <div className="ml-auto flex items-center gap-2 min-[69rem]:hidden">
           <LanguageSwitcher />
           <Sheet>
             <SheetTrigger asChild>

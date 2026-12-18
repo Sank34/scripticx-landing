@@ -7,7 +7,7 @@ import { container, heading, StudioHero, StudioNight, textLink } from "@/compone
 import { getSiteLocale } from "@/config/languages";
 import {
   projectStages, projectTemplates, publicationTemplates, publicationTypes,
-  publications, researchAreas, researchProjects, type Publication, type ResearchProject,
+  publications, researchAreas, researchLabsName, researchProjects, type Publication, type ResearchProject,
 } from "@/config/labs";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -20,7 +20,7 @@ export async function generateMetadata() {
   return createPageMetadata({
     locale: await getLocale(),
     path: "/labs",
-    title: { ro: "Labs · Cercetare", en: "Labs · Research" },
+    title: { ro: "Research Labs", en: "Research Labs" },
     description,
   });
 }
@@ -58,7 +58,7 @@ export default async function LabsPage() {
     <>
       <main className="sx-brand pt-16">
         <StudioHero
-          title="ScripticX Labs"
+          title={researchLabsName}
           intro={description[locale]}
           primary={{ href: "#projects", label: ro ? "Proiecte" : "Projects" }}
           secondary={{ href: "#publications", label: ro ? "Lucrări" : "Papers" }}

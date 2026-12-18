@@ -1,5 +1,7 @@
 import type { SiteLocale } from "./languages.ts";
 
+export const researchLabsName = "ScripticX Research Labs";
+
 type Translation = Record<SiteLocale, string>;
 
 export const researchAreas = {

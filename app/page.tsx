@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import StudioDesk from "@/components/marketing/StudioDesk";
 import { MouseStop, MouseTrail } from "@/components/marketing/MouseTrail";
@@ -10,6 +11,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/LocalizedLink";
 import { developmentClientProjects } from "@/config/development-projects";
+import { researchLabsName } from "@/config/labs";
 import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
 import { partners } from "@/config/partners";
@@ -58,6 +60,8 @@ const home = {
     projects: "Proiecte pentru clienți",
     serviceLink: "Vezi serviciile de dezvoltare",
     quote: "Discută un proiect",
+    research: "Inteligență artificială, robotică și algoritmică.",
+    researchLink: "Vezi proiectele și lucrările",
     team: "Echipa ScripticX",
     sponsors: { title: "Sponsorii noștri", action: "Devino sponsor" },
     partners: { title: "Partenerii noștri", action: "Devino partener" },
@@ -84,6 +88,8 @@ const home = {
     projects: "Client projects",
     serviceLink: "Explore development services",
     quote: "Discuss a project",
+    research: "Artificial intelligence, robotics and computer science.",
+    researchLink: "Explore projects and papers",
     team: "The ScripticX team",
     sponsors: { title: "Our sponsors", action: "Become a sponsor" },
     partners: { title: "Our partners", action: "Become a partner" },
@@ -153,7 +159,7 @@ export default async function Page() {
             </div>
         </StudioNight>
 
-        <section id="company" className={container + " scroll-mt-16 py-16 sm:py-24 lg:py-32"}>
+        <section id="company" className={container + " scroll-mt-16 pt-16 pb-10 sm:pt-24 sm:pb-14 lg:pt-32"}>
           <div id="workshops" className="grid scroll-mt-24 items-center gap-9 md:grid-cols-2 lg:gap-24">
             <div>
               <h2 className={heading}>{copy.education}</h2>
@@ -187,6 +193,23 @@ export default async function Page() {
               </div>
             </div>
             <MiniScriptDemo romanian={locale === "ro"} />
+          </div>
+        </section>
+
+        <section id="labs" aria-labelledby="labs-title" className={container}>
+          <div className="grid grid-cols-[1fr_30%] items-center gap-x-3 gap-y-3 border-t py-8 sm:grid-cols-[9rem_1fr] sm:gap-x-6 sm:gap-y-1 lg:grid-cols-[12rem_1fr_auto] lg:gap-x-9">
+            <Image unoptimized src="/brand/labs.svg" width={540} height={330} alt=""
+              className="col-start-2 row-start-1 w-full sm:col-start-1 sm:row-span-3 lg:row-span-2" />
+            <h2 id="labs-title" className="col-start-1 row-start-1 text-[clamp(1.6rem,6.6vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.045em] text-balance sm:col-start-2 sm:self-end sm:text-3xl lg:text-4xl xl:text-[2.75rem]">
+              {researchLabsName}
+            </h2>
+            <p className="col-span-2 leading-6 text-pretty text-muted-foreground sm:col-span-1 sm:col-start-2 lg:self-start xl:text-lg">
+              {copy.research}
+            </p>
+            <Link href="/labs" className={textLink + " group col-span-2 w-fit gap-2 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1"}>
+              {copy.researchLink}
+              <ArrowRight aria-hidden className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+            </Link>
           </div>
         </section>
 
