@@ -1,13 +1,9 @@
 import Footer from "@/components/Footer";
 
-export default function BlogLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <main className="mx-auto min-h-[70svh] w-full max-w-[90rem] px-5 pb-24 pt-28 sm:px-8 lg:px-12">
+      <main className="sx-brand mx-auto grid min-h-[calc(100svh-4rem)] max-w-[96rem] grid-cols-[minmax(0,1fr)] content-start pt-16 lg:grid-cols-[16rem_minmax(0,1fr)] lg:content-stretch xl:grid-cols-[18rem_minmax(0,1fr)]">
         {children}
       </main>
       <Footer />

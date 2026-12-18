@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -28,10 +28,7 @@ export function BlogTransition({ children }: { children: React.ReactNode }) {
         event.altKey
       )
         return;
-      const anchor =
-        event.target instanceof Element
-          ? event.target.closest("a[href]")
-          : null;
+      const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (
         !(anchor instanceof HTMLAnchorElement) ||
         anchor.hasAttribute("download") ||
@@ -39,10 +36,7 @@ export function BlogTransition({ children }: { children: React.ReactNode }) {
       )
         return;
       const url = new URL(anchor.href);
-      if (
-        url.origin !== window.location.origin ||
-        url.pathname === window.location.pathname
-      )
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname)
         return;
       if (!root.current?.animate) return;
 
@@ -79,18 +73,12 @@ export function BlogTransition({ children }: { children: React.ReactNode }) {
   }, [pathname, reduceMotion, router]);
 
   return (
-    <motion.div
+    <div
       ref={root}
       key={pathname}
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.62,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="min-h-full"
+      className="min-h-full motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
