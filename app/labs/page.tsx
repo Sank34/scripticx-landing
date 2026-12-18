@@ -1,16 +1,19 @@
 import Image from "next/image";
 import { getLocale } from "next-intl/server";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
-import { NeighborsExperiment } from "@/components/marketing/NeighborsExperiment";
-import { container, heading, StudioHero, StudioNight } from "@/components/marketing/Studio";
-import { links } from "@/config/links";
+import { container, heading, StudioHero, StudioNight, textLink } from "@/components/marketing/Studio";
+import { getSiteLocale } from "@/config/languages";
+import {
+  projectStages, projectTemplates, publicationTemplates, publicationTypes,
+  publications, researchAreas, researchProjects, type Publication, type ResearchProject,
+} from "@/config/labs";
 import { createPageMetadata } from "@/lib/metadata";
 
 const description = {
-  ro: "Laboratorul de cercetare ScripticX. Explorăm cum învață elevii să programeze și cum putem face algoritmii mai ușor de înțeles.",
-  en: "ScripticX’s research lab. We explore how students learn to code and how to make algorithms easier to understand.",
+  ro: "Proiecte și lucrări de cercetare în inteligență artificială, robotică și algoritmică.",
+  en: "Research projects and papers in artificial intelligence, robotics and computer science.",
 };
 
 export async function generateMetadata() {
@@ -22,58 +25,107 @@ export async function generateMetadata() {
   });
 }
 
-export default async function LabsPage() {
-  const ro = (await getLocale()) === "ro";
-  const questions = [
-    {
-      topic: "MiniScript+",
-      question: ro
-        ? "Când îți dai seama că o buclă nu se mai oprește? Când citești codul sau când îl rulezi pas cu pas?"
-        : "When do you spot an infinite loop? When you read the code or when you step through it?",
-      href: "/#demo",
-    },
-    {
-      topic: ro ? "Experiența elevilor" : "Student experience",
-      question: ro
-        ? "Ce ar trebui să spună un mesaj de eroare ca să te ajute să repari singur codul?"
-        : "What should an error message tell you so you can fix the code yourself?",
-      href: "/platform",
-    },
-    {
-      topic: ro ? "Robotică" : "Robotics",
-      question: ro
-        ? "Cât de bine poți prezice traseul unui robot după ce ai testat același program într-un simulator?"
-        : "How well can you predict a robot’s path after testing the same program in a simulator?",
-      href: "/education",
-    },
+function Resources({ item, ro }: { item: Publication | ResearchProject; ro: boolean }) {
+  const paper = "authors" in item;
+  const resources = [
+    { label: "PDF", href: paper && item.pdf },
+    { label: "DOI", href: paper && item.doi && `https://doi.org/${item.doi}` },
+    { label: paper ? (ro ? "Lucrare" : "Paper") : (ro ? "Proiect" : "Project"), href: item.url },
+    { label: ro ? "Cod sursă" : "Code", href: item.code },
   ];
+  if (!resources.some(link => link.href)) return null;
+  return (
+    <div className="flex flex-wrap gap-x-6 text-sm">
+      {resources.map(({ label, href }) => href && (
+        <Link key={label} href={href} className={textLink + " gap-1"} target="_blank" rel="noreferrer">
+          {label}
+          {label === "PDF" ? <FileText aria-hidden className="size-4" /> : <ArrowUpRight aria-hidden className="size-4" />}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export default async function LabsPage() {
+  const locale = getSiteLocale(await getLocale());
+  const ro = locale === "ro";
+  const projects = researchProjects.length ? researchProjects : projectTemplates;
+  const papers = publications.length ? publications : publicationTemplates;
+  const projectsTitle = ro ? "Proiecte de cercetare" : "Research projects";
+  const papersTitle = ro ? "Lucrări științifice" : "Research papers";
 
   return (
     <>
       <main className="sx-brand pt-16">
         <StudioHero
           title="ScripticX Labs"
-          intro={ro ? description.ro : description.en}
-          primary={{ href: "#experiment", label: ro ? "Încearcă experimentul" : "Try the experiment" }}
-          secondary={{ href: links.contact, label: ro ? "Propune o idee" : "Pitch an idea" }}
+          intro={description[locale]}
+          primary={{ href: "#projects", label: ro ? "Proiecte" : "Projects" }}
+          secondary={{ href: "#publications", label: ro ? "Lucrări" : "Papers" }}
         >
-          <Image unoptimized priority src="/brand/labs.svg" width={460} height={310} alt="" className="mx-auto w-4/5 max-w-[28rem]" />
+          <Image unoptimized priority src="/brand/labs.svg" width={540} height={330} alt="" className="mx-auto w-full max-w-[32rem]" />
         </StudioHero>
 
-        <section id="experiment" aria-labelledby="experiment-title" className={container + " py-14 sm:py-20 lg:py-24"}>
-          <NeighborsExperiment romanian={ro} />
+        <section id="projects" aria-labelledby="projects-title" className={container + " py-14 sm:py-20 lg:py-24"}>
+          <h2 id="projects-title" className={heading}>{projectsTitle}</h2>
+          {!researchProjects.length && (
+            <p className="mt-4 text-muted-foreground">{ro ? "Exemple de proiecte și stadii de lucru." : "Sample projects and stages of development."}</p>
+          )}
+          <ul data-nosnippet={!researchProjects.length || undefined} className="mt-9 divide-y border-y">
+            {projects.map(project => (
+              <li key={project.id} id={project.id} className="grid items-start gap-x-8 gap-y-3 py-7 lg:grid-cols-[1fr_2fr_auto] lg:py-9">
+                <div className="flex items-center gap-3 text-sm font-medium text-[#246348] sm:text-base">
+                  <Image unoptimized src={`/brand/labs-${project.area}.svg`} alt="" width={64} height={52} className="w-12 sm:w-16" />
+                  {researchAreas[project.area][locale]}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-2xl font-semibold tracking-[-0.035em] text-balance sm:text-3xl">
+                    {typeof project.title === "string" ? project.title : project.title[locale]}
+                  </h3>
+                  <p className="mt-2 max-w-2xl leading-7 text-pretty text-muted-foreground">{project.summary[locale]}</p>
+                  {project.team?.length ? <p className="mt-3 text-sm font-medium">{project.team.join(", ")}</p> : null}
+                  <Resources item={project} ro={ro} />
+                </div>
+                <span className="flex items-center gap-2 text-sm font-medium lg:mt-2 lg:min-w-28">
+                  <span aria-hidden className={`size-2.5 rounded-full border border-current ${project.stage === "active" ? "bg-[var(--marker)]" : project.stage === "prototype" ? "bg-[#ffc76c]" : "bg-muted"}`} />
+                  {projectStages[project.stage][locale]}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <StudioNight>
-          <h2 className={heading}>{ro ? "Întrebări de cercetare" : "Research questions"}</h2>
-          <ul className="mt-10 divide-y divide-white/25 border-y border-white/25">
-            {questions.map(({ topic, question, href }) => (
-              <li key={href}>
-                <Link href={href} className="group grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_2fr_auto] sm:py-8">
-                  <h3 className="text-xl font-semibold tracking-tight group-hover:text-primary sm:text-2xl">{topic}</h3>
-                  <p className="col-span-2 max-w-2xl leading-7 text-muted-foreground sm:col-span-1 sm:text-lg">{question}</p>
-                  <ArrowUpRight aria-hidden className="col-start-2 row-start-1 mt-1 size-5 text-primary sm:col-start-3" />
-                </Link>
+        <StudioNight id="publications">
+          <h2 className={heading}>{papersTitle}</h2>
+          {!publications.length && (
+            <p className="mt-4 text-muted-foreground">{ro ? "Exemple cu titluri și autori fictivi." : "Samples with fictional titles and authors."}</p>
+          )}
+          <ul data-nosnippet={!publications.length || undefined} className="mt-9 divide-y divide-white/25 border-y border-white/25">
+            {[...papers].sort((a, b) => b.year - a.year).map(paper => (
+              <li key={paper.id} id={paper.id} className="grid items-start gap-x-8 gap-y-3 py-7 sm:grid-cols-[1fr_3fr] sm:py-9">
+                <div className="flex items-center gap-3 text-primary sm:block">
+                  <span className="text-xl font-semibold tabular-nums">{paper.year}</span>
+                  <p className="text-sm sm:mt-1">{publicationTypes[paper.type][locale]}</p>
+                </div>
+                <div className="min-w-0">
+                  <h3 className="max-w-3xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+                    {typeof paper.title === "string" ? paper.title : paper.title[locale]}
+                  </h3>
+                  <p className="mt-3 leading-6 text-muted-foreground">{paper.authors.join(", ")}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{[paper.venue, researchAreas[paper.area][locale]].filter(Boolean).join(" · ")}</p>
+                  <div className="mt-2 flex flex-wrap items-start gap-x-6 text-primary">
+                    {paper.abstract && (
+                      <details className="group open:w-full">
+                        <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 text-sm font-medium hover:underline [&::-webkit-details-marker]:hidden">
+                          {ro ? "Rezumat" : "Abstract"}
+                          <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
+                        </summary>
+                        <p className="max-w-2xl pb-3 leading-7 text-muted-foreground">{paper.abstract[locale]}</p>
+                      </details>
+                    )}
+                    <Resources item={paper} ro={ro} />
+                  </div>
+                </div>
               </li>
             ))}
           </ul>

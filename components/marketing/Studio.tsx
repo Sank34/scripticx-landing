@@ -12,6 +12,12 @@ export const workshopPath = "/events/workshops/programming-1-3-july-26";
 
 type Action = { label: string; href: string };
 
+function renderHeroLink({ href, label }: Action) {
+  return href.startsWith("#")
+    ? <a href={href}>{label}</a>
+    : <Link href={href}>{label}</Link>;
+}
+
 export function StudioHero({ title, intro, primary, secondary, children }: {
   title: string;
   intro: string;
@@ -28,11 +34,11 @@ export function StudioHero({ title, intro, primary, secondary, children }: {
           <p className="mx-auto mt-6 max-w-[32rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">{intro}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Button asChild size="lg" className={action}>
-              <Link href={primary.href}>{primary.label}</Link>
+              {renderHeroLink(primary)}
             </Button>
             {secondary && (
               <Button asChild size="lg" variant="outline" className={action + " border-input bg-transparent"}>
-                <Link href={secondary.href}>{secondary.label}</Link>
+                {renderHeroLink(secondary)}
               </Button>
             )}
           </div>
