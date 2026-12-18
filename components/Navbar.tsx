@@ -32,7 +32,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:gap-2 xl:gap-5 xl:px-8">
         <BrandMark className="studio-wordmark min-h-11 shrink-0 text-xl font-bold sm:text-2xl" />
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label={translate("ariaLabel")}>
+        <nav className="ml-auto hidden items-center lg:flex xl:gap-1" aria-label={translate("ariaLabel")}>
           {navigationItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -40,7 +40,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-2 py-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-muted xl:px-3",
+                  "rounded-lg px-1.5 py-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-muted xl:px-3",
                   active && "bg-muted text-foreground",
                 )}
               >

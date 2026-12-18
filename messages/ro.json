@@ -410,6 +410,7 @@
     "copyright": "ScripticX"
   },
   "MarketingNav": {
+    "labs": "Labs",
     "about": "Despre noi",
     "blog": "Blog",
     "contact": "Contact",
@@ -426,6 +427,7 @@
     "menuDescription": "Explorează compania, serviciile și platforma ScripticX."
   },
   "MarketingFooter": {
+    "backToTop": "Înapoi sus",
     "description": "Cursuri de informatică, ateliere gratuite și dezvoltare software în Brăila.",
     "contact": "Scrie-ne",
     "socials": "Ne găsești și aici",
@@ -436,6 +438,7 @@
       "legal": "Legal"
     },
     "links": {
+      "labs": "ScripticX Labs",
       "about": "Despre ScripticX",
       "login": "Autentificare",
       "education": "Centrul educațional",

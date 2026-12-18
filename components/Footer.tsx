@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { links } from "@/config/links";
 import Link from "@/components/LocalizedLink";
 import { ArrowUpRight } from "lucide-react";
@@ -48,8 +49,8 @@ export default async function Footer() {
 
   return (
     <footer className="sx-brand border-t bg-secondary">
-      <div className="mx-auto max-w-[var(--sx-max-content)] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
+      <div className="mx-auto max-w-[var(--sx-max-content)] px-5 pt-12 pb-7 sm:px-8 lg:pt-16">
+        <div className="grid gap-9 lg:grid-cols-[0.85fr_2fr] xl:gap-20">
           <div>
             <BrandMark className="text-xl" />
             <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">
@@ -89,16 +90,16 @@ export default async function Footer() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-[1.2fr_1fr_1fr] sm:gap-7">
             {footerGroups.map((group) => (
-              <div key={group.key}>
-                <h2 className="text-sm font-medium">{translate(`groups.${group.key}`)}</h2>
-                <ul className="mt-2">
+              <div key={group.key} className="last:max-sm:col-span-2">
+                <h2 className="font-semibold">{translate(`groups.${group.key}`)}</h2>
+                <ul className={group.key === "legal" ? "mt-2 grid grid-cols-2 gap-x-4 sm:block" : "mt-2"}>
                   {group.links.map(({ key, href }) => (
                     <li key={key}>
                       <Link
                         href={href}
-                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline lg:pointer-fine:min-h-9"
                       >
                         {translate(`links.${key}`)}
                       </Link>
@@ -110,7 +111,21 @@ export default async function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <a
+          href="#top"
+          aria-label={translate("backToTop")}
+          title={translate("backToTop")}
+          className="group relative mt-12 block aspect-[203/41] w-full sm:mt-[7%]"
+        >
+          <span className="absolute bottom-[66%] left-[64%] w-[9%] -rotate-6 overflow-hidden" aria-hidden>
+            <Image
+              src="/brand/mascota-soricel.png" alt="" width={402} height={677} sizes="(min-width: 1376px) 118px, 9vw"
+              className="w-full translate-y-[35%] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-y-[19%] motion-safe:group-focus-visible:translate-y-[19%]"
+            />
+          </span>
+          <span aria-hidden className="absolute inset-0 bg-foreground [mask:url(/logo-text.svg)_left_center/100%_100%_no-repeat]" />
+        </a>
+        <div className="mt-6 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} ScripticX SRL</span>
           <span>{translate("registered")}</span>
         </div>

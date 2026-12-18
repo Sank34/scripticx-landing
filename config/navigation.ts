@@ -4,6 +4,7 @@ export const navigationItems = [
   { href: "/education", key: "education" },
   { href: "/development", key: "development" },
   { href: "/platform", key: "platform" },
+  { href: "/labs", key: "labs" },
   { href: "/events", key: "events" },
   { href: "/about", key: "about" },
 ] as const;
@@ -24,6 +25,7 @@ export const footerGroups = [
   {
     key: "resources",
     links: [
+      { key: "labs", href: "/labs" },
       { key: "knowledge", href: "/knowledge" },
       { key: "login", href: links.login },
       { key: "blog", href: "/blog" },
