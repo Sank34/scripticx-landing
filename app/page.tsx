@@ -12,7 +12,10 @@ import Link from "@/components/LocalizedLink";
 import { developmentClientProjects } from "@/config/development-projects";
 import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
+import { partners } from "@/config/partners";
 import { teamMembers } from "@/config/team";
+
+const sponsors = partners.filter(partner => partner.type === "sponsor");
 
 const home = {
   ro: {
@@ -36,6 +39,8 @@ const home = {
     serviceLink: "Vezi serviciile de dezvoltare",
     quote: "Discută un proiect",
     team: "Echipa ScripticX",
+    sponsors: "Sponsorii noștri",
+    sponsorLink: "Devino sponsor",
     about: "Despre ScripticX",
     contact: "Scrie-ne",
   },
@@ -60,6 +65,8 @@ const home = {
     serviceLink: "Explore development services",
     quote: "Discuss a project",
     team: "The ScripticX team",
+    sponsors: "Our sponsors",
+    sponsorLink: "Become a sponsor",
     about: "About ScripticX",
     contact: "Get in touch",
   },
@@ -184,6 +191,32 @@ export default async function Page() {
             <Link className={textLink} href="/about">{copy.about}</Link>
           </div>
         </section>
+        {sponsors.length > 0 && (
+          <section id="sponsors" aria-labelledby="sponsors-title" className={container}>
+            <div className="flex flex-col items-center gap-5 border-t py-10 lg:flex-row lg:justify-between lg:gap-10 lg:py-12">
+              <h2 id="sponsors-title" className="flex shrink-0 items-center gap-3 text-3xl font-bold tracking-[-0.045em] sm:text-4xl">
+                {copy.sponsors}
+                <svg aria-hidden className="size-9 -rotate-12" viewBox="0 0 42 42" fill="var(--marker)" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 37C16 31 3 23 3 14 3 3 16 1 21 12 27 1 39 4 39 14 39 23 25 33 21 37Z" />
+                  <path d="M9 15q0-4 4-5" fill="none" />
+                </svg>
+              </h2>
+              <ul className="flex w-full min-w-0 flex-wrap items-center justify-center gap-x-5 gap-y-4 sm:gap-x-14 lg:w-auto">
+                {sponsors.map(sponsor => (
+                  <li key={sponsor.url} className="w-[45%] max-w-48 sm:w-48">
+                    <a href={sponsor.url} target="_blank" rel="noreferrer" className="group flex h-20 items-center justify-center overflow-hidden rounded-lg sm:h-24">
+                      <Image src={sponsor.logo} alt={sponsor.name} width={192} height={96} sizes="(max-width: 480px) 42vw, 192px"
+                        className={`size-full object-contain motion-safe:transition-transform motion-safe:group-hover:-rotate-3 ${sponsor.logo.endsWith("logo-uprintpro.svg") ? "scale-[1.65]" : ""}`} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild size="lg" variant="outline" className={action + " border-input"}>
+                <Link href="/partners#sponsorship">{copy.sponsorLink}</Link>
+              </Button>
+            </div>
+          </section>
+        )}
         <MadeInBraila romanian={locale === "ro"} />
       </MouseTrail>
       <Footer />
