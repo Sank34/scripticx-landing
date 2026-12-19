@@ -68,7 +68,13 @@ export default async function LabsPage() {
         </StudioHero>
 
         <section id="projects" aria-labelledby="projects-title" className={container + " py-14 sm:py-20 lg:py-24"}>
-          <h2 id="projects-title" className={heading}>{projectsTitle}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="projects-title" className={heading}>{projectsTitle}</h2>
+            <Link href="/playground" className={textLink + " gap-2"}>
+              {ro ? "Încearcă experimentele din Playground" : "Try the Playground experiments"}
+              <ArrowUpRight aria-hidden className="size-5" />
+            </Link>
+          </div>
           {!researchProjects.length && (
             <p className="mt-4 text-muted-foreground">{ro ? "Exemple de proiecte și stadii de lucru." : "Sample projects and stages of development."}</p>
           )}

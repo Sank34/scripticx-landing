@@ -3,6 +3,7 @@ import Link from "@/components/LocalizedLink";
 import { createDivisionPageMetadata } from "@/components/marketing/DivisionPage";
 import { DevelopmentHero } from "@/components/marketing/DevelopmentHero";
 import { DevelopmentWork } from "@/components/marketing/DevelopmentWork";
+import { BehindTheBuild } from "@/components/marketing/BehindTheBuild";
 import { DevelopmentDetails } from "@/components/marketing/DevelopmentDetails";
 import { action, container, heading, StudioNight } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ export default async function DevelopmentPage() {
           <h2 className={heading}>{locale === "ro" ? "Proiectele noastre" : "Our work"}</h2>
           <DevelopmentWork locale={locale} />
         </StudioNight>
+        <BehindTheBuild ro={locale === "ro"} />
         <DevelopmentDetails locale={locale} />
         <section className="bg-secondary">
           <div className={container + " flex flex-wrap items-center justify-between gap-6 py-16 sm:py-24"}>

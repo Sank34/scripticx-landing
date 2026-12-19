@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import StudioDesk from "@/components/marketing/StudioDesk";
 import { MouseStop, MouseTrail } from "@/components/marketing/MouseTrail";
 import { MadeInBraila } from "@/components/marketing/MadeInBraila";
+import { WhatsHappening } from "@/components/marketing/WhatsHappening";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
 import { action, container, heading, StudioNight, textLink, workshopPath } from "@/components/marketing/Studio";
 import MiniScriptDemo from "@/components/marketing/MiniScriptDemo";
@@ -206,13 +207,18 @@ export default async function Page() {
             <p className="col-span-2 leading-6 text-pretty text-muted-foreground sm:col-span-1 sm:col-start-2 lg:self-start xl:text-lg">
               {copy.research}
             </p>
-            <Link href="/labs" className={textLink + " group col-span-2 w-fit gap-2 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1"}>
-              {copy.researchLink}
-              <ArrowRight aria-hidden className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
-            </Link>
+            <div className="col-span-2 flex flex-wrap items-center gap-x-6 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+              <Link href="/labs" className={textLink}>{copy.researchLink}</Link>
+              <Button asChild size="lg" className="group min-h-11 rounded-xl">
+                <Link href="/playground">ScripticX Playground
+                  <ArrowRight aria-hidden className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </section>
 
+        <WhatsHappening locale={locale} />
         <section id="team" className={container + " border-t py-16 sm:py-24"}>
           <h2 className={heading}>{copy.team}</h2>
           <div className="my-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">

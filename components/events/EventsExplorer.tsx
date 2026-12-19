@@ -14,14 +14,16 @@ import type { ScripticxEvent } from "@/types/events";
 import { formatEventMonth, formatEventYear, getEventMonthKey } from "@/lib/event-dates";
 import { groupEventsByMonth, hasConfirmedDate, isUpcomingEvent, sortEvents } from "@/lib/events-data";
 
-export function EventsExplorer({ events, locale, initialDateTime }: {
+export function EventsExplorer({ events, locale, initialDateTime, initialEventId }: {
+  initialEventId?: string;
   events: ScripticxEvent[];
   locale: SiteLocale;
   initialDateTime: string;
 }) {
   const content = eventsContent[locale];
   const [now, setNow] = useState(() => new Date(initialDateTime));
-  const [selected, setSelected] = useState<ScripticxEvent | null>(null);
+  const [selected, setSelected] = useState<ScripticxEvent | null>(() =>
+    events.find(event => event.id === initialEventId && hasConfirmedDate(event)) ?? null);
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), eventSettings.refreshIntervalMilliseconds);
     return () => window.clearInterval(timer);
@@ -34,7 +36,8 @@ export function EventsExplorer({ events, locale, initialDateTime }: {
   const tabs = ["upcoming", "past"] as const;
   return (
     <>
-      <Tabs defaultValue={calendar.upcoming.length || !calendar.past.length ? "upcoming" : "past"}>
+      <Tabs defaultValue={selected ? (isUpcomingEvent(selected, now) ? "upcoming" : "past")
+        : calendar.upcoming.length || !calendar.past.length ? "upcoming" : "past"}>
         <TabsList variant="segmented" aria-label="Calendar">
           {tabs.map(tab => (
             <TabsTrigger key={tab} value={tab}

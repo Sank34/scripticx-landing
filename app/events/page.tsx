@@ -23,8 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function EventsPage() {
+export default async function EventsPage({ searchParams }: { searchParams: Promise<{ event?: string }> }) {
   await connection();
+  const { event } = await searchParams;
   const locale = getSiteLocale(await getLocale());
   const ro = locale === "ro";
   const initialDateTime = new Date().toISOString();
@@ -45,7 +46,7 @@ export default async function EventsPage() {
         </StudioHero>
         <section id="calendar" className={container + " py-14 sm:py-20"}>
           <h2 className={heading + " mb-7"}>Calendar</h2>
-          <EventsExplorer events={events} locale={locale} initialDateTime={initialDateTime} />
+          <EventsExplorer key={event} initialEventId={event} events={events} locale={locale} initialDateTime={initialDateTime} />
         </section>
       </main>
       <Footer />
