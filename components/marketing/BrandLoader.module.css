@@ -27,6 +27,18 @@
   margin-inline: -12px;
 }
 
+@media (min-width: 64rem) {
+  .loader {
+    font-size: clamp(3.375rem, 1.875rem + 2.4vw, 7rem);
+  }
+
+  .loader svg {
+    width: 1.52em;
+    height: auto;
+    margin-inline: -.222em;
+  }
+}
+
 .trace,
 .mark {
   transition: opacity 420ms ease-in-out;
@@ -108,7 +120,7 @@
 
 .caret::after {
   content: "";
-  width: 2px;
+  width: max(2px, .037em);
   height: .82em;
   border-radius: 1px;
   background: currentColor;
