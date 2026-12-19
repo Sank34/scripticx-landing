@@ -8,6 +8,7 @@ const firstPath =
   "M78.6992 69.3846L46.3945 42.6167L70.6969 13.2874L77.923 19.275L59.9603 40.9531L85.039 61.7334L78.6992 69.3846Z";
 const secondPath =
   "M24.3027 3.52023L56.6074 30.2881L32.305 59.6173L25.079 53.6298L43.0416 31.9516L17.963 11.1713L24.3027 3.52023Z";
+
 export default function BrandLoader() {
   const [phase, setPhase] = useState<"loading" | "writing" | "done">("loading");
   const trace = useRef<SVGPathElement>(null);
@@ -68,13 +69,15 @@ export default function BrandLoader() {
           <span>{letter}</span>
         </span>
       ))}
+      <span className={styles.caret} />
       <svg width="82" height="58" viewBox="0 0 103 73" fill="none" stroke="currentColor">
         <g className={styles.trace} strokeWidth="2.15" strokeDasharray="18 156"
           strokeLinecap="round" strokeLinejoin="round">
           <path ref={trace} d={firstPath} />
           <path d={secondPath} />
         </g>
-        <path className={styles.mark} d={`${firstPath} ${secondPath}`} strokeWidth="5" />
+        {/* Match the stroke-to-arm ratio of the X in logo-text.svg. */}
+        <path className={styles.mark} d={`${firstPath} ${secondPath}`} strokeWidth="3.5" />
       </svg>
     </div>
   );

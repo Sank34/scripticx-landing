@@ -11,7 +11,7 @@
   color: black;
   font-family: var(--font-geist-sans), sans-serif;
   font-size: clamp(2.75rem, 14vw, 3.375rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -.045em;
   /* Uncover the page even if the client bundle never hydrates. */
@@ -25,7 +25,6 @@
 .loader svg {
   /* Exclude the blank sides of the mobile mark from the word spacing. */
   margin-inline: -12px;
-  transition: margin-left 180ms ease-in-out;
 }
 
 .trace,
@@ -61,11 +60,9 @@
 }
 
 .loader[data-phase="writing"] {
-  animation: dismiss 240ms 1.12s ease-in-out forwards;
-}
-
-.loader[data-phase="writing"] svg {
-  margin-left: calc(.09em - 12px);
+  --typing-duration: 1.6s;
+  --logo-hold: 1.5s;
+  animation: dismiss 240ms ease-in-out calc(var(--typing-duration) + var(--logo-hold)) forwards;
 }
 
 .loader[data-phase="writing"] .trace {
@@ -90,15 +87,45 @@
 
 .loader[data-phase="writing"] .letter {
   animation-name: type;
-  animation-duration: 180ms;
+  animation-duration: 160ms;
   animation-timing-function: ease-in-out;
   animation-fill-mode: forwards;
 }
 
 @keyframes type {
   from { grid-template-columns: 0fr; opacity: 0; }
-  48% { opacity: 0; }
+  52% { opacity: 0; }
   to { grid-template-columns: 1fr; opacity: 1; }
+}
+
+/* The caret travels with the text, then leaves just the wordmark's spacing. */
+.caret {
+  display: grid;
+  justify-items: center;
+  width: 0;
+  opacity: 0;
+}
+
+.caret::after {
+  content: "";
+  width: 2px;
+  height: .82em;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.loader[data-phase="writing"] .caret {
+  animation: caret var(--typing-duration) ease-in-out forwards;
+}
+
+@keyframes caret {
+  0% { width: 0; opacity: 0; transform: scaleY(.5); }
+  10%, 58% { width: .22em; opacity: 1; transform: scaleY(1); }
+  /* Blink once after the last letter without moving the X. */
+  61%, 73% { opacity: 0; }
+  76%, 89% { width: .22em; opacity: 1; transform: scaleY(1); }
+  96% { opacity: 0; transform: scaleY(.5); }
+  100% { width: .1em; opacity: 0; }
 }
 
 @keyframes dismiss {
