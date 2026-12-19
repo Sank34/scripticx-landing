@@ -18,6 +18,7 @@ export const footerGroups = [
       { key: "events", href: "/events" },
       { key: "development", href: "/development" },
       { key: "platform", href: "/platform" },
+      { key: "brandKit", href: "/brand-kit" },
       { key: "team", href: "/#team" },
       { key: "partners", href: "/partners" },
     ],

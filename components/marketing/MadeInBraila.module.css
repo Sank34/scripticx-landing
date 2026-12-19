@@ -1,0 +1,72 @@
+.scene { transition: background-color .5s, color .4s; }
+.river {
+  --center: 50vw;
+  position: relative;
+  left: 50%;
+  width: 100%;
+  margin-top: 2rem;
+  transform: translateX(-50%);
+  color-scheme: light;
+}
+.scene[data-night="true"] .river { color-scheme: dark; }
+.ferry {
+  position: absolute;
+  width: 10.83%;
+  left: 50%;
+  bottom: 11%;
+  animation: sail 48s linear -28s infinite, bob 3.8s ease-in-out infinite;
+}
+.river[data-paused="true"] .ferry { animation-play-state: paused; }
+@keyframes sail {
+  from { transform: translateX(calc(-100% - var(--center))); }
+  to { transform: translateX(calc(100vw - var(--center))); }
+}
+@keyframes bob { 50% { translate: 0 3%; rotate: .8deg; } }
+.mouse {
+  position: absolute;
+  left: 29%;
+  bottom: 55%;
+  width: 3.4%;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% 0;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  cursor: pointer;
+}
+.mouse img {
+  width: 82%;
+  clip-path: inset(0 0 30%);
+  transform: translateY(30%);
+  transition: transform .3s ease, clip-path .3s;
+}
+.mouse:is(:hover, :focus-visible, [aria-pressed="true"]) img {
+  transform: translateY(0) rotate(-8deg);
+  clip-path: inset(0);
+}
+.mouse span {
+  position: absolute;
+  bottom: 95%;
+  left: 65%;
+  white-space: nowrap;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #111f1c;
+  background: white;
+  border: 2px solid;
+  border-radius: 12px 12px 12px 0;
+  padding: .3rem .6rem;
+}
+@media (width < 64rem) {
+  .river { width: 124%; }
+}
+@media (width < 40rem) {
+  .river { width: 146%; left: 57%; --center: 57vw; margin-top: 4.5rem; }
+  .mouse { width: 44px; }
+  .mouse img { width: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene, .mouse img { transition: none; }
+  .ferry { animation: none; }
+}

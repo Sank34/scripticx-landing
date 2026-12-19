@@ -1,5 +1,19 @@
 <svg viewBox="0 0 1440 310" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#153c35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
   <title>Brăila • Dunărea, Turnul de Apă și podul suspendat</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { stroke: #9ce8cf }
+      [fill="#beeeda"] { fill: #173a40 }
+      [fill="#fffdf3"], [fill="#fdfcf2"], [fill="#fff8d3"] { fill: #21424a }
+      [fill="#56c696"], [fill="#8fecc0"], [fill="#99ebbf"], [fill="#66d5a7"], [fill="#8deec2"], [fill="#6ee7b7"], [fill="#8edcba"] { fill: #256257 }
+      [fill="#ecfff5"] { fill: #376067 }
+      [fill="#a5efd2"] { fill: #123647 }
+      [stroke="#3b9879"], [stroke="#378d74"] { stroke: #588882 }
+      [stroke="#419d82"] { stroke: #367781 }
+      [stroke-width="4"], #lamp, .lights { stroke: #ffd879 }
+      #bird { stroke: #7badb2 }
+    }
+  </style>
   <defs>
     <g id="tree">
       <path fill="#66d5a7" d="M-15 0c-14-1-18-22-6-28-3-15 21-27 28-10 14-7 25 12 16 21C30-2 12 5 5 0Z"/>
@@ -50,6 +64,7 @@
   <path fill="#8deec2" d="M844 143v-9h22l6 8m222 1v-10h18v10"/>
   <path d="M119 193h1321"/>
 
+  <path class="lights" stroke-width="4" stroke-dasharray="1 23" d="M578 151Q965 129 1356 154"/>
   <!-- The water tower and old town -->
   <use href="#house" x="25" y="202"/><use href="#house" x="102" y="202"/>
   <use href="#poplar" x="188" y="166"/><use href="#poplar" x="219" y="157"/>
@@ -77,17 +92,5 @@
     <path d="M118 237h72m209 55h40m49-48h72m358 43h93m291-12h92"/>
   </g>
 
-  <!-- Small river ferry -->
-  <style>@media(prefers-reduced-motion:no-preference){#ferry{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translate(-3px,2px)}}}</style>
-  <g id="ferry">
-    <path fill="#fffdf3" d="M833 235v-35h85v35m-47-35v-17h39v17"/>
-    <path fill="#66d5a7" d="M827 200v-6h94v6Zm39-18h48v-5h-48Z"/>
-    <path d="M848 192v-14m42-1v-22m-48 54v10m12-10v10m12-10v10m12-10v10m12-10v10m12-10v10"/>
-    <path fill="#ffdb78" d="M889 157q-13 5-28-2v12q15 7 28 2Z"/>
-    <path fill="#195745" d="M809 227h99l35-10-19 34H824Z"/>
-    <path stroke="#baf8df" d="M820 235h87l21-6"/>
-    <circle cx="884" cy="234" r="8" fill="#fff9e0"/><circle cx="884" cy="234" r="3"/>
-    <path d="M796 252h140m-118 8h61m9 0h15"/>
-  </g>
   <path stroke="#fff" stroke-width="4" d="M57 285h42m153-23h47m322-13h48m295 13h78m190-14h65"/>
 </svg>

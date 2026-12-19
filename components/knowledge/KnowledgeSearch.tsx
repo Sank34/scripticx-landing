@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Code2, FileText, Search, ShieldCheck } from "lucide-react";
 import { useLocale } from "next-intl";
@@ -34,18 +34,6 @@ export function KnowledgeSearch() {
   // Search chrome stays English; only article titles follow the locale.
   const sections = getKnowledgeSections("en");
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-        event.preventDefault();
-        setOpen((current) => !current);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   const selectArticle = (href: string) => {
     setOpen(false);
     router.push(localizeHref(href, locale as SiteLocale));
@@ -62,9 +50,6 @@ export function KnowledgeSearch() {
       >
         <Search className="size-4" />
         <span className="hidden flex-1 text-left sm:inline">Search knowledge</span>
-        <kbd className="hidden rounded border bg-[var(--paper)] px-1.5 py-0.5 font-mono text-xs sm:inline">
-          ⌘ K
-        </kbd>
       </Button>
 
       <CommandDialog
