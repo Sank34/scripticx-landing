@@ -288,8 +288,10 @@
 
 .studio-track {
   height: 7.5rem;
-  background-size: calc(100% / 9) 100%;
-  background-image: linear-gradient(to right, #96b5aa 1px, transparent 1px);
+  /* Only the eight internal dividers are visible inside the editor frame. */
+  background-size: calc((100% + 2px) / 9) 100%;
+  background-position: -2px 0;
+  background-image: linear-gradient(to right, #b2cdc2 2px, transparent 2px);
 }
 
 .studio-album::before {

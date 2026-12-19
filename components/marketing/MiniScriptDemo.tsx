@@ -90,18 +90,18 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
   ];
 
   return (
-    <div data-mouse-game className="sx-brand-inverse relative min-w-0 overflow-hidden rounded-2xl bg-background text-foreground">
+    <div data-mouse-game className="sx-brand-inverse relative min-w-0 overflow-hidden rounded-2xl border-2 border-background bg-background text-foreground">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 p-3 sm:px-5">
         <span className="font-mono text-sm">robot.msp</span>
-        <div className="flex gap-2">
+        <div className="flex gap-2 max-[360px]:gap-1">
           <Button className="min-h-11 cursor-pointer" disabled={!valid} onClick={run}>
             {playing ? <Pause /> : <Play />}
             {playing ? (romanian ? "Pauză" : "Pause") : (romanian ? "Rulează" : "Run")}
           </Button>
-          <Button variant="ghost" className="min-h-11 cursor-pointer" disabled={!valid || finished || playing} onClick={() => setStep(step + 1)}>
+          <Button variant="ghost" className="min-h-11 cursor-pointer hover:bg-white/10" disabled={!valid || finished || playing} onClick={() => setStep(step + 1)}>
             <StepForward />{romanian ? "Pas" : "Step"}
           </Button>
-          <Button variant="ghost" size="icon" className="size-11 cursor-pointer" aria-label={romanian ? "Reia de la început" : "Restart"} onClick={reset}>
+          <Button variant="ghost" size="icon" className="size-11 cursor-pointer hover:bg-white/10" aria-label={romanian ? "Reia de la început" : "Restart"} onClick={reset}>
             <RotateCcw />
           </Button>
         </div>
@@ -119,14 +119,14 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
           ? `${romanian ? "Consolă" : "Console"}: ${position} · ${feedback}`
           : `${romanian ? "Linia" : "Line"} ${line + 1} · ${variable} = ${step ? position : "?"}`}
       </div>
-      <div className="studio-track relative h-24 bg-white" aria-hidden="true">
+      <div className="studio-track relative bg-white" aria-hidden="true">
         {finished && position === target && (
           <Heart className="absolute bottom-1/2 left-[67%] size-6 fill-emerald-300 text-emerald-900 motion-safe:animate-in motion-safe:zoom-in" />
         )}
         <Image data-mouse-stop src="/brand/mascota-soricel.png" width={402} height={677} alt=""
-          className="absolute bottom-2 max-h-12 w-[10%] object-contain" style={{ left: `${target * 100 / 9}%` }} />
+          className="absolute bottom-2 max-h-12 w-1/9 object-contain" style={{ left: `${target * 100 / 9}%` }} />
         <Image src="/brand/mascota-robotel.png" width={1355} height={1212} alt=""
-          className="absolute max-h-12 w-[11%] object-contain motion-safe:transition-[left,bottom] motion-safe:duration-300"
+          className="absolute max-h-12 w-1/9 object-contain motion-safe:transition-[left,bottom] motion-safe:duration-300"
           style={{ left: `${position * 100 / 9}%`, bottom: position === target ? "50%" : "8%" }} />
       </div>
     </div>
