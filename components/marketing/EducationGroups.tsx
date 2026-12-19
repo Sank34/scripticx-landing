@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { StudioAccordion } from "./StudioAccordion";
 import Link from "@/components/LocalizedLink";
 import { StudioNight, heading, textLink } from "@/components/marketing/Studio";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -27,30 +27,36 @@ export function EducationGroups({ locale }: { locale: SiteLocale }) {
         </div>
         <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{pricing.description}</p>
         {tracks.map(track => (
-          <TabsContent key={track} value={track} className="mt-8 divide-y divide-white/20 border-y border-white/20">
-            {groups.tracks[track].map(group => (
-              <details key={group.title} className="group">
-                <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-6 md:grid-cols-[1fr_1.2fr_auto_auto] md:gap-8 [&::-webkit-details-marker]:hidden">
-                  <span className="text-xl font-semibold tracking-tight group-hover:text-primary group-open:text-primary sm:text-2xl">{group.title}</span>
-                  <span className="col-start-1 text-muted-foreground md:col-auto">{group.audience} · {group.format}</span>
-                  <span className="col-start-1 flex flex-wrap items-baseline gap-x-2 md:col-auto md:block md:text-right">
-                    <span className="text-lg font-semibold">{group.schedule}</span> {ro ? "/ săptămână" : "/ week"}
-                    {group.badge && <span className="block text-primary">{group.badge}</span>}
-                  </span>
-                  <Plus aria-hidden className="col-start-2 row-start-1 size-5 group-open:rotate-45 motion-safe:transition-transform md:col-auto md:row-auto" />
-                </summary>
-                <div className="grid gap-6 pb-8 leading-6 text-muted-foreground md:grid-cols-2 md:gap-16">
-                  <div>
-                    <h3 className="mb-2 text-base font-semibold text-foreground">{group.roadmapStage.label}</h3>
-                    <p>{group.roadmapStage.description}</p>
-                    <Link href={links.contact} className={textLink + " text-primary"}>{groups.contact}</Link>
+          <TabsContent key={track} value={track} className="mt-8">
+            <StudioAccordion
+              className="border-white/20"
+              triggerClassName="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-6 text-base font-normal md:grid-cols-[1fr_1.2fr_auto_auto] md:gap-8 [&>svg]:col-start-2 [&>svg]:row-start-1 md:[&>svg]:col-auto md:[&>svg]:row-auto"
+              items={groups.tracks[track].map(group => ({
+                key: group.title,
+                title: (
+                  <>
+                    <span className="text-xl font-semibold tracking-tight group-hover:text-primary group-aria-expanded:text-primary sm:text-2xl">{group.title}</span>
+                    <span className="col-start-1 text-muted-foreground md:col-auto">{group.audience} · {group.format}</span>
+                    <span className="col-start-1 flex flex-wrap items-baseline gap-x-2 md:col-auto md:block md:text-right">
+                      <span className="text-lg font-semibold">{group.schedule}</span> {ro ? "/ săptămână" : "/ week"}
+                      {group.badge && <span className="block text-primary">{group.badge}</span>}
+                    </span>
+                  </>
+                ),
+                content: (
+                  <div className="grid gap-6 pb-8 leading-6 text-muted-foreground md:grid-cols-2 md:gap-16">
+                    <div>
+                      <h4 className="mb-2 text-base font-semibold text-foreground">{group.roadmapStage.label}</h4>
+                      <p>{group.roadmapStage.description}</p>
+                      <Link href={links.contact} className={textLink + " text-primary"}>{groups.contact}</Link>
+                    </div>
+                    <ul className="list-disc space-y-1 pl-5 marker:text-primary">
+                      {group.features.map(feature => <li key={feature}>{feature}</li>)}
+                    </ul>
                   </div>
-                  <ul className="list-disc space-y-1 pl-5 marker:text-primary">
-                    {group.features.map(feature => <li key={feature}>{feature}</li>)}
-                  </ul>
-                </div>
-              </details>
-            ))}
+                ),
+              }))}
+            />
           </TabsContent>
         ))}
       </Tabs>

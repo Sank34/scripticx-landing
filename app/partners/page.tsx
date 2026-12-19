@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getLocale } from "next-intl/server";
+import { StudioAccordion } from "@/components/marketing/StudioAccordion";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
 import { SponsorshipOptions } from "@/components/marketing/SponsorshipOptions";
@@ -68,21 +69,20 @@ export default async function PartnersPage() {
             <h2 className={heading}>{ro ? "Parteneriate" : "Partnerships"}</h2>
             <Button asChild size="lg" className={action + " mt-7"}><Link href={links.contact}>{content.process.action}</Link></Button>
           </div>
-          <div className="divide-y border-y">
-            {sections.map(section => (
-              <details key={section.title}>
-                <summary className="cursor-pointer py-5 text-lg font-semibold sm:text-xl">{section.title}</summary>
-                <dl className="space-y-5 pb-8">
-                  {section.items.map(item => (
-                    <div key={item.title}>
-                      <dt className="font-semibold">{item.title}</dt>
-                      <dd className="mt-1 leading-7 text-muted-foreground">{item.description}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            ))}
-          </div>
+          <StudioAccordion triggerClassName="sm:text-xl" items={sections.map(section => ({
+            key: section.title,
+            title: section.title,
+            content: (
+              <dl className="space-y-5 pb-8">
+                {section.items.map(item => (
+                  <div key={item.title}>
+                    <dt className="font-semibold">{item.title}</dt>
+                    <dd className="mt-1 leading-7 text-muted-foreground">{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            ),
+          }))} />
         </section>
       </main>
       <Footer />

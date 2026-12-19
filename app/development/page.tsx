@@ -1,5 +1,4 @@
 import { getLocale } from "next-intl/server";
-import { Plus } from "lucide-react";
 import Link from "@/components/LocalizedLink";
 import { createDivisionPageMetadata } from "@/components/marketing/DivisionPage";
 import { DevelopmentHero } from "@/components/marketing/DevelopmentHero";
@@ -7,6 +6,7 @@ import { DevelopmentWork } from "@/components/marketing/DevelopmentWork";
 import { DevelopmentDetails } from "@/components/marketing/DevelopmentDetails";
 import { action, container, heading, StudioNight } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
+import { StudioAccordion } from "@/components/marketing/StudioAccordion";
 import Footer from "@/components/Footer";
 import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
@@ -41,16 +41,11 @@ export default async function DevelopmentPage() {
         </section>
         <section id="development-pricing" className={container + " grid gap-8 py-16 sm:py-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-16"}>
           <h2 className={heading}>{content.questionsHeading}</h2>
-          <div className="divide-y border-y">
-            {content.questions.map(({ question, answer }) => (
-              <details key={question} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                  {question}<Plus aria-hidden className="size-5 shrink-0 group-open:rotate-45 motion-safe:transition-transform" />
-                </summary>
-                <p className="pb-6 leading-7 text-muted-foreground">{answer}</p>
-              </details>
-            ))}
-          </div>
+          <StudioAccordion items={content.questions.map(({ question, answer }) => ({
+            key: question,
+            title: question,
+            content: <p className="pb-6 leading-7 text-muted-foreground">{answer}</p>,
+          }))} />
         </section>
       </main>
       <Footer />
