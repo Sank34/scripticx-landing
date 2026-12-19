@@ -27,7 +27,7 @@ export const footerGroups = [
     key: "resources",
     links: [
       { key: "labs", href: "/labs" },
-      { key: "playground", href: "/playground" },
+      { key: "playground", href: "/education#playground" },
       { key: "knowledge", href: "/knowledge" },
       { key: "login", href: links.login },
       { key: "blog", href: "/blog" },

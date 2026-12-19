@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./playground.module.css";
 import { Button } from "@/components/ui/button";
 
 const star = { x: 260, y: 155 };
@@ -33,12 +34,12 @@ export function NeighborsExperiment({ romanian: ro }: { romanian: boolean }) {
     : (ro ? `${majority} din ${k} voturi` : `${majority} of ${k} votes`);
 
   return (
-    <div className="grid items-center gap-x-12 gap-y-7 lg:grid-cols-[1fr_1.15fr] xl:gap-x-24">
+    <div className={styles.experiment}>
       <div>
-        <h2 id="experiment-title" className="max-w-lg text-4xl leading-[1.08] font-bold tracking-[-0.05em] text-balance sm:text-5xl">
+        <h3 id="experiment-title" className={styles.title}>
           {ro ? "Din ce grup face parte steaua?" : "Which group does the star belong to?"}
-        </h2>
-        <p className="mt-5 max-w-xl leading-7 text-muted-foreground sm:text-lg">
+        </h3>
+        <p className={styles.copy}>
           {ro
             ? "În algoritmul k-NN, cei mai apropiați k vecini ai stelei votează fiecare pentru grupul său. Steaua rămâne pe loc. Ce se întâmplă dacă mai chemi doi vecini la vot?"
             : "In k-NN, each of the star’s k nearest neighbours votes for its own group. The star stays put. What happens if you invite two more neighbours to vote?"}

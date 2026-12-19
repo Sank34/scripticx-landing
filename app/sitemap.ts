@@ -64,7 +64,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localizedEntries("/contact", {}),
     ...localizedEntries("/brand-kit", { changeFrequency: "monthly", priority: 0.6 }),
     ...localizedEntries("/labs", { changeFrequency: "monthly", priority: 0.8 }),
-    ...localizedEntries("/playground", { changeFrequency: "monthly", priority: 0.8 }),
     ...marketingRoutes.flatMap(([route, priority]) =>
       localizedEntries(route, {
         lastModified: marketingLastModified,

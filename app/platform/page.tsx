@@ -1,3 +1,4 @@
+import { PencilMark } from "@/components/marketing/PencilMark";
 import Image from "next/image";
 import { getLocale } from "next-intl/server";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -32,7 +33,7 @@ export default async function PlatformPage() {
             <div className="text-center lg:text-left">
               <h1 className="flex items-center justify-center gap-[.13em] text-[min(9.1vw,4rem)] leading-none font-semibold tracking-[-.055em] lg:justify-start lg:text-[min(4.5vw,4rem)]">
                 <Image src="/logo-text.svg" alt="ScripticX" width={203} height={41} priority className="h-[1.09em] w-auto invert" />
-                <span className="text-primary">Platform</span>
+                <span className="text-primary"><PencilMark>Platform</PencilMark></span>
               </h1>
               <p className="mx-auto mt-6 max-w-[29rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">
                 {ro ? "Înveți informatică direct în browser. Deschizi o lecție, scrii cod și vezi ce face, linie cu linie." :

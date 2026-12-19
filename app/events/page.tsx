@@ -37,6 +37,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
       <JsonLd data={eventsStructuredData(events, locale)} />
       <main className="sx-brand pt-16">
         <StudioHero
+          mark="line"
           title={ro ? "Ateliere și concursuri" : "Workshops and contests"}
           intro={ro ? "Ne întâlnim la Brăila pentru ateliere gratuite de programare și online pentru concursuri. În arhivă găsești și poze de la ateliere." : "Join us in Brăila for free coding workshops and online for programming contests. You can also browse workshop photos in the archive."}
           primary={{ href: "#calendar", label: ro ? "Vezi calendarul" : "View calendar" }}

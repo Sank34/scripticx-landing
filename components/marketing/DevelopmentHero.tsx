@@ -13,6 +13,7 @@ export function DevelopmentHero({ locale }: { locale: SiteLocale }) {
 
   return (
     <StudioHero
+      mark="circle"
       title={content.heading}
       intro={content.intro}
       primary={{ label: content.quote, href: links.developmentContact }}

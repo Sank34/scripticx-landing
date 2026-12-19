@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 200" stroke="#101c19" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <!-- Desk edge and the end of Mousey's tail. -->
+  <path d="M5 176q147-4 379-1m11 1h25m-360 8 166-1m64 0h21" stroke-width="2.4"/>
+  <path d="M170 166C132 191 81 163 88 135C94 108 126 124 112 139C95 158 56 135 22 161" stroke-width="4"/>
+  <path d="M128 174q14-60 61-61c30 0 33 37 74 61Z" fill="#101716"/>
+  <path d="M137 169q11-33 32-43" stroke="#87ecbf" stroke-width="2.5"/>
+  <g transform="rotate(-8 181 94)">
+    <path d="M158 76C144 25 86 43 90 83c4 29 30 39 55 24m75-32c8-47 64-43 65-3 1 32-29 46-54 31" fill="#bcbfbd"/>
+    <path d="M137 81c-6-27-38-22-35 3q5 22 32 13m97-25c7-21 39-21 40 2q-1 22-29 19" fill="#969f9a" stroke-width="2"/>
+    <path d="M135 68q21-29 62-22 44 6 46 43c2 33-22 52-55 51-46-1-77-35-53-72Z" fill="#c6c8c6"/>
+    <path d="M148 60q31-51 26-55 16 24 44 49-36 24-70 6Z" fill="#101716"/>
+    <path d="m156 57 16-33m-16 38q24 10 54-6" stroke="#83eeb9" stroke-width="2.5"/>
+    <g fill="#070d0a" stroke="none">
+      <ellipse cx="176" cy="96" rx="15" ry="20"/>
+      <ellipse cx="221" cy="93" rx="13" ry="18"/>
+      <path d="M194 113q6-3 10-1l-4 7Z"/>
+      <g fill="white">
+        <circle cx="181" cy="87" r="5"/><circle cx="224" cy="86" r="4.5"/>
+        <circle cx="185" cy="95" r="2"/><circle cx="228" cy="93" r="2"/>
+      </g>
+    </g>
+    <path d="m146 105-31-9m32 16-35 3m39 4-28 12m114-32 19-9m-19 16 29-1m-30 7 19 6"/>
+    <path d="m177 132 10 8-8 9m26-17-16 17m11-6 7 6" stroke="#86edbf" stroke-width="5"/>
+  </g>
+  <!-- Mint clamshell and an X cut into the lid. -->
+  <path d="M170 168h153q0 8-11 8H175Z" fill="white"/>
+  <path d="M214 168 232 106q1-6 8-6l95-1q6 0 4 7l-21 62Z" fill="#8aeac2"/>
+  <path d="M220 164 239 106l94-2" stroke="#edfff8" stroke-width="2.6"/>
+  <path d="m265 124 8 9-12 10m29-20-19 20m12-7 6 7" stroke-width="4"/>
+  <path d="M189 167c-3-17 19-22 25-8q3 10-5 8t-9 0Z" fill="#cacdc9"/>
+  <path d="m201 166 1-5" stroke-width="2"/>
+  <path d="m346 145 38-1q0 30-10 31h-16q-10 0-12-30Zm38 5q16-6 12 6-1 7-14 8" fill="#fffdf5"/>
+  <path d="M360 132c-6-11 13-13 12-24-1-13-19-10-19 0m8 31v-1" stroke="#277858" stroke-width="4.5"/>
+  <path d="M49 85q1 23-19 26 19 0 21 20 1-20 18-22-17-3-20-24Z" fill="#86eec3"/>
+  <path d="m71 78 1 12m-7-5 13-2m224 0 7-16m5 21 16-10m-43-1-1-10"/>
+</svg>

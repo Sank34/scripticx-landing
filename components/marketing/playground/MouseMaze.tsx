@@ -45,7 +45,7 @@ export function MouseMaze({ ro }: { ro: boolean }) {
   return (
     <div className={styles.experiment}>
       <div>
-        <h2 className={styles.title}>{ro ? "Pe unde o luăm?" : "Which way to the mouse?"}</h2>
+        <h3 className={styles.title}>{ro ? "Pe unde o luăm?" : "Which way to the mouse?"}</h3>
         <p className={styles.copy}>{ro
           ? "Apasă pe pătrățele ca să pui sau să scoți ziduri. Roboțelul caută cel mai scurt drum prin parcurgere în lățime (BFS). Pe diagonală ar fi prea simplu."
           : "Tap a square to add or remove a wall. The robot uses breadth-first search (BFS) to find a shortest path. No sneaking through diagonally."}</p>

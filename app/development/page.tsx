@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getLocale } from "next-intl/server";
 import Link from "@/components/LocalizedLink";
 import { createDivisionPageMetadata } from "@/components/marketing/DivisionPage";
@@ -31,7 +32,7 @@ export default async function DevelopmentPage() {
         <BehindTheBuild ro={locale === "ro"} />
         <DevelopmentDetails locale={locale} />
         <section className="bg-secondary">
-          <div className={container + " flex flex-wrap items-center justify-between gap-6 py-16 sm:py-24"}>
+          <div className={container + " flex flex-wrap items-center justify-between gap-6 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pb-32"}>
             <div>
               <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">{content.contactHeading}</h2>
               <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{content.contactDescription}</p>
@@ -42,7 +43,11 @@ export default async function DevelopmentPage() {
           </div>
         </section>
         <section id="development-pricing" className={container + " grid gap-8 py-16 sm:py-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-16"}>
-          <h2 className={heading}>{content.questionsHeading}</h2>
+          <div className="relative">
+            <Image unoptimized src="/brand/mousey-laptop.svg" width={432} height={200} alt=""
+              className="pointer-events-none absolute -top-16 right-0 w-40 -translate-y-[62%] sm:-top-24 sm:w-56 lg:inset-x-0 lg:w-72" />
+            <h2 className={heading}>{content.questionsHeading}</h2>
+          </div>
           <StudioAccordion items={content.questions.map(({ question, answer }) => ({
             key: question,
             title: question,

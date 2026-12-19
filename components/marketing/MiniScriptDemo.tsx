@@ -27,7 +27,7 @@ function loopFrames(limit: number) {
   return frames;
 }
 
-export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
+export default function MiniScriptDemo({ romanian, active = true }: { romanian: boolean; active?: boolean }) {
   const [value, setValue] = useState("3");
   const [step, setStep] = useState(0);
   const [running, setRunning] = useState(false);
@@ -39,10 +39,10 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
   const playing = running && !finished;
 
   useEffect(() => {
-    if (!playing) return;
+    if (!active || !playing) return;
     const timer = window.setTimeout(() => setStep(step + 1), 230);
     return () => window.clearTimeout(timer);
-  }, [playing, step]);
+  }, [active, playing, step]);
 
   function run() {
     if (reduced) {
@@ -91,8 +91,8 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
 
   return (
     <div data-mouse-game className="sx-brand-inverse relative min-w-0 overflow-hidden rounded-2xl border-2 border-background bg-background text-foreground">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 p-3 sm:px-5">
-        <span className="font-mono text-sm">robot.msp</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 p-2 sm:px-5 sm:py-3">
+        <span className="font-mono text-sm max-[380px]:sr-only">robot.msp</span>
         <div className="flex gap-2 max-[360px]:gap-1">
           <Button className="min-h-11 cursor-pointer" disabled={!valid} onClick={run}>
             {playing ? <Pause /> : <Play />}
@@ -106,9 +106,9 @@ export default function MiniScriptDemo({ romanian }: { romanian: boolean }) {
           </Button>
         </div>
       </div>
-      <div className="py-3 font-mono text-sm sm:text-base">
+      <div className="py-2 sm:py-3 font-mono text-sm sm:text-base">
         {code.map((instruction, index) => (
-          <div key={instruction.key} className={`flex min-h-8 items-center gap-4 px-4 ${index === line ? "bg-emerald-300/15" : ""}`}>
+          <div key={instruction.key} className={`flex min-h-7 sm:min-h-8 items-center gap-4 px-4 ${index === line ? "bg-emerald-300/15" : ""}`}>
             <span className="text-xs text-white/65" aria-hidden="true">{index + 1}</span>
             {instruction}
           </div>

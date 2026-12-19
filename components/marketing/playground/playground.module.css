@@ -2,12 +2,18 @@
   display: grid;
   align-items: center;
   gap: 1.75rem;
-  align-content: start;
+  height: 100%;
+  align-content: space-evenly;
+}
+
+@media (max-width: 40rem) {
+  .experiment :global(.studio-track) {
+    height: 6rem;
+  }
 }
 
 @media (min-width: 64rem) {
   .experiment {
-    height: 100%;
     align-content: center;
     grid-template-columns: 1fr 1.15fr;
     gap: clamp(3rem, 6vw, 6rem);
@@ -30,6 +36,10 @@
   line-height: 1.75;
   max-width: 52ch;
   text-wrap: pretty;
+}
+
+.copy:last-child {
+  margin-bottom: 0;
 }
 
 .maze {

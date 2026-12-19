@@ -59,6 +59,7 @@ export default async function LabsPage() {
     <>
       <main className="sx-brand pt-16">
         <StudioHero
+          mark="line"
           title={researchLabsName}
           intro={description[locale]}
           primary={{ href: "#projects", label: ro ? "Proiecte" : "Projects" }}
@@ -70,7 +71,7 @@ export default async function LabsPage() {
         <section id="projects" aria-labelledby="projects-title" className={container + " py-14 sm:py-20 lg:py-24"}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="projects-title" className={heading}>{projectsTitle}</h2>
-            <Link href="/playground" className={textLink + " gap-2"}>
+            <Link href="/education#playground" className={textLink + " gap-2"}>
               {ro ? "Încearcă experimentele din Playground" : "Try the Playground experiments"}
               <ArrowUpRight aria-hidden className="size-5" />
             </Link>
@@ -103,6 +104,8 @@ export default async function LabsPage() {
         </section>
 
         <StudioNight id="publications">
+          <Image unoptimized src="/brand/labs-orbit.svg" width={460} height={180} alt=""
+            className="pointer-events-none absolute -top-16 right-[4%] w-[min(47vw,15rem)] sm:w-[19rem] -translate-y-[62%] sm:-top-24" />
           <h2 className={heading}>{papersTitle}</h2>
           {!publications.length && (
             <p className="mt-4 text-muted-foreground">{ro ? "Exemple cu titluri și autori fictivi." : "Samples with fictional titles and authors."}</p>

@@ -41,7 +41,7 @@ export function SortingRace({ ro, active }: { ro: boolean; active: boolean }) {
   return (
     <div className={styles.experiment}>
       <div>
-        <h2 className={styles.title}>{ro ? "Cine mută mai puțin?" : "Who makes fewer swaps?"}</h2>
+        <h3 className={styles.title}>{ro ? "Cine mută mai puțin?" : "Who makes fewer swaps?"}</h3>
         <p className={styles.copy}>{ro
           ? "Bubble sort compară vecinii. Selection sort caută cel mai mic număr rămas și îl pune la locul lui. La fiecare pas, ambii algoritmi compară câte două numere."
           : "Bubble sort compares neighbours. Selection sort looks for the smallest remaining number and puts it in place. Each step gives both algorithms one comparison."}</p>

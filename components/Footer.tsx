@@ -117,6 +117,8 @@ export default async function Footer() {
           title={translate("backToTop")}
           className="group relative mt-12 block aspect-[203/41] w-full sm:mt-[7%]"
         >
+          <Image unoptimized src="/brand/paper-flight.svg" width={440} height={171} alt=""
+            className="pointer-events-none absolute right-[1%] bottom-[88%] w-[25%] origin-bottom-left motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-rotate-6" />
           <span className="absolute bottom-[66%] left-[64%] w-[9%] -rotate-6 overflow-hidden" aria-hidden>
             <Image
               src="/brand/mascota-soricel.png" alt="" width={402} height={677} sizes="(min-width: 1376px) 118px, 9vw"

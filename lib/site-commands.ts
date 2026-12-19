@@ -23,7 +23,7 @@ export async function getSiteCommands(locale: SiteLocale): Promise<CommandSectio
         ...navigationItems.map(({ key, href }) => ({ title: nav(key), href, keywords: key })),
         { title: footer("brandKit"), href: "/brand-kit", keywords: "logo svg png colors culori mascote" },
         { title: footer("blog"), href: "/blog" },
-        { title: "ScripticX Playground", href: "/playground", keywords: "experimente experiments BFS k-NN robot sortare" },
+        { title: "ScripticX Playground", href: "/education#playground", keywords: "experimente experiments BFS k-NN robot sortare" },
         { title: ro ? "Cum am construit editorul foto" : "Behind the build", href: "/development#behind-the-build", keywords: "uprintpro" },
         { title: footer("knowledge"), href: "/knowledge" },
         { title: footer("partners"), href: "/partners" },

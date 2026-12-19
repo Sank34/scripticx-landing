@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { MarkedTitle } from "@/components/marketing/PencilMark";
 import StudioDesk from "@/components/marketing/StudioDesk";
 import { MouseStop, MouseTrail } from "@/components/marketing/MouseTrail";
 import { MadeInBraila } from "@/components/marketing/MadeInBraila";
@@ -117,7 +118,7 @@ export default async function Page() {
           <div className={container + " grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.12fr_1fr] lg:gap-6 lg:py-24"}>
           <div className="relative z-10 text-center lg:text-left">
             <h1 className="text-[min(8.7vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">
-              {copy.building}<br />{copy.teaching}
+              {copy.building}<br /><MarkedTitle text={copy.teaching} />
             </h1>
             <p className="mx-auto mt-6 max-w-[33rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">
               {copy.intro}
@@ -160,10 +161,12 @@ export default async function Page() {
             </div>
         </StudioNight>
 
-        <section id="company" className={container + " scroll-mt-16 pt-16 pb-10 sm:pt-24 sm:pb-14 lg:pt-32"}>
+        <section id="company" className={container + " relative scroll-mt-16 pt-16 pb-10 sm:pt-24 sm:pb-14 lg:pt-32"}>
+          <Image unoptimized src="/brand/workshop-rover.svg" width={510} height={180} alt=""
+            className="pointer-events-none absolute top-0 left-[6%] w-[min(60vw,18rem)] sm:w-[21rem] -translate-y-[56%]" />
           <div id="workshops" className="grid scroll-mt-24 items-center gap-9 md:grid-cols-2 lg:gap-24">
             <div>
-              <h2 className={heading}>{copy.education}</h2>
+              <h2 className={heading}><MarkedTitle text={copy.education} stroke="wave" /></h2>
               <p className="mt-6 max-w-xl leading-7 text-muted-foreground sm:text-lg">{copy.lessons}</p>
               <p className="mt-4 max-w-xl leading-7 text-muted-foreground sm:text-lg">{copy.workshop}</p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -210,7 +213,7 @@ export default async function Page() {
             <div className="col-span-2 flex flex-wrap items-center gap-x-6 sm:col-span-1 sm:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1">
               <Link href="/labs" className={textLink}>{copy.researchLink}</Link>
               <Button asChild size="lg" className="group min-h-11 rounded-xl">
-                <Link href="/playground">ScripticX Playground
+                <Link href="/education#playground">ScripticX Playground
                   <ArrowRight aria-hidden className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                 </Link>
               </Button>
@@ -219,9 +222,9 @@ export default async function Page() {
         </section>
 
         <WhatsHappening locale={locale} />
-        <section id="team" className={container + " border-t py-16 sm:py-24"}>
+        <section id="team" className={container + " border-t pt-16 sm:pt-24"}>
           <h2 className={heading}>{copy.team}</h2>
-          <div className="my-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
             {teamMembers.map(member => (
               <Link key={member.slug} href={`/members/${member.slug}`} className="font-medium hover:underline">
                 <Image src={member.image} width={360} height={400} alt="" sizes="(min-width:1024px) 16vw, 45vw"
@@ -233,11 +236,16 @@ export default async function Page() {
               </Link>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Button asChild size="lg" className={action}>
-              <Link href={links.contact}>{copy.contact}</Link>
-            </Button>
-            <Link className={textLink} href="/about">{copy.about}</Link>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-y-1 sm:mt-2">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Button asChild size="lg" className={action}>
+                <Link href={links.contact}>{copy.contact}</Link>
+              </Button>
+              <Link className={textLink} href="/about">{copy.about}</Link>
+            </div>
+            <Image unoptimized src="/brand/mousey-robotrix.jpg" width={1280} height={550}
+              alt={locale === "ro" ? "Mousey și Robotrix, mascotele ScripticX" : "Mousey and Robotrix, the ScripticX mascots"}
+              className="pointer-events-none relative w-full translate-y-[18%] mix-blend-multiply sm:-mt-[2%] sm:w-[49%] lg:w-[53%]" />
           </div>
         </section>
         {supporterGroups.map(({ id, members, href, illustration }) => members.length > 0 && (
