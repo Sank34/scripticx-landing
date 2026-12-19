@@ -23,17 +23,41 @@
 }
 
 .loader svg {
+  /* Exclude the blank sides of the mobile mark from the word spacing. */
+  margin-inline: -12px;
   transition: margin-left 180ms ease-in-out;
 }
 
-.trace {
-  animation: travel 2.6s linear -.32s infinite;
-  transition: stroke-dasharray 240ms ease-out;
+.trace,
+.mark {
+  transition: opacity 420ms ease-in-out;
 }
 
-@keyframes travel {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -100; }
+.mark {
+  opacity: 0;
+}
+
+/* The mobile loader hands a single dash from right to left halfway through. */
+.trace path {
+  animation: traceRight 3.2s linear infinite;
+}
+
+.trace path + path {
+  animation-name: traceLeft;
+}
+
+@keyframes traceRight {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  46% { opacity: 1; }
+  50%, 100% { stroke-dashoffset: -174; }
+  52%, 100% { opacity: 0; }
+}
+
+@keyframes traceLeft {
+  0%, 50% { stroke-dashoffset: -87; }
+  0%, 48% { opacity: 0; }
+  54%, 100% { opacity: 1; }
+  100% { stroke-dashoffset: -261; }
 }
 
 .loader[data-phase="writing"] {
@@ -41,12 +65,15 @@
 }
 
 .loader[data-phase="writing"] svg {
-  margin-left: .09em;
+  margin-left: calc(.09em - 12px);
 }
 
 .loader[data-phase="writing"] .trace {
-  animation-play-state: paused;
-  stroke-dasharray: 100 0;
+  opacity: 0;
+}
+
+.loader[data-phase="writing"] .mark {
+  opacity: 1;
 }
 
 /* Each letter takes up its own natural width as it appears, keeping the group centered. */

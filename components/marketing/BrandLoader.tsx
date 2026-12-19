@@ -3,21 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./BrandLoader.module.css";
 
-// Join the two arms on their shared diagonal so the stroke never jumps.
-const trail = `M173.5 20.27
-  L164.1 31.62 Q162.5 33.54 160.58 31.95
-  L160.29 31.71 Q158.37 30.11 159.96 28.19
-  L167.06 19.62 Q168.65 17.69 166.73 16.1
-  L156.21 7.39 Q154.29 5.79 155.88 3.87
-  L156.33 3.33 Q157.92 1.41 159.85 3
-  L174.5 15.15 Q176.43 16.74 174.83 18.67
-  L172.17 21.88 Q170.57 23.8 172.5 25.4
-  L187.15 37.54 Q189.08 39.14 190.67 37.21
-  L191.12 36.68 Q192.71 34.75 190.79 33.16
-  L180.27 24.44 Q178.35 22.85 179.94 20.93
-  L187.04 12.36 Q188.63 10.43 186.71 8.84
-  L186.42 8.6 Q184.5 7 182.9 8.93 Z`;
-
+// Keep the native BrandMark coordinates: its dash offsets are in SVG units.
+const firstPath =
+  "M78.6992 69.3846L46.3945 42.6167L70.6969 13.2874L77.923 19.275L59.9603 40.9531L85.039 61.7334L78.6992 69.3846Z";
+const secondPath =
+  "M24.3027 3.52023L56.6074 30.2881L32.305 59.6173L25.079 53.6298L43.0416 31.9516L17.963 11.1713L24.3027 3.52023Z";
 export default function BrandLoader() {
   const [phase, setPhase] = useState<"loading" | "writing" | "done">("loading");
   const trace = useRef<SVGPathElement>(null);
@@ -45,7 +35,7 @@ export default function BrandLoader() {
         window.clearTimeout(timer);
         // Count time already spent tracing before hydration, including cached loads.
         const elapsed = Number(trace.current?.getAnimations()[0]?.currentTime ?? 0);
-        timer = window.setTimeout(() => setPhase("writing"), Math.max(0, 1000 - elapsed));
+        timer = window.setTimeout(() => setPhase("writing"), Math.max(0, 1500 - elapsed));
       };
 
       if (document.readyState === "complete") {
@@ -78,9 +68,13 @@ export default function BrandLoader() {
           <span>{letter}</span>
         </span>
       ))}
-      <svg width="1em" height="1em" viewBox="153 0 41 41" fill="none" stroke="currentColor"
-        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path ref={trace} className={styles.trace} d={trail} pathLength="100" strokeDasharray="18 82" />
+      <svg width="82" height="58" viewBox="0 0 103 73" fill="none" stroke="currentColor">
+        <g className={styles.trace} strokeWidth="2.15" strokeDasharray="18 156"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path ref={trace} d={firstPath} />
+          <path d={secondPath} />
+        </g>
+        <path className={styles.mark} d={`${firstPath} ${secondPath}`} strokeWidth="5" />
       </svg>
     </div>
   );
