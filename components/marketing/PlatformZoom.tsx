@@ -154,7 +154,7 @@ export default function PlatformZoom({ locale, intro, caption }: PlatformZoomPro
         </div>
       </section>
       <section className="relative bg-(--paper)" aria-labelledby="demo">
-        <div className="studio-wave overflow-hidden opacity-30!" aria-hidden><BracketWaveField theme="light" animateOnce /></div>
+        <div className="studio-wave overflow-hidden opacity-30!" aria-hidden><BracketWaveField theme="light" /></div>
         <div className={container + " relative pt-12 pb-20 sm:pt-16 sm:pb-24"}>
           <div className="mx-auto mb-7 max-w-[75rem]">
             <div ref={heading} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">

@@ -30,7 +30,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main className="studio-intro sx-brand pt-16">
-        <div className="studio-wave bottom-auto! h-[25rem]" aria-hidden="true"><BracketWaveField theme="light" animateOnce /></div>
+        <div className="studio-wave bottom-auto! h-[25rem]" aria-hidden="true"><BracketWaveField theme="light" /></div>
         <div className="relative mx-auto max-w-[78rem] px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
           <header className="max-w-xl">
             <h1 className="text-5xl font-extrabold leading-[1.05] tracking-[-0.05em] sm:text-7xl">{content.title}</h1>

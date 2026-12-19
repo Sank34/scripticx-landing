@@ -104,7 +104,7 @@ export default async function MemberPage({ params }: MemberPageProps) {
       />
       <main className="sx-brand pt-16">
         <section className="studio-intro">
-          <div className="studio-wave opacity-30!" aria-hidden="true"><BracketWaveField theme="light" animateOnce /></div>
+          <div className="studio-wave opacity-30!" aria-hidden="true"><BracketWaveField theme="light" /></div>
           <div className="relative mx-auto max-w-[78rem] px-5 py-10 sm:px-8 lg:py-16">
             <Reveal>
               <Link

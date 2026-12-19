@@ -112,7 +112,7 @@ export default async function Page() {
     <>
       <MouseTrail>
         <section className="studio-intro">
-          <div className="studio-wave"><BracketWaveField theme="light" animateOnce /></div>
+          <div className="studio-wave"><BracketWaveField theme="light" /></div>
           <div className={container + " grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.12fr_1fr] lg:gap-6 lg:py-24"}>
           <div className="relative z-10 text-center lg:text-left">
             <h1 className="text-[min(8.7vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">

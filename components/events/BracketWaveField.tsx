@@ -73,13 +73,7 @@ function drawGlyph(
   }
 }
 
-export function BracketWaveField({
-  theme = "dark",
-  animateOnce = false,
-}: {
-  theme?: "light" | "dark";
-  animateOnce?: boolean;
-}) {
+export function BracketWaveField({ theme = "dark" }: { theme?: "light" | "dark" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -90,15 +84,15 @@ export function BracketWaveField({
     if (!context) return;
 
     const light = theme === "light";
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const revealDuration = light ? 0.42 : 0.52;
     const fadeStart = light ? 1.1 : 0.52;
     const fadeEnd = light ? 3.6 : 2.25;
     let width = 0;
     let height = 0;
     let frame = 0;
+    let visible = false;
+    let disposed = false;
     let lastFrame = 0;
     const startedAt = performance.now();
 
@@ -117,7 +111,7 @@ export function BracketWaveField({
       context.clearRect(0, 0, width, height);
 
       // Start the light hero mid-wave so it is visible as soon as the page opens.
-      const elapsed = reduceMotion
+      const elapsed = reduceMotion.matches
         ? 2.4
         : (timestamp - startedAt) / 1000 + (light ? 1.6 : 0);
       const pixelSize = width < 480 ? 4 : width < 760 ? 5 : 6;
@@ -191,26 +185,45 @@ export function BracketWaveField({
         draw(timestamp);
         lastFrame = timestamp;
       }
-      if (!animateOnce || timestamp - startedAt < 4000) {
+      frame = window.requestAnimationFrame(animate);
+    };
+
+    const syncAnimation = () => {
+      window.cancelAnimationFrame(frame);
+      if (reduceMotion.matches) {
+        draw(performance.now());
+      } else if (visible && !document.hidden) {
         frame = window.requestAnimationFrame(animate);
       }
     };
 
-    const observer = new ResizeObserver(() => {
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      // An intersection callback can already be queued when React unmounts the effect.
+      if (disposed) return;
+      visible = entry.isIntersecting;
+      syncAnimation();
+    });
+    const resizeObserver = new ResizeObserver(() => {
       resize();
       draw(performance.now());
     });
 
-    observer.observe(canvas);
+    resizeObserver.observe(canvas);
+    visibilityObserver.observe(canvas);
+    reduceMotion.addEventListener("change", syncAnimation);
+    document.addEventListener("visibilitychange", syncAnimation);
     resize();
     draw(performance.now());
-    if (!reduceMotion) frame = window.requestAnimationFrame(animate);
 
     return () => {
-      observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
+      disposed = true;
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      reduceMotion.removeEventListener("change", syncAnimation);
+      document.removeEventListener("visibilitychange", syncAnimation);
+      window.cancelAnimationFrame(frame);
     };
-  }, [theme, animateOnce]);
+  }, [theme]);
 
   return (
     <div

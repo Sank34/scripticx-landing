@@ -154,7 +154,7 @@ export default function CertificateVerification() {
     <main className="sx-brand pt-16">
       <section className="studio-intro border-b">
         <div className="studio-wave opacity-30!" aria-hidden>
-          <BracketWaveField theme="light" animateOnce />
+          <BracketWaveField theme="light" />
         </div>
         <div
           className={
