@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 
 import Navbar from "@/components/Navbar";
+import BrandLoader from "@/components/marketing/BrandLoader";
 import { JsonLd, siteStructuredData } from "@/lib/structured-data";
 import {
   absoluteUrl,
@@ -164,6 +165,7 @@ export default async function RootLayout({
         className={`${geistSans.className} min-h-full bg-background text-foreground flex flex-col`}
       >
         <JsonLd data={structuredData} />
+        <BrandLoader />
         <NextIntlClientProvider>
           <Navbar />
           {children}

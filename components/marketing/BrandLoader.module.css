@@ -1,0 +1,89 @@
+.loader {
+  position: fixed;
+  inset: 0 auto 0 0;
+  /* Match the viewport even where the site reserves a scrollbar gutter. */
+  width: 100vw;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  /* Uncover the page even if the client bundle never hydrates. */
+  animation: fallback 1ms 7s forwards;
+}
+
+@keyframes fallback {
+  to { visibility: hidden; }
+}
+
+.track {
+  opacity: .09;
+  transition: opacity 170ms ease-out;
+}
+
+.trace path {
+  animation: travel 2.6s -0.75s linear infinite;
+}
+
+/* Offset the second contour by half a turn to pass one dash between them. */
+.trace path + path {
+  animation-delay: -2.05s;
+}
+
+@keyframes travel {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -200; }
+}
+
+/* Crop out the X. Flex keeps the visible part and the moving X centered together. */
+.word {
+  position: relative;
+  width: 0;
+  height: 41px;
+  overflow: hidden;
+}
+
+.word img {
+  position: absolute;
+  left: -2px;
+  width: 203px;
+  max-width: none;
+  height: 41px;
+}
+
+.loader[data-phase="writing"] {
+  animation: dismiss 240ms 1.12s ease-in-out forwards;
+}
+
+.loader[data-phase="writing"] .trace path {
+  animation-play-state: paused;
+}
+
+.loader[data-phase="writing"] .track {
+  opacity: 1;
+}
+
+.loader[data-phase="writing"] .word {
+  animation: write 780ms 140ms cubic-bezier(.36,.1,.56,.95) forwards;
+}
+
+/* Right edges of S, c, r, i, p, t, i, c in the original wordmark. */
+@keyframes write {
+  0% { width: 0; }
+  15% { width: 25px; }
+  30% { width: 49px; }
+  42% { width: 64px; }
+  51% { width: 73px; }
+  66% { width: 99px; }
+  77% { width: 115px; }
+  86% { width: 125px; }
+  100% { width: 151px; }
+}
+
+@keyframes dismiss {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
+  .loader { display: none; }
+}
