@@ -1,3 +1,4 @@
+import { Banknote, PackageOpen } from "lucide-react";
 import Link from "@/components/LocalizedLink";
 import { container, heading, textLink } from "@/components/marketing/Studio";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
@@ -15,14 +16,15 @@ export function SponsorshipOptions({ content }: { content: SponsorshipContent })
       <div className={container + " py-16 sm:py-24"}>
         <h2 className={heading}>{content.eyebrow}</h2>
         <Tabs defaultValue="financial" className="mt-8">
-          <TabsList indicatorClassName="rounded-lg bg-foreground" aria-label={content.switchLabel} className="h-auto! max-w-full rounded-xl bg-background p-1">
+          <TabsList variant="segmented" aria-label={content.switchLabel} className="bg-background">
             {modes.map(mode => (
-              <TabsTrigger key={mode} value={mode} className="min-h-12 cursor-pointer rounded-lg px-3 text-foreground whitespace-normal data-active:bg-foreground data-active:text-background! sm:px-5">
+              <TabsTrigger key={mode} value={mode} className="min-h-12 px-2 sm:px-5">
+                {mode === "financial" ? <Banknote aria-hidden /> : <PackageOpen aria-hidden />}
                 {content.tabs[mode]}
               </TabsTrigger>
             ))}
           </TabsList>
-          <TabsPanels>
+          <TabsPanels swipe>
             {modes.map(mode => (
               <TabsContent forceMount key={mode} value={mode} className="mt-6 flex flex-col">
                 <div className="flex flex-1 flex-col divide-y border-y">

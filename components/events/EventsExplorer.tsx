@@ -35,15 +35,15 @@ export function EventsExplorer({ events, locale, initialDateTime }: {
   return (
     <>
       <Tabs defaultValue={calendar.upcoming.length || !calendar.past.length ? "upcoming" : "past"}>
-        <TabsList indicatorClassName="rounded-lg bg-foreground" aria-label="Calendar" className="h-auto! max-w-full rounded-xl bg-secondary p-1">
+        <TabsList variant="segmented" aria-label="Calendar">
           {tabs.map(tab => (
             <TabsTrigger key={tab} value={tab}
-              className="min-h-11 cursor-pointer gap-2 rounded-lg px-4 text-foreground data-active:bg-foreground data-active:text-background!">
-              {content[tab]} <span className="tabular-nums">{calendar[tab].length}</span>
+              className="min-h-11 px-2 sm:px-4">
+              {content[tab]} <span className="font-mono text-xs tabular-nums">{calendar[tab].length}</span>
             </TabsTrigger>
           ))}
         </TabsList>
-        <TabsPanels>
+        <TabsPanels swipe>
           {tabs.map(tab => (
             <TabsContent forceMount value={tab} key={tab} className="mt-8 space-y-10">
               {groupEventsByMonth(calendar[tab]).map(group => (

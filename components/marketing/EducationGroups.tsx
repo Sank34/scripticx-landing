@@ -1,4 +1,4 @@
-import { Sun } from "lucide-react";
+import { BrainCircuit, CodeXml, Sun } from "lucide-react";
 import { StudioAccordion } from "./StudioAccordion";
 import Link from "@/components/LocalizedLink";
 import { StudioNight, heading, textLink } from "@/components/marketing/Studio";
@@ -21,17 +21,18 @@ export function EducationGroups({ locale }: { locale: SiteLocale }) {
       <Tabs defaultValue="informatics">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <h2 className={heading}>{ro ? "Grupe și tarife" : "Groups and fees"}</h2>
-          <TabsList indicatorClassName="rounded-lg bg-primary" aria-label={groups.switchLabel} className="h-auto! max-w-full rounded-xl bg-white/10 p-1">
+          <TabsList variant="segmented" aria-label={groups.switchLabel} className="bg-white/10">
             {tracks.map(track => (
               <TabsTrigger key={track} value={track}
-                className="min-h-11 cursor-pointer rounded-lg px-2 text-white data-active:bg-primary data-active:text-primary-foreground sm:px-5">
+                className="min-h-11 px-2 sm:px-5">
+                {track === "informatics" ? <CodeXml aria-hidden className="max-[370px]:hidden" /> : <BrainCircuit aria-hidden className="max-[370px]:hidden" />}
                 {groups.tabs[track]}
               </TabsTrigger>
             ))}
           </TabsList>
         </div>
         <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{pricing.description}</p>
-        <TabsPanels>
+        <TabsPanels swipe>
           {tracks.map(track => (
             <TabsContent forceMount key={track} value={track} className="mt-8">
               <StudioAccordion

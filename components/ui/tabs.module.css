@@ -1,3 +1,35 @@
+.segments {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 11%, transparent);
+}
+
+.segments > [role="tab"] {
+  align-self: stretch;
+  height: auto;
+  flex: 1 1 auto;
+  gap: .5rem;
+  white-space: normal;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+.segments > [role="tab"][aria-selected="true"] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.segments > .indicator {
+  box-shadow: 0 1px 3px #0002;
+}
+
+@media (hover: hover) {
+  .segments > [role="tab"][aria-selected="false"]:hover {
+    background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
+  }
+}
+
 .indicator {
   position: absolute;
   top: 0;
@@ -13,7 +45,16 @@
 /* Retain the selected tab's own background until the first measurement. */
 .indicator[style] ~ [role="tab"][aria-selected="true"] {
   background-color: transparent;
+}
+
+.indicator ~ [role="tab"] {
+  border-color: transparent;
   box-shadow: none;
+}
+
+.indicator ~ [role="tab"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 /* Mounted panels share one cell, so the tallest panel sizes the section. */
@@ -35,20 +76,32 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the direction of the incoming content consistent with the gesture. */
+  .panels[data-swipe] > [data-state="inactive"] {
+    translate: 8px 0;
+  }
+
+  .panels[data-swipe] > [data-state="inactive"]:has(~ [data-state="active"]) {
+    translate: -8px 0;
+  }
+
   .indicator[style] {
-    transition: transform 300ms cubic-bezier(.22, 1, .36, 1), width 300ms ease, height 300ms ease;
+    transition-property: transform, width, height;
+    transition-duration: 260ms;
+    transition-timing-function: cubic-bezier(.3, .8, .2, 1);
   }
 
   .indicator ~ [role="tab"] {
-    transition: color 180ms ease;
+    /* Switch contrast as the moving background crosses the label. */
+    transition: color 32ms 34ms linear, background-color 140ms ease-out;
   }
 
   .panels > [data-state="inactive"] {
-    transition: opacity 130ms ease-out, visibility 0s 130ms;
+    transition: opacity 120ms ease-out, translate 150ms ease-in, visibility 0s 120ms;
   }
 
   .panels > [data-state="active"] {
-    transition: opacity 230ms 70ms ease-out;
+    transition: opacity 210ms 55ms ease-out, translate 265ms cubic-bezier(.22, 1, .36, 1);
   }
 }
 

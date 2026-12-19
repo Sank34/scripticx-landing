@@ -7,7 +7,10 @@ import { Tabs as TabsPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import styles from "./tabs.module.css"
 
-const SelectedTab = React.createContext<string | undefined>(undefined)
+const TabsContext = React.createContext<{
+  selected?: string
+  select: (value: string) => void
+} | null>(null)
 
 function Tabs({
   className,
@@ -19,20 +22,22 @@ function Tabs({
 }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   const [selected, setSelected] = React.useState(defaultValue)
   const current = value ?? selected
+  function select(next: string) {
+    if (value === undefined) setSelected(next)
+    onValueChange?.(next)
+  }
+
   return (
-    <SelectedTab.Provider value={current}>
+    <TabsContext.Provider value={{ selected: current, select }}>
       <TabsPrimitive.Root
         data-slot="tabs"
         orientation={orientation}
         value={current}
-        onValueChange={next => {
-          if (value === undefined) setSelected(next)
-          onValueChange?.(next)
-        }}
+        onValueChange={select}
         className={cn("group/tabs flex gap-2 data-horizontal:flex-col", className)}
         {...props}
       />
-    </SelectedTab.Provider>
+    </TabsContext.Provider>
   )
 }
 
@@ -43,6 +48,7 @@ const tabsListVariants = cva(
       variant: {
         default: "bg-muted",
         line: "gap-1 bg-transparent",
+        segmented: "h-auto! w-full max-w-full gap-1 rounded-xl bg-secondary p-1 sm:w-fit",
       },
     },
     defaultVariants: {
@@ -54,16 +60,37 @@ const tabsListVariants = cva(
 function TabsList({
   className,
   variant = "default",
-  indicatorClassName,
+  indicatorClassName = variant === "segmented" ? "rounded-lg bg-primary" : undefined,
   children,
+  onKeyDown,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List> &
   VariantProps<typeof tabsListVariants> & { indicatorClassName?: string }) {
+  // Radix handles the horizontal axis. In a two-row layout, also let users
+  // reach the button directly above or below the focused one.
+  function navigateRows(event: React.KeyboardEvent<HTMLDivElement>) {
+    onKeyDown?.(event)
+    if (variant !== "segmented" || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return
+    const current = event.target
+    if (!(current instanceof HTMLButtonElement)) return
+    const direction = event.key === "ArrowDown" ? 1 : -1
+    const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]:enabled')
+    const next = Array.from(buttons).find(tab =>
+      tab.offsetLeft === current.offsetLeft && (tab.offsetTop - current.offsetTop) * direction > 0
+    )
+    if (next) {
+      event.preventDefault()
+      next.focus()
+    }
+  }
+
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), indicatorClassName && "relative", className)}
+      onKeyDown={navigateRows}
+      className={cn(tabsListVariants({ variant }), variant === "segmented" && styles.segments, indicatorClassName && "relative", className)}
       {...props}
     >
       {indicatorClassName && <TabsIndicator className={indicatorClassName} />}
@@ -73,7 +100,7 @@ function TabsList({
 }
 
 function TabsIndicator({ className }: { className: string }) {
-  const selected = React.useContext(SelectedTab)
+  const selected = React.useContext(TabsContext)?.selected
   const ref = React.useRef<HTMLSpanElement>(null)
 
   React.useLayoutEffect(() => {
@@ -118,8 +145,45 @@ function TabsTrigger({
   )
 }
 
-function TabsPanels({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="tabs-panels" className={cn(styles.panels, className)} {...props} />
+function TabsPanels({ className, swipe, ...props }: React.ComponentProps<"div"> & { swipe?: boolean }) {
+  const tabs = React.useContext(TabsContext)
+  const start = React.useRef<React.Touch | null>(null)
+
+  function begin(event: React.TouchEvent<HTMLDivElement>) {
+    start.current = null
+    const touch = event.touches[0]
+    // Leave edge navigation, form controls and pinch gestures to the browser.
+    if (event.touches.length !== 1 || touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return
+    if ((event.target as Element).closest("a, input, textarea, select, [contenteditable]")) return
+    start.current = touch
+  }
+
+  function finish(event: React.TouchEvent<HTMLDivElement>) {
+    const origin = start.current
+    start.current = null
+    if (!origin || !tabs || window.getSelection()?.isCollapsed === false) return
+    const end = event.changedTouches[0]
+    const dx = end.clientX - origin.clientX
+    const dy = end.clientY - origin.clientY
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 2) return
+
+    const active = event.currentTarget.querySelector(':scope > [data-state="active"]')
+    const next = dx < 0 ? active?.nextElementSibling : active?.previousElementSibling
+    const value = next?.getAttribute("data-value")
+    if (value) tabs.select(value)
+  }
+
+  return (
+    <div
+      data-slot="tabs-panels"
+      data-swipe={swipe || undefined}
+      className={cn(styles.panels, className)}
+      onTouchStart={swipe ? begin : undefined}
+      onTouchEnd={swipe ? finish : undefined}
+      onTouchCancel={swipe ? () => { start.current = null } : undefined}
+      {...props}
+    />
+  )
 }
 
 function TabsContent({
@@ -127,11 +191,12 @@ function TabsContent({
   forceMount,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  const selected = React.useContext(SelectedTab)
+  const selected = React.useContext(TabsContext)?.selected
   const inactive = forceMount && selected !== props.value
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
+      data-value={props.value}
       forceMount={forceMount}
       inert={inactive}
       aria-hidden={inactive}
