@@ -56,14 +56,13 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
       switchLabel: "Choose a preparation track",
       tabs: { informatics: "Informatics", machineLearning: "Machine learning" },
       contact: "Ask about this group",
-      comingSoon: "Coming soon",
+      comingSoon: "Coming summer 2027",
       includesLabel: "The group includes",
       scheduleNote: "The final timetable is agreed with each cohort.",
       tracks: {
         informatics: [
           {
             title: "School & BAC preparation",
-            badge: "Coming soon",
             audience: "Beginner track",
             format: "MiniScript+ · C++ / Python",
             schedule: "RON 50",
@@ -84,7 +83,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Applied Computer Science",
-            badge: "Coming soon",
             audience: "Intermediate track",
             format: "MiniScript+ · Python",
             schedule: "RON 70",
@@ -106,7 +104,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Advanced Algorithms",
-            badge: "Coming soon",
             audience: "Advanced track",
             format: "MiniScript+ · Python / C++",
             schedule: "RON 70",
@@ -129,7 +126,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
         machineLearning: [
           {
             title: "Introduction to ML",
-            badge: "Coming soon",
             audience: "Beginner track",
             format: "MiniScript+ · Python",
             schedule: "RON 50",
@@ -150,7 +146,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Advanced Machine Learning",
-            badge: "Coming soon",
             audience: "Advanced track",
             format: "Python",
             schedule: "RON 70",
@@ -173,7 +168,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Applied Machine Learning",
-            badge: "Coming soon",
             audience: "Advanced track",
             format: "Python · C++ · MiniScript+ Robotics",
             schedule: "RON 70",
@@ -262,8 +256,8 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
       eyebrow: "Pricing",
       title: "Simple pricing, based on level.",
       description:
-        "Every group meets twice a week. We confirm the right track and final timetable before enrolment.",
-      contact: "Ask about availability",
+        "Each group will meet twice a week. We’ll confirm your track and schedule before enrolment.",
+      contact: "Ask about the groups",
       items: [
         {
           title: "Beginner groups",
@@ -339,14 +333,13 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
       switchLabel: "Alege traseul de pregătire",
       tabs: { informatics: "Informatică", machineLearning: "Machine learning" },
       contact: "Întreabă despre grupă",
-      comingSoon: "În curând",
+      comingSoon: "Din vara lui 2027",
       includesLabel: "Grupa include",
       scheduleNote: "Programul final este stabilit împreună cu fiecare grupă.",
       tracks: {
         informatics: [
           {
             title: "BAC & materia de la clasă",
-            badge: "În curând",
             audience: "Traseu pentru începători",
             format: "MiniScript+ · C++ / Python",
             schedule: "50 lei",
@@ -367,7 +360,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Applied Computer Science",
-            badge: "În curând",
             audience: "Traseu intermediar",
             format: "MiniScript+ · Python",
             schedule: "70 lei",
@@ -389,7 +381,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Advanced Algorithms",
-            badge: "În curând",
             audience: "Traseu avansat",
             format: "MiniScript+ · Python / C++",
             schedule: "70 lei",
@@ -412,7 +403,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
         machineLearning: [
           {
             title: "Introducere în ML",
-            badge: "În curând",
             audience: "Traseu pentru începători",
             format: "MiniScript+ · Python",
             schedule: "50 lei",
@@ -433,7 +423,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Advanced Machine Learning",
-            badge: "În curând",
             audience: "Traseu avansat",
             format: "Python",
             schedule: "70 lei",
@@ -456,7 +445,6 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
           },
           {
             title: "Applied Machine Learning",
-            badge: "În curând",
             audience: "Traseu avansat",
             format: "Python · C++ · MiniScript+ Robotics",
             schedule: "70 lei",
@@ -545,8 +533,8 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
       eyebrow: "Pricing",
       title: "Tarife simple, în funcție de nivel.",
       description:
-        "Fiecare grupă are două ședințe pe săptămână. Confirmăm traseul potrivit și programul final înainte de înscriere.",
-      contact: "Întreabă despre locuri",
+        "Fiecare grupă va avea două ședințe pe săptămână. Îți confirmăm grupa și programul înainte de înscriere.",
+      contact: "Întreabă despre grupe",
       items: [
         {
           title: "Grupe pentru începători",

@@ -56,7 +56,7 @@ export default function QuizScene({ locale, playing, manual, onEnd, nextTarget }
   }
 
   return (
-    <div className="dark flex min-h-[32rem] flex-col px-4 py-4 text-foreground sm:px-8">
+    <div className="dark flex h-full flex-col overflow-y-auto px-4 py-4 text-foreground sm:px-8">
       <div className="flex items-center gap-3">
         <CheckCircle2 className="size-6" />
         <div>

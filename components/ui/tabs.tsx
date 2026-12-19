@@ -5,22 +5,34 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import styles from "./tabs.module.css"
+
+const SelectedTab = React.createContext<string | undefined>(undefined)
 
 function Tabs({
   className,
   orientation = "horizontal",
+  value,
+  defaultValue,
+  onValueChange,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Root>) {
+  const [selected, setSelected] = React.useState(defaultValue)
+  const current = value ?? selected
   return (
-    <TabsPrimitive.Root
-      data-slot="tabs"
-      orientation={orientation}
-      className={cn(
-        "group/tabs flex gap-2 data-horizontal:flex-col",
-        className
-      )}
-      {...props}
-    />
+    <SelectedTab.Provider value={current}>
+      <TabsPrimitive.Root
+        data-slot="tabs"
+        orientation={orientation}
+        value={current}
+        onValueChange={next => {
+          if (value === undefined) setSelected(next)
+          onValueChange?.(next)
+        }}
+        className={cn("group/tabs flex gap-2 data-horizontal:flex-col", className)}
+        {...props}
+      />
+    </SelectedTab.Provider>
   )
 }
 
@@ -42,17 +54,49 @@ const tabsListVariants = cva(
 function TabsList({
   className,
   variant = "default",
+  indicatorClassName,
+  children,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List> &
-  VariantProps<typeof tabsListVariants>) {
+  VariantProps<typeof tabsListVariants> & { indicatorClassName?: string }) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      className={cn(tabsListVariants({ variant }), indicatorClassName && "relative", className)}
       {...props}
-    />
+    >
+      {indicatorClassName && <TabsIndicator className={indicatorClassName} />}
+      {children}
+    </TabsPrimitive.List>
   )
+}
+
+function TabsIndicator({ className }: { className: string }) {
+  const selected = React.useContext(SelectedTab)
+  const ref = React.useRef<HTMLSpanElement>(null)
+
+  React.useLayoutEffect(() => {
+    const indicator = ref.current
+    const list = indicator?.parentElement
+    if (!indicator || !list) return
+
+    // Measure in local coordinates so the rotated hero and laptop zoom work too.
+    const update = () => {
+      const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+      if (!tab) return
+      indicator.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`
+      indicator.style.width = `${tab.offsetWidth}px`
+      indicator.style.height = `${tab.offsetHeight}px`
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(list)
+    list.querySelectorAll('[role="tab"]').forEach(tab => observer.observe(tab))
+    return () => observer.disconnect()
+  }, [selected])
+
+  return <span aria-hidden ref={ref} data-slot="tabs-indicator" className={cn(styles.indicator, className)} />
 }
 
 function TabsTrigger({
@@ -74,17 +118,27 @@ function TabsTrigger({
   )
 }
 
+function TabsPanels({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="tabs-panels" className={cn(styles.panels, className)} {...props} />
+}
+
 function TabsContent({
   className,
+  forceMount,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+  const selected = React.useContext(SelectedTab)
+  const inactive = forceMount && selected !== props.value
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
+      forceMount={forceMount}
+      inert={inactive}
+      aria-hidden={inactive}
       className={cn("flex-1 text-sm outline-none", className)}
       {...props}
     />
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+export { Tabs, TabsList, TabsTrigger, TabsPanels, TabsContent, tabsListVariants }

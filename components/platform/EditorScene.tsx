@@ -119,7 +119,7 @@ export default function EditorScene({ locale, playing, manual, onEnd, nextTarget
   }
 
   return (
-    <div className="flex h-[32rem] min-w-0 flex-col text-foreground">
+    <div className="flex h-full min-w-0 flex-col text-foreground">
       <div className="flex h-14 shrink-0 items-center justify-between gap-1 border-b px-2 sm:px-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-sm">

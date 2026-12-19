@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/LocalizedLink";
 import { StudioHero } from "@/components/marketing/Studio";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
 import { developmentClientProjects } from "@/config/development-projects";
 import { developmentWebsite } from "@/config/development-website";
 import type { SiteLocale } from "@/config/languages";
@@ -20,7 +20,7 @@ export function DevelopmentHero({ locale }: { locale: SiteLocale }) {
     >
       <div className="studio-album relative mx-auto w-[96%]">
         <Tabs defaultValue={projects[0].key} className="relative -rotate-2 gap-0 rounded-xl bg-foreground p-1.5 shadow-[7px_8px_0_var(--marker)]">
-          <TabsList aria-label={content.work} className="h-auto! w-full gap-0 bg-transparent p-0">
+          <TabsList indicatorClassName="rounded-t-md bg-white" aria-label={content.work} className="h-auto! w-full gap-0 bg-transparent p-0">
             {projects.map(project => (
               <TabsTrigger key={project.key} value={project.key}
                 className="min-h-12 cursor-pointer rounded-b-none px-1 text-[.78rem] whitespace-normal text-white data-active:bg-white data-active:text-foreground sm:text-sm">
@@ -28,14 +28,16 @@ export function DevelopmentHero({ locale }: { locale: SiteLocale }) {
               </TabsTrigger>
             ))}
           </TabsList>
-          {projects.map(project => (
-            <TabsContent key={project.key} value={project.key} className="overflow-hidden rounded-b-lg bg-white">
-              <Link href={"#project-" + project.key} className="group relative block aspect-[1.65] focus-visible:-outline-offset-4!">
-                {project.cover && <Image src={project.cover} fill loading="eager" sizes="(min-width:1024px) 45vw, 95vw" alt={project.name}
-                  className="object-cover object-top motion-safe:transition-[object-position] motion-safe:duration-[1600ms] motion-safe:group-hover:object-bottom motion-safe:group-focus-visible:object-bottom" />}
-              </Link>
-            </TabsContent>
-          ))}
+          <TabsPanels>
+            {projects.map(project => (
+              <TabsContent forceMount key={project.key} value={project.key} className="overflow-hidden rounded-b-lg bg-white">
+                <Link href={"#project-" + project.key} className="group relative block aspect-[1.65] focus-visible:-outline-offset-4!">
+                  {project.cover && <Image src={project.cover} fill loading="eager" sizes="(min-width:1024px) 45vw, 95vw" alt={project.name}
+                    className="object-cover object-top motion-safe:transition-[object-position] motion-safe:duration-[1600ms] motion-safe:group-hover:object-bottom motion-safe:group-focus-visible:object-bottom" />}
+                </Link>
+              </TabsContent>
+            ))}
+          </TabsPanels>
         </Tabs>
       </div>
     </StudioHero>

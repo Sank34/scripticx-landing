@@ -6,7 +6,7 @@ import { useInView } from "framer-motion";
 import { ArrowUpRight, Code2, Network, BookOpenCheck, Pause, Play, RotateCcw, PanelLeft, Route, ListChecks, BookOpen } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
 import { useReducedMotion } from "./useReducedMotion";
 import type { SiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
@@ -15,7 +15,7 @@ import QuizScene from "@/components/platform/QuizScene";
 
 const GraphScene = dynamic(() => import("@/components/platform/GraphScene"), {
   ssr: false,
-  loading: () => <div className="h-[37rem] bg-[#0a0a0a] md:h-[32rem]" />,
+  loading: () => <div className="h-full bg-[#0a0a0a]" />,
 });
 const scenes = [
   { id: "editor", icon: Code2, component: EditorScene, href: links.editor, ro: "Editor", en: "Editor" },
@@ -94,11 +94,11 @@ export default function PlatformShowcase({ locale, active }: { locale: SiteLocal
           </div>
           <div className="px-2 py-2 md:py-4">
             {!collapsed && <div className="mb-2 hidden px-3 text-xs text-muted-foreground md:block">{ro ? "Tur interactiv" : "Interactive tour"}</div>}
-            <TabsList aria-label={ro ? "Demonstrații ScripticX" : "ScripticX demos"}
+            <TabsList indicatorClassName="rounded-lg bg-white/10" aria-label={ro ? "Demonstrații ScripticX" : "ScripticX demos"}
               className="h-auto! w-full gap-1 rounded-none bg-transparent p-0 md:flex-col">
               {scenes.map(({ id, icon: Icon, ...scene }) => (
                 <TabsTrigger key={id} value={id} data-aim={id} title={scene[locale]} aria-label={scene[locale]}
-                  className="min-h-11 w-full cursor-pointer gap-2 rounded-lg px-1 text-[13px] text-foreground! hover:bg-white/5 data-active:bg-white/10! md:justify-start md:px-3 md:text-sm">
+                  className="min-h-11 w-full cursor-pointer gap-2 rounded-lg px-1 text-[13px] text-foreground! hover:bg-white/5 data-active:bg-white/10 md:justify-start md:px-3 md:text-sm">
                   <Icon className="max-[370px]:hidden" /><span className={collapsed ? "md:hidden" : ""}>{scene[locale]}</span>
                 </TabsTrigger>
               ))}
@@ -138,19 +138,21 @@ export default function PlatformShowcase({ locale, active }: { locale: SiteLocal
               </Button>
             </div>
           </div>
-          {scenes.map(({ id, component: Scene }) => (
-            <TabsContent key={id} value={id} forceMount tabIndex={-1}
-              onPointerDownCapture={event => {
-                if (event.pointerType !== "touch" || (event.target as Element).closest("[data-aim=preview]")) interact();
-              }}
-              onClickCapture={interact} onKeyDownCapture={interact} onFocusCapture={interact}
-              className="relative min-w-0 data-[state=inactive]:hidden">
-              {(id === current.id || manual.includes(id)) && (
-                <Scene key={versions[id] ?? 0} locale={locale} playing={active && playing && visible && id === current.id}
-                  manual={manual.includes(id) || finished} nextTarget={nextTarget} onEnd={advance} />
-              )}
-            </TabsContent>
-          ))}
+          <TabsPanels className="h-[37rem] md:h-[32rem]">
+            {scenes.map(({ id, component: Scene }) => (
+              <TabsContent key={id} value={id} forceMount tabIndex={-1}
+                onPointerDownCapture={event => {
+                  if (event.pointerType !== "touch" || (event.target as Element).closest("[data-aim=preview]")) interact();
+                }}
+                onClickCapture={interact} onKeyDownCapture={interact} onFocusCapture={interact}
+                className="relative min-w-0">
+                {(id === current.id || manual.includes(id)) && (
+                  <Scene key={versions[id] ?? 0} locale={locale} playing={active && playing && visible && id === current.id}
+                    manual={manual.includes(id) || finished} nextTarget={nextTarget} onEnd={advance} />
+                )}
+              </TabsContent>
+            ))}
+          </TabsPanels>
         </div>
         <div key={current.id + (versions[current.id] ?? 0)} data-progress className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-(--marker)" style={{ transform: "scaleX(0)" }} hidden={handsOn || finished} />
       </Tabs>

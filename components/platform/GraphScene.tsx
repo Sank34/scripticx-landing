@@ -51,7 +51,7 @@ export default function GraphScene({ locale, playing, manual, onEnd }: SceneProp
   const fit = () => { if (graph.current) fitGraph(graph.current); };
 
   return (
-    <div className="dark grid min-w-0 text-foreground md:h-[32rem] md:grid-cols-[minmax(15rem,32%)_1fr]">
+    <div className="dark grid h-full min-w-0 text-foreground md:grid-cols-[minmax(15rem,32%)_1fr]">
       <section className="min-w-0 border-b md:border-r md:border-b-0">
         <h2 className="flex items-center gap-2 border-b px-4 py-4 text-base font-medium">
           <Workflow className="size-4" />{ro ? "Datele grafului" : "Graph data"}
