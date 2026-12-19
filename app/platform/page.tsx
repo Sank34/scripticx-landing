@@ -75,7 +75,16 @@ export default async function PlatformPage() {
             </div>
           </div>
         </StudioNight>
-        <section className={container + " py-16 sm:py-24"}>
+        <section className={container + " relative pt-20 pb-16 sm:py-24"}>
+          <div className="absolute top-0 right-[6%] w-[min(68%,28rem)] -translate-y-1/2">
+            <svg aria-hidden className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 480 150" fill="none" strokeLinecap="round">
+              <path d="M7 86C93 135 100 48 76 60S83 120 200 104M296 100C401 72 390 151 430 101Q444 85 472 87" stroke="#101716" strokeWidth="9" />
+              <path d="M7 86C93 135 100 48 76 60S83 120 200 104M296 100C401 72 390 151 430 101Q444 85 472 87" stroke="var(--marker)" strokeWidth="4" />
+            </svg>
+            <Link href="/mascots#robotrix-repair" className="relative mx-auto block w-[32%] motion-safe:transition-transform motion-safe:hover:-rotate-6">
+              <Image unoptimized src="/brand/mascots/robotrix-repair.svg" width={400} height={400} alt={ro ? "Robotrix repară cablul" : "Robotrix fixes the cable"} />
+            </Link>
+          </div>
           <div className="mx-auto flex max-w-[75rem] items-center justify-between gap-6">
             <div>
               <h2 className={heading}>{ro ? "Predai informatică?" : "Teaching computer science?"}</h2>
@@ -88,7 +97,7 @@ export default async function PlatformPage() {
                 <Link href={links.login} className={textLink}>{ro ? "Autentifică-te" : "Sign in"}</Link>
               </div>
             </div>
-            <Image src="/brand/mascota-robotel.png" width={1355} height={1212} alt="" className="hidden w-[22%] rotate-6 sm:block" />
+            <Image unoptimized src="/brand/mascots/mousey-school.svg" width={400} height={400} alt="" className="hidden w-[20%] rotate-3 sm:block" />
           </div>
         </section>
       </main>

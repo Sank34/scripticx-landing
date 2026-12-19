@@ -104,8 +104,11 @@ export default async function LabsPage() {
         </section>
 
         <StudioNight id="publications">
-          <Image unoptimized src="/brand/labs-orbit.svg" width={460} height={180} alt=""
-            className="pointer-events-none absolute -top-16 right-[4%] w-[min(47vw,15rem)] sm:w-[19rem] -translate-y-[62%] sm:-top-24" />
+          <Link href="/mascots#mousey-astronaut" className="group absolute -top-16 right-[5%] w-[min(57vw,15rem)] -translate-y-[55%] sm:-top-24 sm:w-[19rem]">
+            <Image unoptimized src="/brand/labs-orbit.svg" width={460} height={180} alt="" className="ml-auto w-[74%]" />
+            <Image unoptimized src="/brand/mascots/mousey-astronaut.svg" width={400} height={400} alt={ro ? "Mousey astronaut" : "Astronaut Mousey"}
+              className="absolute -top-[14%] left-0 w-[42%] -rotate-12 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-0" />
+          </Link>
           <h2 className={heading}>{papersTitle}</h2>
           {!publications.length && (
             <p className="mt-4 text-muted-foreground">{ro ? "Exemple cu titluri și autori fictivi." : "Samples with fictional titles and authors."}</p>

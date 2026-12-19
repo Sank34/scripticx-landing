@@ -3,6 +3,9 @@ import { Download } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
 import Footer from "@/components/Footer";
+import Link from "@/components/LocalizedLink";
+import { PencilMark } from "@/components/marketing/PencilMark";
+import { mascotPath, stickerPack, stickers } from "@/config/mascots";
 import { action, container, heading, textLink } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { createPageMetadata } from "@/lib/metadata";
@@ -25,8 +28,8 @@ export default async function BrandKit() {
   const assets = [
     { name: ro ? "Logo complet" : "Wordmark", src: "/logo-text.svg", width: 203, height: 41 },
     { name: ro ? "Simbolul X" : "X symbol", src: "/logoSCX.svg", width: 48, height: 34 },
-    { name: ro ? "Roboțelul" : "Robot", src: "/brand/mascota-robotel.png", width: 1355, height: 1212 },
-    { name: ro ? "Șoricelul" : "Mouse", src: "/brand/mascota-soricel.png", width: 402, height: 677 },
+    { name: "Robotrix", src: "/brand/mascota-robotel.png", width: 1355, height: 1212 },
+    { name: "Mousey", src: "/brand/mascota-soricel.png", width: 402, height: 677 },
   ];
   return (
     <>
@@ -39,9 +42,12 @@ export default async function BrandKit() {
               <p className="mx-auto mt-5 max-w-md text-pretty leading-7 text-muted-foreground sm:text-lg lg:ml-0">
                 {ro ? description.ro : description.en}
               </p>
-              <Button asChild size="lg" className={action + " mt-7"}>
-                <a download href="/brand/scripticx-brand-kit.zip"><Download />{ro ? "Descarcă tot (.zip)" : "Download all (.zip)"}</a>
-              </Button>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:justify-start">
+                <Button asChild size="lg" className={action}>
+                  <a download href="/brand/scripticx-brand-kit.zip"><Download />{ro ? "Descarcă tot (.zip)" : "Download all (.zip)"}</a>
+                </Button>
+                <a href="#stickers" className={textLink}>{ro ? "Stickere" : "Stickers"}</a>
+              </div>
             </div>
             <div aria-hidden className="relative mx-auto aspect-[1.92] w-[90%] max-w-lg">
               <div className="absolute inset-0 -rotate-6 bg-[var(--marker)] shadow-sm"/>
@@ -81,6 +87,30 @@ export default async function BrandKit() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section id="stickers" aria-labelledby="stickers-title" className="mt-14 border-t pt-12 sm:mt-20">
+            <div className="flex flex-wrap items-center justify-between gap-6">
+              <h2 className={heading} id="stickers-title"><PencilMark>{ro ? "Stickere" : "Stickers"}</PencilMark></h2>
+              <Button asChild size="lg" className={action}>
+                <a download href={stickerPack}><Download />{ro ? "Descarcă setul" : "Download set"} (.zip)</a>
+              </Button>
+            </div>
+            <ul className="my-7 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+              {stickers.map(item => (
+                <li key={item.id}>
+                  <a className="group flex flex-col items-center gap-3 py-2" download href={mascotPath + "/" + item.id + ".png"}
+                    aria-label={(ro ? "Descarcă " : "Download ") + item[ro ? "ro" : "en"].title + " (PNG)"}>
+                    <Image unoptimized src={mascotPath + "/" + item.id + ".svg"} alt="" width={400} height={400}
+                      className="w-full max-w-40 motion-safe:transition-transform motion-safe:group-hover:-rotate-6" />
+                    <span className="flex items-center gap-2 text-sm font-medium group-hover:underline">PNG <Download className="size-4" /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link href="/mascots" className={textLink}>
+              {ro ? "Vezi colecția Mousey și Robotrix" : "Visit the Mousey & Robotrix gallery"}
+            </Link>
           </section>
 
           <section aria-labelledby="colors" className="mt-14 border-t pt-12 sm:mt-20">

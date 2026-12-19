@@ -243,9 +243,13 @@ export default async function Page() {
               </Button>
               <Link className={textLink} href="/about">{copy.about}</Link>
             </div>
-            <Image unoptimized src="/brand/mousey-robotrix.jpg" width={1280} height={550}
-              alt={locale === "ro" ? "Mousey și Robotrix, mascotele ScripticX" : "Mousey and Robotrix, the ScripticX mascots"}
-              className="pointer-events-none relative w-full translate-y-[18%] mix-blend-multiply sm:-mt-[2%] sm:w-[49%] lg:w-[53%]" />
+            <Link href="/mascots" className="group relative w-full mix-blend-multiply sm:-mt-[2%] sm:w-[49%] lg:w-[53%]">
+              <Image unoptimized src="/brand/mousey-robotrix.jpg" width={1280} height={550} alt=""
+                className="pointer-events-none w-full translate-y-[18%] motion-safe:transition-transform motion-safe:group-hover:translate-y-[15%]" />
+              <span className="absolute top-[6%] right-[4%] inline-flex -rotate-3 items-center gap-1 text-sm font-semibold group-hover:underline group-focus-visible:underline sm:top-[12%] lg:text-base">
+                {locale === "ro" ? "Mousey și Robotrix" : "Mousey & Robotrix"} <ArrowRight className="size-4" />
+              </span>
+            </Link>
           </div>
         </section>
         {supporterGroups.map(({ id, members, href, illustration }) => members.length > 0 && (

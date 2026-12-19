@@ -29,17 +29,14 @@ export default async function NotFound() {
               <path d="M501 70q36-29 54-3c22 34-51 25-16-3 15-12 30-7 36 10" stroke="#22624c" strokeWidth="3" strokeDasharray="4 8" strokeLinecap="round" fill="none"/>
               <path d="m210 16 6-14m5 21 12-10M43 69l-16-9m14 21-20 1" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
             </svg>
-            <Image src="/brand/mascota-robotel.png" width={1355} height={1212} sizes="(max-width:640px) 25vw, 154px" className="absolute -bottom-[3%] left-0 w-1/4 -rotate-6" alt="" />
-            <div className="absolute right-0 bottom-0 w-[12%] rotate-6">
-              <Image src="/brand/mascota-soricel.png" width={402} height={677} sizes="80px" alt="" />
-              <span className="absolute top-[62%] -left-[20%] -rotate-12 rounded-md border-2 bg-[#fff3a7] px-2 font-mono text-[clamp(.85rem,3vw,1.375rem)] font-bold">{"</>"}</span>
-            </div>
+            <Image src="/brand/mascots/mousey-sleep.png" width={1200} height={1200} sizes="(max-width:640px) 30vw, 180px"
+              className="absolute -right-[3%] -bottom-[12%] w-[29%]" alt="" />
           </div>
           <h1 className="text-4xl font-bold tracking-[-.05em] text-balance sm:text-6xl">
             <span className="sr-only">404 – </span>{ro ? "Pagina a dispărut." : "This page is missing."}
           </h1>
           <p className="mx-auto mt-5 max-w-md text-pretty leading-7 text-muted-foreground sm:text-lg">
-            {ro ? "Roboțelul încă o caută. Șoricelul susține că avea nevoie de câteva linii de cod." : "The robot is still looking. The mouse says he only borrowed a few lines of code."}
+            {ro ? "Robotrix încă o caută. Mousey a luat o pauză de cinci minute. Acum două ore." : "Robotrix is still looking. Mousey took a five-minute break. Two hours ago."}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className={action}><Link href="/">{ro ? "Înapoi acasă" : "Back home"}</Link></Button>

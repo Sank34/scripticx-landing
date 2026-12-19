@@ -40,6 +40,10 @@ export function DevelopmentHero({ locale }: { locale: SiteLocale }) {
             ))}
           </TabsPanels>
         </Tabs>
+        <Link href="/mascots#robotrix-builder" className="absolute -right-[4%] -bottom-[14%] w-[24%] rotate-6 drop-shadow-sm motion-safe:transition-transform motion-safe:hover:rotate-12">
+          <Image src="/brand/mascots/robotrix-builder.png" width={1200} height={1200} sizes="(max-width:640px) 25vw, 144px"
+            alt={locale === "ro" ? "Robotrix pe șantier" : "Builder Robotrix"} />
+        </Link>
       </div>
     </StudioHero>
   );
