@@ -8,6 +8,12 @@
   align-items: center;
   justify-content: center;
   background: white;
+  color: black;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(2.75rem, 14vw, 3.375rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.045em;
   /* Uncover the page even if the client bundle never hydrates. */
   animation: fallback 1ms 7s forwards;
 }
@@ -16,68 +22,56 @@
   to { visibility: hidden; }
 }
 
-.track {
-  opacity: .09;
-  transition: opacity 170ms ease-out;
+.loader svg {
+  transition: margin-left 180ms ease-in-out;
 }
 
-.trace path {
-  animation: travel 2.6s -0.75s linear infinite;
-}
-
-/* Offset the second contour by half a turn to pass one dash between them. */
-.trace path + path {
-  animation-delay: -2.05s;
+.trace {
+  animation: travel 2.6s linear -.32s infinite;
+  transition: stroke-dasharray 240ms ease-out;
 }
 
 @keyframes travel {
   from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -200; }
-}
-
-/* Crop out the X. Flex keeps the visible part and the moving X centered together. */
-.word {
-  position: relative;
-  width: 0;
-  height: 41px;
-  overflow: hidden;
-}
-
-.word img {
-  position: absolute;
-  left: -2px;
-  width: 203px;
-  max-width: none;
-  height: 41px;
+  to { stroke-dashoffset: -100; }
 }
 
 .loader[data-phase="writing"] {
   animation: dismiss 240ms 1.12s ease-in-out forwards;
 }
 
-.loader[data-phase="writing"] .trace path {
+.loader[data-phase="writing"] svg {
+  margin-left: .09em;
+}
+
+.loader[data-phase="writing"] .trace {
   animation-play-state: paused;
+  stroke-dasharray: 100 0;
 }
 
-.loader[data-phase="writing"] .track {
-  opacity: 1;
+/* Each letter takes up its own natural width as it appears, keeping the group centered. */
+.letter {
+  display: grid;
+  grid-template-columns: 0fr;
+  clip-path: inset(-.2em -.04em);
+  opacity: 0;
 }
 
-.loader[data-phase="writing"] .word {
-  animation: write 780ms 140ms cubic-bezier(.36,.1,.56,.95) forwards;
+.letter > span {
+  min-width: 0;
 }
 
-/* Right edges of S, c, r, i, p, t, i, c in the original wordmark. */
-@keyframes write {
-  0% { width: 0; }
-  15% { width: 25px; }
-  30% { width: 49px; }
-  42% { width: 64px; }
-  51% { width: 73px; }
-  66% { width: 99px; }
-  77% { width: 115px; }
-  86% { width: 125px; }
-  100% { width: 151px; }
+.loader[data-phase="writing"] .letter {
+  animation-name: type;
+  animation-duration: 180ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes type {
+  from { grid-template-columns: 0fr; opacity: 0; }
+  48% { opacity: 0; }
+  to { grid-template-columns: 1fr; opacity: 1; }
 }
 
 @keyframes dismiss {
