@@ -39,8 +39,8 @@ export default async function Mascots() {
                 Mousey &amp; <br className="hidden lg:block" /><PencilMark>Robotrix</PencilMark>
               </h1>
               <p className="mx-auto mt-8 max-w-md text-pretty leading-7 text-muted-foreground sm:text-lg lg:ml-0">
-                {ro ? "Mousey a vrut să afle dacă Luna e făcută din cașcaval. Robotrix a adus un prelungitor."
-                  : "Mousey wanted to know if the Moon was made of cheese. Robotrix brought an extension cord."}
+                {ro ? "Poate i-ai întâlnit deja pe site. Mousey și Robotrix sunt mascotele ScripticX, iar aici îi găsești în stickere și imagini de fundal pentru telefon și laptop."
+                  : "You might have spotted them around the site. Mousey and Robotrix are the ScripticX mascots. Here you’ll find stickers and wallpapers featuring them both."}
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:justify-start">
                 <Button asChild size="lg" className={action}>

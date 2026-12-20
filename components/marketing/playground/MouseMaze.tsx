@@ -47,8 +47,8 @@ export function MouseMaze({ ro }: { ro: boolean }) {
       <div>
         <h3 className={styles.title}>{ro ? "Pe unde o luăm?" : "Which way to the mouse?"}</h3>
         <p className={styles.copy}>{ro
-          ? "Apasă pe pătrățele ca să pui sau să scoți ziduri. Roboțelul caută cel mai scurt drum prin parcurgere în lățime (BFS). Pe diagonală ar fi prea simplu."
-          : "Tap a square to add or remove a wall. The robot uses breadth-first search (BFS) to find a shortest path. No sneaking through diagonally."}</p>
+          ? "Apasă pe pătrățele ca să pui sau să scoți ziduri. Roboțelul caută cel mai scurt drum prin parcurgere în lățime (BFS). Pe diagonală ar fi prea simplu :P"
+          : "Tap a square to add or remove a wall. The robot uses breadth-first search (BFS) to find the shortest path. Going diagonally would be too easy :P"}</p>
         <div className="flex flex-wrap gap-2">
           <Button className="min-h-11 cursor-pointer" disabled={!path.length} onClick={run}>
             <Play className="max-[359px]:hidden" />{ro ? "Pornește" : "Run"}

@@ -16,7 +16,7 @@ function fitGraph(instance: ReturnType<typeof createGraph>) {
   instance.fit(undefined, instance.width() < 480 ? 16 : 38);
 }
 
-export default function GraphScene({ locale, playing, manual, onEnd }: SceneProps) {
+export default function GraphScene({ locale, playing, manual, onEnd, nextTarget }: SceneProps) {
   const ro = locale === "ro";
   const [directed, setDirected] = useState(false);
   const [source, setSource] = useState(edges);
@@ -94,7 +94,7 @@ export default function GraphScene({ locale, playing, manual, onEnd }: SceneProp
           </p>}
         </div>
       </section>
-      {!manual && <Guide playing={playing} onEnd={onEnd} duration={10700} cues={[
+      {!manual && <Guide nextTarget={nextTarget} playing={playing} onEnd={onEnd} duration={10700} cues={[
         { at: 1800, target: "switch", action: () => setDirected(true) },
         { at: 3400, target: "preview",
           position: () => graph.current?.nodes().first().renderedPosition(),

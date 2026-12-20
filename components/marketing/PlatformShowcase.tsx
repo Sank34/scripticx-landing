@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useInView } from "framer-motion";
-import { ArrowUpRight, Code2, Network, BookOpenCheck, Pause, Play, RotateCcw, PanelLeft, Route, ListChecks, BookOpen } from "lucide-react";
+import { ArrowUpRight, Code2, Network, Presentation, BookOpenCheck, Pause, Play, RotateCcw, PanelLeft, Route, ListChecks, BookOpen } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
@@ -11,6 +11,7 @@ import { useReducedMotion } from "./useReducedMotion";
 import type { SiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
 import EditorScene from "@/components/platform/EditorScene";
+import WhiteboardScene from "@/components/platform/WhiteboardScene";
 import QuizScene from "@/components/platform/QuizScene";
 
 const GraphScene = dynamic(() => import("@/components/platform/GraphScene"), {
@@ -21,6 +22,7 @@ const scenes = [
   { id: "editor", icon: Code2, component: EditorScene, href: links.editor, ro: "Editor", en: "Editor" },
   { id: "quiz", icon: BookOpenCheck, component: QuizScene, href: links.learn, ro: "Quiz", en: "Quiz" },
   { id: "graphs", icon: Network, component: GraphScene, href: links.graphs, ro: "Grafuri", en: "Graphs" },
+  { id: "whiteboard", icon: Presentation, component: WhiteboardScene, href: links.platform, ro: "Whiteboard", en: "Whiteboard" },
 ];
 
 const sidebarLayout = () => window.matchMedia("(min-width: 48rem)");
@@ -98,8 +100,8 @@ export default function PlatformShowcase({ locale, active }: { locale: SiteLocal
               className="h-auto! w-full gap-1 rounded-none bg-transparent p-0 md:flex-col">
               {scenes.map(({ id, icon: Icon, ...scene }) => (
                 <TabsTrigger key={id} value={id} data-aim={id} title={scene[locale]} aria-label={scene[locale]}
-                  className="min-h-11 w-full cursor-pointer gap-2 rounded-lg px-1 text-[13px] text-foreground! hover:bg-white/5 data-active:bg-white/10 md:justify-start md:px-3 md:text-sm">
-                  <Icon className="max-[370px]:hidden" /><span className={collapsed ? "md:hidden" : ""}>{scene[locale]}</span>
+                  className="min-h-11 w-full cursor-pointer gap-2 rounded-lg px-1 text-[13px] max-[370px]:text-xs max-[370px]:px-1 max-[480px]:w-auto max-[480px]:flex-auto text-foreground! hover:bg-white/5 data-active:bg-white/10 md:justify-start md:px-3 md:text-sm">
+                  <Icon className="max-[480px]:hidden" /><span className={collapsed ? "md:hidden" : ""}>{scene[locale]}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -142,7 +144,7 @@ export default function PlatformShowcase({ locale, active }: { locale: SiteLocal
             {scenes.map(({ id, component: Scene }) => (
               <TabsContent key={id} value={id} forceMount tabIndex={-1}
                 onPointerDownCapture={event => {
-                  if (event.pointerType !== "touch" || (event.target as Element).closest("[data-aim=preview]")) interact();
+                  if (event.pointerType !== "touch" || (event.target as Element).closest("[data-aim=preview], [data-aim=board]")) interact();
                 }}
                 onClickCapture={interact} onKeyDownCapture={interact} onFocusCapture={interact}
                 className="relative min-w-0">

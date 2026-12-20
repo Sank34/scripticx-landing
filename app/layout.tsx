@@ -165,13 +165,15 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* Decide before the first paint, including full document navigations. */}
+        {/* Skip internal links and history traversal before paint. A reload can
+            retain the original page's internal referrer, so it takes precedence. */}
         <script dangerouslySetInnerHTML={{ __html: `
-          try {
-            if (sessionStorage.getItem("scripticx:intro")) document.documentElement.dataset.skipIntro = "true";
-            else sessionStorage.setItem("scripticx:intro", "seen");
-          } catch {
-            if (document.referrer.startsWith(location.origin + "/")) document.documentElement.dataset.skipIntro = "true";
+          {
+            const type = performance.getEntriesByType("navigation")[0]?.type;
+            const internal = document.referrer.startsWith(location.origin + "/");
+            if (type === "back_forward" || (type !== "reload" && internal)) {
+              document.documentElement.dataset.skipIntro = "true";
+            }
           }
         ` }} />
       </head>

@@ -56,7 +56,7 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
       switchLabel: "Choose a preparation track",
       tabs: { informatics: "Informatics", machineLearning: "Machine learning" },
       contact: "Ask about this group",
-      comingSoon: "Coming summer 2027",
+      comingSoon: "Coming soon (Summer 2027)",
       includesLabel: "The group includes",
       scheduleNote: "The final timetable is agreed with each cohort.",
       tracks: {
@@ -333,7 +333,7 @@ export const educationContent: Record<SiteLocale, EducationContent> = {
       switchLabel: "Alege traseul de pregătire",
       tabs: { informatics: "Informatică", machineLearning: "Machine learning" },
       contact: "Întreabă despre grupă",
-      comingSoon: "Din vara lui 2027",
+      comingSoon: "În curând (vara lui 2027)",
       includesLabel: "Grupa include",
       scheduleNote: "Programul final este stabilit împreună cu fiecare grupă.",
       tracks: {

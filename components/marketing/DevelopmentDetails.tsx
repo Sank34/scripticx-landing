@@ -16,9 +16,9 @@ export function DevelopmentDetails({ locale }: { locale: SiteLocale }) {
       <DevelopmentProcess locale={locale} />
       <section className={container + " grid gap-8 py-16 sm:py-24 lg:grid-cols-[.75fr_1.25fr] lg:gap-16"}>
         <div>
-          <h2 className={heading}>{portal.eyebrow}</h2>
+          <h2 className={heading}>{portal.title}</h2>
           <p className="mt-5 max-w-sm leading-7 text-muted-foreground">
-            {ro ? "Ca să nu ajungem la „final_v3_chiar_final.pdf”, ai un portal dedicat proiectului tău." : "To spare you the hunt for “final_v3_actually_final.pdf”, your project has its own portal."}
+            {portal.description}
           </p>
         </div>
         <ul className="divide-y border-y">

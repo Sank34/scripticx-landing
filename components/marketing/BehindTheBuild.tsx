@@ -38,10 +38,10 @@ export function BehindTheBuild({ ro }: { ro: boolean }) {
     <section id="behind-the-build" className="scroll-mt-16 bg-[var(--paper)]">
       <div className={container + " grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[.9fr_1.1fr] lg:gap-16"}>
         <div>
-          <h2 className={heading}>{ro ? "În culisele proiectului" : "Behind the build"}</h2>
+          <h2 className={heading}>{ro ? "Din spatele proiectelor noastre" : "Behind the build"}</h2>
           <p className="mt-5 max-w-lg text-base leading-7 text-pretty text-muted-foreground sm:text-lg">
-            {ro ? "Pentru uprintpro.ro am construit un editor foto în browser. Înainte de comandă, vezi exact ce intră în cadru. Colegul din stânga îți va mulțumi."
-              : "We built a photo editor for uprintpro.ro so customers can check the crop before ordering. Especially handy for the friend on the far left."}
+            {ro ? "Pentru uprintpro.ro am creat un editor foto. Alegi formatul, ajustezi încadrarea și vezi cum va arăta fotografia pe hârtie înainte să comanzi."
+              : "We built a photo editor for uprintpro.ro. You can choose a print size, adjust the crop and preview the photo before you order."}
           </p>
           <fieldset className="mt-7">
             <legend className="mb-2 font-semibold">{ro ? "Alege o fotografie de la atelier" : "Pick a workshop photo"}</legend>

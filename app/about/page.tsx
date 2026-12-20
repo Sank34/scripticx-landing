@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
+import { MarkedTitle } from "@/components/marketing/PencilMark";
 import { action, container, heading, StudioHero, StudioNight, textLink, workshopPath } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { aboutContent } from "@/config/about";
@@ -62,8 +63,16 @@ export default async function AboutPage() {
             ))}
           </ul>
         </StudioHero>
-        <StudioNight>
-          <dl className="grid gap-8 sm:grid-cols-3">
+        <StudioNight id="story">
+          <div className="grid gap-9 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+            <h2 className={heading}>
+              <MarkedTitle text={content.story.title} />
+            </h2>
+            <div className="max-w-2xl space-y-5 text-pretty leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              {content.story.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+          <dl className="mt-12 grid gap-8 border-t border-white/20 pt-10 sm:grid-cols-3 lg:mt-16">
             <div>
               <dt className="text-primary">{content.facts.founded}</dt>
               <dd className="mt-2 text-2xl font-bold tracking-tight lg:text-4xl">{content.facts.foundedValue}</dd>

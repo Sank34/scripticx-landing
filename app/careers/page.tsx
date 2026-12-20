@@ -10,6 +10,7 @@ import { careerRoles, sampleRoles, showSampleRoles } from "@/config/careers";
 import { getSiteLocale } from "@/config/languages";
 import { teamMembers } from "@/config/team";
 import { createPageMetadata } from "@/lib/metadata";
+import { RoleCard } from "./RoleCard";
 
 const photos = [
   { file: 1126, style: "hidden aspect-[4/5] rotate-3 lg:block" },
@@ -54,8 +55,8 @@ export default async function CareersPage() {
               {ro ? "Cariere la " : "Careers at "}<PencilMark>ScripticX</PencilMark>
             </h1>
             <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-balance text-muted-foreground sm:text-xl">
-              {ro ? "Dezvoltăm aplicații pentru clienți și predăm programare elevilor din Brăila."
-                : "We build apps for clients and teach coding to students in Brăila."}
+              {ro ? "Fie că îți place să scrii cod, să proiectezi sisteme performante sau să-ți exprimi creativitatea prin graphic design, îți poți găsi locul în echipa ScripticX."
+                : "Whether you love writing code, designing high-performance systems or bringing ideas to life through graphic design, there’s a place for you on the ScripticX team."}
             </p>
             {groups.length ? (
               <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -105,24 +106,15 @@ export default async function CareersPage() {
             {groups.map(group => (
               <section key={group.id} id={group.id} className="scroll-mt-24 not-first:mt-16">
                 <h2 className={heading}>{group.title}</h2>
+                {group.id === "volunteers" && (
+                  <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
+                    {ro ? "Nu ai nevoie de experiență. Înveți lucruri noi alături de echipa noastră, lucrând la proiecte și ateliere."
+                      : "No experience needed. You’ll learn new skills as you work alongside our team on projects and workshops."}
+                  </p>
+                )}
                 <ul data-nosnippet={preview || undefined} className="mt-8 grid gap-4 md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2">
                   {group.roles.map(role => (
-                    <li id={role.id} key={role.id} className="flex flex-col items-start gap-5 rounded-2xl border border-white/20 bg-[#162320] p-5 sm:p-7">
-                      <div>
-                        <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{role.title[locale]}</h3>
-                        <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">{role.description[locale]}</p>
-                      </div>
-                      <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 text-sm">
-                        {role.location && <span>{role.location[locale]}</span>}
-                        {!preview && role.status === "open" ? (
-                          <Button asChild className={action}>
-                            <Link href={role.applyUrl}>
-                              {ro ? "Aplică" : "Apply"}<span className="sr-only"> {role.title[locale]}</span>
-                            </Link>
-                          </Button>
-                        ) : <span className="font-medium text-primary">{ro ? "În curând" : "Coming soon"}</span>}
-                      </div>
-                    </li>
+                    <RoleCard key={role.id} role={role} locale={locale} preview={preview} />
                   ))}
                 </ul>
               </section>

@@ -39,7 +39,9 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         <StudioHero
           mark="line"
           title={ro ? "Ateliere și concursuri" : "Workshops and contests"}
-          intro={ro ? "Ne întâlnim la Brăila pentru ateliere gratuite de programare și online pentru concursuri. În arhivă găsești și poze de la ateliere." : "Join us in Brăila for free coding workshops and online for programming contests. You can also browse workshop photos in the archive."}
+          intro={ro
+            ? "Vino la un atelier gratuit de programare în Brăila sau participă la unul dintre concursurile noastre online."
+            : "Join us for a free coding workshop in Brăila or take part in one of our online contests."}
           primary={{ href: "#calendar", label: ro ? "Vezi calendarul" : "View calendar" }}
           secondary={{ href: links.contact, label: ro ? "Propune un atelier" : "Suggest a workshop" }}
         >

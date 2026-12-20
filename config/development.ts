@@ -140,9 +140,9 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
     },
     portal: {
       eyebrow: "Client portal",
-      title: "Your project. Your dedicated client portal.",
+      title: "Dedicated client portal",
       description:
-        "As a client, you get access to a dedicated portal to follow progress and manage your collaboration with our team. See the latest updates, share feedback and keep project files, approvals and documents together in one place.",
+        "Your project gets its own portal so we don’t end up with “final_v3_actually_final.pdf”! :)",
       points: [
         "Follow project updates, milestones and next steps",
         "Share feedback and manage approvals",
@@ -351,7 +351,7 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
           number: "03",
           title: "Design și dezvoltare",
           description:
-            "După încasarea avansului, îți arătăm primele ecrane. Pe măsură ce le transformăm în pagini funcționale, le testezi și ne spui ce ai schimba.",
+            "După ce primim avansul, îți prezentăm o primă propunere de design. Pe măsură ce construim site-ul, poți testa fiecare pagină și ne poți spune ce ai schimba.",
           note: "Feedback constant",
         },
         {
@@ -365,9 +365,9 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
     },
     portal: {
       eyebrow: "Portal pentru clienți",
-      title: "Proiectul tău. Un portal dedicat ție.",
+      title: "Portal dedicat clienților",
       description:
-        "Ca client, ai acces la un portal dedicat în care urmărești progresul și gestionezi colaborarea cu echipa noastră. Vezi ultimele update-uri, trimiți feedback și păstrezi fișierele, aprobările și documentele proiectului într-un singur loc.",
+        "Ca să nu ajungem la „final_v3_chiar_final.pdf”, ai un portal dedicat proiectului tău! :)",
       points: [
         "Vezi ce am terminat și ce urmează",
         "Trimiți feedback și gestionezi aprobările",

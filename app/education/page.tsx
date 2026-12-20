@@ -24,8 +24,8 @@ export default async function EducationPage() {
           mark="wave"
           title={ro ? "Cursuri de programare pentru elevi" : "Coding classes for students"}
           intro={ro
-            ? "Lucrăm în grupe mici, de la primele linii de cod până la pregătirea pentru BAC, algoritmi și machine learning. La ateliere, uneori trebuie să alergăm după robot."
-            : "Small groups, from your first lines of code to exam prep, algorithms and machine learning. At workshops we occasionally have to chase down a robot."}
+            ? "Abia începi sau te pregătești pentru BAC? Lucrăm în grupe mici. Dacă ai deja bazele, poți aprofunda algoritmii sau încerca machine learning."
+            : "Just starting out or getting ready for the BAC? We work in small groups. If you already know the basics, you can dive deeper into algorithms or try machine learning."}
           primary={{ label: ro ? "Grupe și tarife" : "Groups and fees", href: "#learning-roadmap" }}
           secondary={{ label: "Playground", href: "#playground" }}
         >

@@ -12,8 +12,8 @@ export const siteConfig = {
    * and in the Organization structured data so every source says the same thing.
    */
   definitions: {
-    ro: "La ScripticX, în Brăila, dezvoltăm site-uri și aplicații pentru clienți și predăm informatică elevilor. Am construit și platforma pe care exersăm împreună.",
-    en: "At ScripticX in Brăila, Romania, we build websites and apps for clients and teach computer science to students. We also built the platform we use to practise together.",
+    ro: "Suntem o echipă din Brăila. Construim site-uri și aplicații pentru firme și îi învățăm pe copii să programeze.",
+    en: "We’re a team from Brăila, Romania. We build websites and apps for businesses and teach kids to code.",
   },
   organization: {
     foundingDate: "2026-02",

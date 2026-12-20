@@ -43,11 +43,12 @@ const supporterGroups = [
 
 const home = {
   ro: {
-    teaching: "Predăm informatică.",
-    building: "Dezvoltăm software.",
-    intro: "La ScripticX, în Brăila, dezvoltăm site-uri și aplicații pentru firme. La cursuri le arătăm elevilor cum se scrie codul din spatele lor.",
+    titleStart: "Unde tehnologia",
+    titleEnd: "întâlnește educația.",
+    intro: "Ai nevoie de un site? Vrei să înveți programare? Sau doar arunci o privire? Atunci ai ajuns unde trebuie :)",
     courses: "Vezi programele",
-    work: "Vezi proiectele",
+    work: "Vreau un website",
+    learn: "Vreau să învăț",
     workshopCaption: "Atelier în Brăila",
     robotCaption: "Primul test pe roți",
     education: "Cursuri și ateliere",
@@ -63,7 +64,7 @@ const home = {
     serviceLink: "Vezi serviciile de dezvoltare",
     quote: "Discută un proiect",
     research: "Inteligență artificială, robotică și algoritmică.",
-    researchLink: "Vezi proiectele și lucrările",
+    researchLink: "Explorează ScripticX Research Labs",
     team: "Echipa ScripticX",
     sponsors: { title: "Sponsorii noștri", action: "Devino sponsor" },
     partners: { title: "Partenerii noștri", action: "Devino partener" },
@@ -71,11 +72,12 @@ const home = {
     contact: "Scrie-ne",
   },
   en: {
-    teaching: "We teach coding.",
-    building: "We build software.",
-    intro: "At ScripticX in Brăila, Romania, we build websites and apps for businesses. In our classes, we teach students how the code behind them works.",
+    titleStart: "Where software",
+    titleEnd: "meets education.",
+    intro: "Need a website? Curious about coding? Or just here to explore? You're in the right place :)",
     courses: "Explore programs",
-    work: "See our work",
+    work: "I need a website",
+    learn: "I want to learn",
     workshopCaption: "Coding workshop in Brăila",
     robotCaption: "First test run",
     education: "Courses and workshops",
@@ -91,7 +93,7 @@ const home = {
     serviceLink: "Explore development services",
     quote: "Discuss a project",
     research: "Artificial intelligence, robotics and computer science.",
-    researchLink: "Explore projects and papers",
+    researchLink: "Explore ScripticX Research Labs",
     team: "The ScripticX team",
     sponsors: { title: "Our sponsors", action: "Become a sponsor" },
     partners: { title: "Our partners", action: "Become a partner" },
@@ -118,7 +120,7 @@ export default async function Page() {
           <div className={container + " grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.12fr_1fr] lg:gap-6 lg:py-24"}>
           <div className="relative z-10 text-center lg:text-left">
             <h1 className="text-[min(8.7vw,4.4rem)] leading-[1.06] font-extrabold tracking-[-0.05em] lg:text-[min(5vw,4.4rem)]">
-              {copy.building}<br /><MarkedTitle text={copy.teaching} />
+              {copy.titleStart}<br /><MarkedTitle text={copy.titleEnd} />
             </h1>
             <p className="mx-auto mt-6 max-w-[33rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg lg:ml-0">
               {copy.intro}
@@ -128,7 +130,7 @@ export default async function Page() {
                 <Link href="#work">{copy.work}</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className={action + " border-input bg-transparent"}>
-                <Link href="/education">{copy.courses}</Link>
+                <Link href="/education">{copy.learn}</Link>
               </Button>
             </div>
           </div>

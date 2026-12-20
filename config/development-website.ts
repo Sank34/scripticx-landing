@@ -33,6 +33,11 @@ export const developmentWebsite = {
         answer:
           "Yes. We offer a monthly retainer for ongoing maintenance, updates and improvements. We agree on priorities and how much time to set aside each month.",
       },
+      {
+        question: "Do you build more than websites?",
+        answer:
+          "Yes. We can build custom software for your business, such as a system for taking and tracking orders. Start by requesting a quote and telling us what you need. We’ll review your idea and discuss what’s feasible and how it would work.",
+      },
     ],
   },
   ro: {
@@ -41,7 +46,7 @@ export const developmentWebsite = {
       "ScripticX creează site-uri de prezentare și magazine online pentru firme din Brăila. Vezi proiectele noastre și cere o ofertă pentru site-ul tău.",
     heading: "Site-uri web pentru firme din Brăila",
     intro:
-      "Facem site-uri de prezentare, magazine online și aplicații. Dacă ai deja un site, putem începe cu ce te încurcă la el.",
+      "Construim site-uri de prezentare, magazine online și aplicații. Ai deja un site? Îl putem face mai rapid și mai ușor de folosit.",
     quote: "Cere o ofertă",
     work: "Vezi proiectele",
     contactHeading: "Spune-ne ce site vrei să faci",
@@ -68,6 +73,11 @@ export const developmentWebsite = {
         question: "Vă ocupați de site și după lansare?",
         answer:
           "Da. Oferim un abonament lunar pentru mentenanță, actualizări și îmbunătățiri. Stabilim împreună prioritățile și cât timp rezervăm în fiecare lună.",
+      },
+      {
+        question: "Lucrați și la alte proiecte în afară de site-uri?",
+        answer:
+          "Da. Putem dezvolta soluții software adaptate afacerii tale, de exemplu un sistem de preluare și urmărire a comenzilor. Trimite-ne mai întâi o cerere de ofertă în care să ne spui de ce ai nevoie. Analizăm cererea și discutăm împreună dacă putem realiza proiectul și cum ar funcționa.",
       },
     ],
   },

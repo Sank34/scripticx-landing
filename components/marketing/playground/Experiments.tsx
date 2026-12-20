@@ -49,6 +49,11 @@ export function Experiments({ ro }: { ro: boolean }) {
               <TabsTrigger value="knn"><Shapes />k-NN</TabsTrigger>
             </TabsList>
           </div>
+          <p className="mt-6 text-pretty leading-7 text-muted-foreground sm:text-lg">
+            {ro
+              ? "Aici poți încerca câteva dintre lucrurile pe care le înveți la cursurile de programare și machine learning (ML)."
+              : "Try a few things you’ll learn in our coding and machine learning (ML) classes."}
+          </p>
           <TabsPanels className="py-9 lg:py-14">
             <TabsContent value="maze" forceMount><MouseMaze ro={ro} /></TabsContent>
             <TabsContent value="loop" forceMount>

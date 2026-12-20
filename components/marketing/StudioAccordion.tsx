@@ -31,7 +31,9 @@ export function StudioAccordion({ items, className, triggerClassName }: Accordio
     // for the tallest answer even when every row is closed.
     const measure = () => {
       const headerHeight = headers.current.reduce((total, header) => total + (header?.getBoundingClientRect().height ?? 0), 0);
-      const tallest = Math.max(0, ...panels.current.map(panel => panel?.getBoundingClientRect().height ?? 0));
+      // Rows without content leave gaps in the refs array. Reduce skips those gaps.
+      const tallest = panels.current.reduce((max, panel) =>
+        Math.max(max, panel?.getBoundingClientRect().height ?? 0), 0);
       setHeight(Math.ceil(headerHeight + tallest + items.length + 1));
     };
     measure();
