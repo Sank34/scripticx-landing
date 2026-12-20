@@ -14,11 +14,15 @@ export default function BrandLoader() {
   const trace = useRef<SVGPathElement>(null);
 
   useEffect(() => {
-    if (phase === "done") return;
+    if (phase === "done") {
+      document.documentElement.dataset.skipIntro = "true";
+      return;
+    }
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dismiss = () => setPhase("done");
-    if (motion.matches || (trace.current && getComputedStyle(trace.current).visibility === "hidden")) {
+    if (document.documentElement.dataset.skipIntro || motion.matches ||
+        (trace.current && getComputedStyle(trace.current).visibility === "hidden")) {
       dismiss();
       return;
     }

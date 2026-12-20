@@ -12,6 +12,8 @@ const TabsContext = React.createContext<{
   select: (value: string) => void
 } | null>(null)
 
+const IndicatorLabelContext = React.createContext<string | undefined>(undefined)
+
 function Tabs({
   className,
   orientation = "horizontal",
@@ -61,11 +63,12 @@ function TabsList({
   className,
   variant = "default",
   indicatorClassName = variant === "segmented" ? "rounded-lg bg-primary" : undefined,
+  indicatorLabelClassName = variant === "segmented" ? "bg-primary text-primary-foreground" : undefined,
   children,
   onKeyDown,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List> &
-  VariantProps<typeof tabsListVariants> & { indicatorClassName?: string }) {
+  VariantProps<typeof tabsListVariants> & { indicatorClassName?: string; indicatorLabelClassName?: string }) {
   // Radix handles the horizontal axis. In a two-row layout, also let users
   // reach the button directly above or below the focused one.
   function navigateRows(event: React.KeyboardEvent<HTMLDivElement>) {
@@ -94,7 +97,9 @@ function TabsList({
       {...props}
     >
       {indicatorClassName && <TabsIndicator className={indicatorClassName} />}
-      {children}
+      <IndicatorLabelContext.Provider value={indicatorLabelClassName}>
+        {children}
+      </IndicatorLabelContext.Provider>
     </TabsPrimitive.List>
   )
 }
@@ -109,17 +114,30 @@ function TabsIndicator({ className }: { className: string }) {
     if (!indicator || !list) return
 
     // Measure in local coordinates so the rotated hero and laptop zoom work too.
+    const buttons = list.querySelectorAll<HTMLElement>(':scope > [role="tab"]')
     const update = () => {
       const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
       if (!tab) return
-      indicator.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`
-      indicator.style.width = `${tab.offsetWidth}px`
-      indicator.style.height = `${tab.offsetHeight}px`
+      const { offsetLeft: x, offsetTop: y, offsetWidth: width, offsetHeight: height } = tab
+      indicator.style.transform = `translate(${x}px, ${y}px)`
+      indicator.style.width = `${width}px`
+      indicator.style.height = `${height}px`
+
+      // Reveal the contrasting label only where the sliding indicator covers it.
+      buttons.forEach(button => {
+        const label = button.querySelector<HTMLElement>('[data-slot="indicator-label"]')
+        if (!label) return
+        const left = x - button.offsetLeft
+        const top = y - button.offsetTop
+        const right = button.offsetWidth - left - width
+        const bottom = button.offsetHeight - top - height
+        label.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round var(--radius))`
+      })
     }
     update()
     const observer = new ResizeObserver(update)
     observer.observe(list)
-    list.querySelectorAll('[role="tab"]').forEach(tab => observer.observe(tab))
+    buttons.forEach(button => observer.observe(button))
     return () => observer.disconnect()
   }, [selected])
 
@@ -128,8 +146,10 @@ function TabsIndicator({ className }: { className: string }) {
 
 function TabsTrigger({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+  const labelClassName = React.useContext(IndicatorLabelContext)
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
@@ -141,7 +161,16 @@ function TabsTrigger({
         className
       )}
       {...props}
-    />
+    >
+      {labelClassName && !props.asChild ? (
+        <>
+          {children}
+          <span aria-hidden="true" data-slot="indicator-label" className={cn(styles.indicatorLabel, labelClassName)}>
+            {children}
+          </span>
+        </>
+      ) : children}
+    </TabsPrimitive.Trigger>
   )
 }
 

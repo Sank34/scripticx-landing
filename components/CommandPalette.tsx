@@ -11,17 +11,18 @@ import {
 import { getSiteLocale } from "@/config/languages";
 import type { CommandSection } from "@/lib/site-commands";
 import { localizeHref } from "@/lib/locale-path";
+import { cn } from "@/lib/utils";
 
 const openEvent = "scripticx:search";
 
-export function SearchTrigger({ children }: { children?: ReactNode }) {
+export function SearchTrigger({ children, className }: { children?: ReactNode; className?: string }) {
   const label = useLocale() === "ro" ? "Caută în ScripticX" : "Search ScripticX";
   return (
     <Button
       variant={children ? "outline" : "ghost"}
       aria-label={label} aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"
       title={label + " (⌘ K / Ctrl K)"}
-      className={children ? "h-12 cursor-pointer rounded-xl border-input px-5 font-semibold" : "size-11 cursor-pointer rounded-xl"}
+      className={cn(children ? "h-12 cursor-pointer rounded-xl border-input px-5 font-semibold" : "size-11 cursor-pointer rounded-xl", className)}
       onClick={() => window.dispatchEvent(new Event(openEvent))}
     >
       <Search aria-hidden className="size-[18px]" />{children}

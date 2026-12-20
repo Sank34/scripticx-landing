@@ -29,6 +29,7 @@ export async function getSiteCommands(locale: SiteLocale): Promise<CommandSectio
         { title: ro ? "Cum am construit editorul foto" : "Behind the build", href: "/development#behind-the-build", keywords: "uprintpro" },
         { title: footer("knowledge"), href: "/knowledge" },
         { title: footer("partners"), href: "/partners" },
+        { title: footer("careers"), href: "/careers", keywords: "jobs careers roles hiring cariere angajări posturi roluri" },
         { title: footer("verify"), href: "/verify" },
         { title: nav("contact"), href: "/contact" },
       ],

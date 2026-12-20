@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Download, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { heading, textLink } from "@/components/marketing/Studio";
-import { mascotPath, stickers } from "@/config/mascots";
+import { stickers, stickerUrl } from "@/config/mascots";
 import type { SiteLocale } from "@/config/languages";
 
 const characters = ["all", "Mousey", "Robotrix"] as const;
@@ -48,11 +48,11 @@ export function Collection({ locale }: { locale: SiteLocale }) {
           <li key={item.id} id={item.id} className="group relative min-w-0 scroll-mt-24 target:[&_img]:rounded-xl target:[&_img]:bg-secondary">
             <button type="button" aria-haspopup="dialog" className="block w-full cursor-zoom-in text-left"
               onClick={event => { opener.current = event.currentTarget; setSelected(index); }}>
-              <Image unoptimized width={400} height={400} alt="" src={mascotPath + "/" + item.id + ".svg"}
+              <Image unoptimized width={400} height={400} alt="" src={stickerUrl(item.id, "svg")}
                 className="mx-auto w-[94%] py-3 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-odd:hover:-rotate-3 motion-safe:group-even:hover:rotate-3 motion-safe:hover:scale-105" />
               <span className="flex min-h-14 items-center border-t pr-10 text-sm font-semibold tracking-tight sm:text-lg">{item[locale].title}</span>
             </button>
-            <a href={mascotPath + "/" + item.id + ".png"} download
+            <a href={stickerUrl(item.id, "png")} download
               aria-label={(ro ? "Descarcă " : "Download ") + item[locale].title + " (PNG)"}
               className="absolute -right-2 bottom-1.5 grid size-11 place-items-center rounded-lg hover:bg-secondary">
               <Download className="size-5" />
@@ -75,7 +75,7 @@ export function Collection({ locale }: { locale: SiteLocale }) {
             </DialogClose>
             <Button variant="ghost" size="icon" className="size-11 cursor-pointer hover:bg-white"
               aria-label={ro ? "Stickerul anterior" : "Previous sticker"} onClick={() => move(-1)}><ArrowLeft /></Button>
-            <Image unoptimized width={1200} height={1200} src={mascotPath + "/" + current.id + ".png"} alt={current.character}
+            <Image unoptimized width={1200} height={1200} src={stickerUrl(current.id, "png")} alt={current.character}
               className="my-7 w-[min(60%,40svh)]" />
             <Button variant="ghost" size="icon" className="size-11 cursor-pointer hover:bg-white"
               aria-label={ro ? "Stickerul următor" : "Next sticker"} onClick={() => move(1)}><ArrowRight /></Button>
@@ -86,8 +86,8 @@ export function Collection({ locale }: { locale: SiteLocale }) {
               <DialogDescription className="mt-2 min-h-12 text-base leading-6">{current[locale].story}</DialogDescription>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5">
-              <Button asChild className="min-h-11"><a download href={mascotPath + "/" + current.id + ".png"}><Download />PNG · 1200 px</a></Button>
-              <a download className={textLink + " gap-2"} href={mascotPath + "/" + current.id + ".svg"}><Download className="size-4" />SVG</a>
+              <Button asChild className="min-h-11"><a download href={stickerUrl(current.id, "png")}><Download />PNG · 1200 px</a></Button>
+              <a download className={textLink + " gap-2"} href={stickerUrl(current.id, "svg")}><Download className="size-4" />SVG</a>
             </div>
           </div>
         </DialogContent>

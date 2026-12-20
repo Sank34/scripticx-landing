@@ -427,6 +427,8 @@
     "menuDescription": "Explore the ScripticX company, services and platform."
   },
   "MarketingFooter": {
+    "next": "Where to next?",
+    "search": "Search ScripticX",
     "backToTop": "Back to top",
     "description": "Programming courses, free workshops and software development in Brăila.",
     "contact": "Say hello",
@@ -440,6 +442,7 @@
     "links": {
       "labs": "ScripticX Research Labs",
       "brandKit": "ScripticX Brand Kit",
+      "careers": "Careers",
       "mascots": "Mousey & Robotrix",
       "playground": "Playground",
       "about": "About ScripticX",

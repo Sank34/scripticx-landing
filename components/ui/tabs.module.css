@@ -47,6 +47,27 @@
   background-color: transparent;
 }
 
+.indicatorLabel {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  padding: inherit;
+  border: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.indicatorLabel:not([style]) {
+  visibility: hidden;
+}
+
+.indicator[style] ~ [aria-selected="true"]:has(> .indicatorLabel) {
+  color: var(--tab-idle, var(--foreground));
+}
+
 .indicator ~ [role="tab"] {
   border-color: transparent;
   box-shadow: none;
@@ -55,6 +76,13 @@
 .indicator ~ [role="tab"]:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -4px;
+}
+
+.indicator ~ [role="tab"]:focus-visible > .indicatorLabel {
+  border-radius: inherit;
+  outline: inherit;
+  outline-color: currentColor;
+  outline-offset: inherit;
 }
 
 /* Mounted panels share one cell, so the tallest panel sizes the section. */
@@ -85,15 +113,19 @@
     translate: -8px 0;
   }
 
-  .indicator[style] {
+  .indicator[style],
+  .indicatorLabel[style] {
     transition-property: transform, width, height;
     transition-duration: 260ms;
     transition-timing-function: cubic-bezier(.3, .8, .2, 1);
   }
 
+  .indicatorLabel[style] {
+    transition-property: clip-path;
+  }
+
   .indicator ~ [role="tab"] {
-    /* Switch contrast as the moving background crosses the label. */
-    transition: color 32ms 34ms linear, background-color 140ms ease-out;
+    transition: color 140ms ease-out, background-color 140ms ease-out;
   }
 
   .panels > [data-state="inactive"] {

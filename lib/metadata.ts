@@ -77,6 +77,7 @@ function getSocialSection(path: string, locale: KnowledgeLocale) {
   if (path.startsWith("/labs")) return "ScripticX Research Labs";
   if (path.startsWith("/brand-kit")) return "ScripticX Brand Kit";
   if (path.startsWith("/about")) return locale === "ro" ? "Despre noi" : "About us";
+  if (path.startsWith("/careers")) return locale === "ro" ? "Cariere" : "Careers";
   if (path.startsWith("/members")) return locale === "ro" ? "Echipa" : "Our team";
   if (path.startsWith("/partners")) return locale === "ro" ? "Parteneri" : "Partners";
   if (path.startsWith("/verify")) return locale === "ro" ? "Certificate" : "Certificates";

@@ -164,6 +164,17 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Decide before the first paint, including full document navigations. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (sessionStorage.getItem("scripticx:intro")) document.documentElement.dataset.skipIntro = "true";
+            else sessionStorage.setItem("scripticx:intro", "seen");
+          } catch {
+            if (document.referrer.startsWith(location.origin + "/")) document.documentElement.dataset.skipIntro = "true";
+          }
+        ` }} />
+      </head>
       <body
         className={`${geistSans.className} min-h-full bg-background text-foreground flex flex-col`}
       >

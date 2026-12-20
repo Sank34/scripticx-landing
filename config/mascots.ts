@@ -1,5 +1,12 @@
 export const mascotPath = "/brand/mascots";
-export const stickerPack = mascotPath + "/scripticx-stickers.zip";
+const builderRevision = "?v=97611069";
+export const stickerPack = mascotPath + "/scripticx-stickers.zip" + builderRevision;
+export const brandKit = "/brand/scripticx-brand-kit.zip" + builderRevision;
+
+export function stickerUrl(id: string, format: "svg" | "png") {
+  const revision = id === "robotrix-builder" ? builderRevision : "";
+  return `${mascotPath}/${id}.${format}${revision}`;
+}
 
 export const stickers = [
   {

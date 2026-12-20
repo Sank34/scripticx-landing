@@ -5,7 +5,7 @@ import { BracketWaveField } from "@/components/events/BracketWaveField";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
 import { PencilMark } from "@/components/marketing/PencilMark";
-import { mascotPath, stickerPack, stickers } from "@/config/mascots";
+import { brandKit, stickerPack, stickers, stickerUrl } from "@/config/mascots";
 import { action, container, heading, textLink } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { createPageMetadata } from "@/lib/metadata";
@@ -44,7 +44,7 @@ export default async function BrandKit() {
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:justify-start">
                 <Button asChild size="lg" className={action}>
-                  <a download href="/brand/scripticx-brand-kit.zip"><Download />{ro ? "Descarcă tot (.zip)" : "Download all (.zip)"}</a>
+                  <a download href={brandKit}><Download />{ro ? "Descarcă tot (.zip)" : "Download all (.zip)"}</a>
                 </Button>
                 <a href="#stickers" className={textLink}>{ro ? "Stickere" : "Stickers"}</a>
               </div>
@@ -99,9 +99,9 @@ export default async function BrandKit() {
             <ul className="my-7 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
               {stickers.map(item => (
                 <li key={item.id}>
-                  <a className="group flex flex-col items-center gap-3 py-2" download href={mascotPath + "/" + item.id + ".png"}
+                  <a className="group flex flex-col items-center gap-3 py-2" download href={stickerUrl(item.id, "png")}
                     aria-label={(ro ? "Descarcă " : "Download ") + item[ro ? "ro" : "en"].title + " (PNG)"}>
-                    <Image unoptimized src={mascotPath + "/" + item.id + ".svg"} alt="" width={400} height={400}
+                    <Image unoptimized src={stickerUrl(item.id, "svg")} alt="" width={400} height={400}
                       className="w-full max-w-40 motion-safe:transition-transform motion-safe:group-hover:-rotate-6" />
                     <span className="flex items-center gap-2 text-sm font-medium group-hover:underline">PNG <Download className="size-4" /></span>
                   </a>
