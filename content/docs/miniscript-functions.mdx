@@ -1,0 +1,57 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+
+## FUNCTION and RETURN
+
+Write the function name after `FUNCTION` and list the parameters in parentheses. Close the block with `END`. Arguments are assigned to parameters in order.
+
+<HighlightedCodeBlock code={`FUNCTION price(count, unitPrice)
+  RETURN count * unitPrice
+END
+total = price(4, 3)
+PRINT total`} />
+
+For four notebooks at 3 lei each, `price(4, 3)` returns 12. Change the unit price to 5 and the same function returns 20. Only the `PRINT` line displays the result.
+
+## Returning early
+
+`RETURN` ends the call immediately, even inside a loop. This function looks for the first digit 7 from the left. Positions start at zero.
+
+<HighlightedCodeBlock code={`FUNCTION firstSeven(text)
+  FOR i FROM 0 TO LEN(text) - 1
+    IF CHAR(text, i) == "7" THEN
+      RETURN i
+    END
+  END
+  RETURN -1
+END
+PRINT firstSeven("3177")
+PRINT firstSeven("123")`} />
+
+The results are 2 and −1. Without the final `RETURN`, the second call would finish without a result. Using that call in an expression raises `did not return a value`.
+
+For the same search, try the built-in [FIND](/docs/miniscript-strings#find).
+
+## Local variables
+
+<HighlightedCodeBlock code={`x = 9
+bonus = 2
+FUNCTION score(x)
+  points = x + bonus
+  RETURN points
+END
+PRINT score(3)
+PRINT x`} />
+
+The function reads the global variable `bonus`, but its parameter `x` holds 3 during the call. The program prints 5 and 9. The variable `points` exists only inside the function.
+
+## Numeric functions
+
+| Expression | Result | Meaning |
+| --- | --- | --- |
+| `ABS(-8)` | 8 | Absolute value |
+| `INT(-2.8)` | −2 | Drop the fractional part |
+| `TRUNC(-2.8)` | −2 | Same as INT |
+| `FLOOR(-2.8)` | −3 | Round down |
+| `ROUND(2.86, 1)` | 2.9 | Round to one decimal place |
+
+The second argument to `ROUND` is optional. Leave it out to round to a whole number. Compare `INT` and `FLOOR` with both 2.8 and −2.8 to see where they differ.

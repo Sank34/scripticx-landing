@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -21,6 +22,8 @@ import { useTranslations } from "next-intl";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { BracketWaveField } from "@/components/events/BracketWaveField";
+import { container } from "@/components/marketing/Studio";
 import { cn } from "@/lib/utils";
 
 type VerificationState =
@@ -118,34 +121,27 @@ export default function CertificateVerification() {
     void verifyCode(normalizedCode);
   }
 
-  const displayedCertificate =
-    result.status === "valid" ? result.certificate : null;
+  const displayedCertificate = result.status === "valid" ? result.certificate : null;
   const details = [
     {
       icon: UserRound,
       label: translate("result.valid.fields.recipient"),
-      value:
-        displayedCertificate?.recipientName ??
-        translate("result.valid.demo.recipient"),
+      value: displayedCertificate?.recipientName ?? translate("result.valid.demo.recipient"),
     },
     {
       icon: Trophy,
       label: translate("result.valid.fields.award"),
-      value:
-        displayedCertificate?.certificateTitle ??
-        translate("result.valid.demo.award"),
+      value: displayedCertificate?.certificateTitle ?? translate("result.valid.demo.award"),
     },
     {
       icon: FileCheck2,
       label: translate("result.valid.fields.event"),
-      value:
-        displayedCertificate?.eventName ?? translate("result.valid.demo.event"),
+      value: displayedCertificate?.eventName ?? translate("result.valid.demo.event"),
     },
     {
       icon: CalendarDays,
       label: translate("result.valid.fields.issuedAt"),
-      value:
-        displayedCertificate?.issuedAt ?? translate("result.valid.demo.issuedAt"),
+      value: displayedCertificate?.issuedAt ?? translate("result.valid.demo.issuedAt"),
     },
     {
       icon: Hash,
@@ -155,59 +151,59 @@ export default function CertificateVerification() {
   ];
 
   return (
-    <main className="overflow-hidden pt-16">
-      <section className="relative isolate border-b">
-        <div className="sx-hero-aura pointer-events-none absolute inset-0 -z-20 opacity-75" />
-        <div className="sx-grid-fade pointer-events-none absolute inset-0 -z-10 opacity-70" />
-
-        <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1.08fr)_minmax(28rem,.92fr)] lg:grid-rows-[minmax(0,1fr)_auto]">
-          <div className="order-1 flex items-center px-5 py-14 sm:px-8 sm:py-16 lg:col-start-1 lg:row-start-1 lg:px-12 lg:py-20 xl:px-16 2xl:px-24">
-            <div className="max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                ScripticX / {translate("badge")}
-              </p>
-              <h1 className="mt-6 text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl xl:text-7xl">
-                {translate("title")}
-              </h1>
-              <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-                {translate("description")}
-              </p>
-            </div>
+    <main className="sx-brand pt-16">
+      <section className="studio-intro border-b">
+        <div className="studio-wave opacity-30!" aria-hidden>
+          <BracketWaveField theme="light" />
+        </div>
+        <div
+          className={
+            container +
+            " relative grid items-start gap-8 py-9 sm:gap-10 sm:py-16 lg:grid-cols-[1fr_1.06fr] lg:gap-14 lg:py-24 xl:gap-24"
+          }
+        >
+          <div className="max-w-2xl lg:pt-12">
+            <p className="text-sm font-semibold text-[#216447]">ScripticX / {translate("badge")}</p>
+            <h1 className="mt-5 text-[clamp(2.1rem,9.75vw,3.8rem)] lg:text-[clamp(3.2rem,5.25vw,4.75rem)] font-extrabold leading-[1.04] tracking-[-0.055em] text-balance">
+              {translate("title")}
+            </h1>
+            <p className="mt-4 max-w-xl text-pretty leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              {translate("description")}
+            </p>
           </div>
 
-          <div className="order-2 flex items-center border-t bg-muted/20 p-5 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-t-0 lg:p-10 xl:p-14">
-            <div className="w-full border bg-background">
-              <div className="border-b p-6 sm:p-8">
-                <div className="flex items-start justify-between gap-6">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                      {translate("badge")} / 01
-                    </p>
-                    <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-                      {translate("form.title")}
-                    </h2>
-                  </div>
-                  <div className="flex size-10 shrink-0 items-center justify-center border bg-muted/30">
-                    <FileCheck2 className="size-4" />
-                  </div>
-                </div>
+          <div className="relative isolate w-full max-w-2xl justify-self-start lg:justify-self-end">
+            <div
+              className="absolute inset-0 -z-10 rotate-2 rounded-2xl bg-[var(--marker)]"
+              aria-hidden
+            />
+            <div className="rounded-2xl border border-[#95b6a5] bg-white shadow-[0_8px_24px_#142d2212]">
+              <div className="p-5 sm:p-8 lg:p-7 xl:p-10">
+                <Image
+                  unoptimized
+                  src="/brand/credential.svg"
+                  width={90}
+                  height={106}
+                  alt=""
+                  className="float-right -mt-2 mb-2 ml-3 w-14 rotate-6 sm:w-20"
+                />
+                <p className="font-mono text-xs font-medium text-[#246348]">
+                  {translate("badge")} / 01
+                </p>
+                <h2 className="mt-3 text-2xl font-bold leading-tight tracking-[-0.035em] text-pretty sm:text-3xl">
+                  {translate("form.title")}
+                </h2>
                 <p
                   id="certificate-code-hint"
-                  className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground"
+                  className="mt-3 max-w-xl text-[0.95rem] leading-6 text-pretty text-muted-foreground"
                 >
                   {translate("form.description")}
                 </p>
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <form onSubmit={handleSubmit}>
-                  <label
-                    htmlFor="certificate-code"
-                    className="text-sm font-medium"
-                  >
+                <form className="mt-6 clear-both" onSubmit={handleSubmit}>
+                  <label htmlFor="certificate-code" className="text-sm font-semibold">
                     {translate("form.label")}
                   </label>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+                  <div className="mt-2 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                     <Input
                       id="certificate-code"
                       value={code}
@@ -216,61 +212,56 @@ export default function CertificateVerification() {
                         setResult({ status: "idle" });
                       }}
                       placeholder={translate("form.placeholder")}
-                      className="h-12 rounded-[var(--sx-radius-control)] bg-background px-4 font-mono tracking-[0.18em] uppercase shadow-none"
+                      className="h-13 rounded-xl border-input bg-background px-4 font-mono text-lg tracking-[0.14em] uppercase shadow-none md:text-lg"
                       autoComplete="off"
                       aria-describedby="certificate-code-hint"
                       aria-invalid={result.status === "invalid"}
                     />
                     <Button
                       type="submit"
-                      className="h-12 px-6"
+                      className="h-13 cursor-pointer rounded-xl px-6 text-base font-semibold disabled:opacity-65"
                       disabled={!normalizedCode || isSubmitting}
                     >
-                      {isSubmitting ? (
-                        <LoaderCircle className="animate-spin" />
-                      ) : (
-                        <Search />
-                      )}
+                      {isSubmitting ? <LoaderCircle className="animate-spin" /> : <Search />}
                       {isSubmitting ? translate("form.checking") : translate("form.submit")}
                     </Button>
                   </div>
                 </form>
+              </div>
 
-                <div className="mt-6" aria-live="polite">
-                  <VerificationResult
-                    result={result}
-                    details={details}
-                    isSubmitting={isSubmitting}
-                  />
-                </div>
+              <div
+                className="border-t-2 border-dashed p-5 [overflow-wrap:anywhere] sm:p-8 lg:p-7 xl:px-10"
+                aria-live="polite"
+              >
+                <VerificationResult result={result} details={details} isSubmitting={isSubmitting} />
               </div>
             </div>
           </div>
-
-          <div className="order-3 px-5 pb-14 sm:px-8 sm:pb-16 lg:col-start-1 lg:row-start-2 lg:px-12 lg:pb-20 xl:px-16 2xl:px-24">
-            <div className="grid border-l border-t sm:grid-cols-3">
-              {trustItems.map(({ id, icon: Icon, number }) => (
-                <article
-                  key={id}
-                  className="min-h-44 border-b border-r bg-background/55 p-5 backdrop-blur-sm"
-                >
-                  <div className="flex items-center justify-between">
-                    <Icon className="size-4" />
-                    <span className="font-mono text-[10px] text-muted-foreground">
-                      {number}
-                    </span>
-                  </div>
-                  <h2 className="mt-8 text-sm font-semibold">
-                    {translate("trust." + id + ".title")}
-                  </h2>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {translate("trust." + id + ".description")}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
         </div>
+      </section>
+
+      <section
+        className={
+          container + " grid divide-y py-9 sm:py-14 md:grid-cols-3 md:divide-x md:divide-y-0"
+        }
+      >
+        {trustItems.map(({ id, icon: Icon, number }) => (
+          <article
+            key={id}
+            className="py-6 first:pt-0 last:pb-0 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:px-10"
+          >
+            <div className="flex items-center justify-between">
+              <Icon className="size-7 text-[#216447]" strokeWidth={1.7} />
+              <span className="font-mono text-xs text-muted-foreground">{number}</span>
+            </div>
+            <h2 className="mt-4 text-xl font-semibold tracking-tight">
+              {translate("trust." + id + ".title")}
+            </h2>
+            <p className="mt-2 max-w-sm text-[0.95rem] leading-6 text-muted-foreground">
+              {translate("trust." + id + ".description")}
+            </p>
+          </article>
+        ))}
       </section>
     </main>
   );
@@ -291,12 +282,14 @@ function VerificationResult({
 }) {
   const translate = useTranslations("VerifyCertificate");
 
+  const reduceMotion = useReducedMotion();
+
   if (isSubmitting) {
     return (
       <ResultShell resultKey="loading">
-        <div className="border bg-muted/30 p-5">
+        <div className="rounded-xl bg-secondary p-4">
           <div className="flex items-center gap-4">
-            <div className="flex size-10 shrink-0 items-center justify-center border bg-background">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background">
               <LoaderCircle className="size-4 animate-spin" />
             </div>
             <div>
@@ -314,7 +307,7 @@ function VerificationResult({
   if (result.status === "idle") {
     return (
       <ResultShell resultKey="idle">
-        <Alert className="rounded-[var(--sx-radius-card)] bg-muted/30 p-4 shadow-none">
+        <Alert className="rounded-xl border-transparent bg-secondary p-4 text-foreground shadow-none">
           <ShieldCheck className="size-4" />
           <AlertTitle>{translate("result.idle.title")}</AlertTitle>
           <AlertDescription>{translate("result.idle.description")}</AlertDescription>
@@ -353,36 +346,34 @@ function VerificationResult({
 
   return (
     <ResultShell resultKey="valid">
-      <div className="border border-emerald-200 bg-emerald-50/70">
+      <div className="overflow-hidden rounded-xl border border-emerald-200 bg-secondary">
         <div className="flex flex-col gap-4 border-b border-emerald-200 p-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex gap-3">
             <motion.div
-              initial={{ scale: 0.75, rotate: -12 }}
+              initial={reduceMotion ? false : { scale: 0.75, rotate: -12 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
-              className="flex size-10 shrink-0 items-center justify-center bg-emerald-600 text-white"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white"
             >
               <CheckCircle2 className="size-5" />
             </motion.div>
             <div>
-              <h3 className="font-semibold text-emerald-950">
-                {translate("result.valid.title")}
-              </h3>
+              <h3 className="font-semibold text-emerald-950">{translate("result.valid.title")}</h3>
               <p className="mt-1 text-sm leading-6 text-emerald-950/70">
                 {translate("result.valid.description")}
               </p>
             </div>
           </div>
-          <span className="w-fit border border-emerald-300 bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-900">
+          <span className="w-fit shrink-0 rounded-md border border-emerald-300 whitespace-nowrap bg-white px-2.5 py-1 text-xs font-semibold text-emerald-900">
             {translate("result.valid.badge")}
           </span>
         </div>
 
-        <div className="grid border-l border-t border-emerald-200 sm:grid-cols-2">
+        <div className="grid gap-px bg-emerald-200 sm:grid-cols-2">
           {details.map(({ icon: Icon, label, value }, index) => (
             <motion.div
               key={label}
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 0.06 + index * 0.045,
@@ -390,7 +381,7 @@ function VerificationResult({
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
-                "border-b border-r border-emerald-200 bg-white/75 p-4",
+                "min-w-0 bg-white p-4",
                 index === details.length - 1 && "sm:col-span-2"
               )}
             >
@@ -398,9 +389,7 @@ function VerificationResult({
                 <Icon className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                 <div className="min-w-0">
                   <p className="text-xs text-muted-foreground">{label}</p>
-                  <p className="mt-1 break-words font-medium text-emerald-950">
-                    {value}
-                  </p>
+                  <p className="mt-1 break-words font-medium text-emerald-950">{value}</p>
                 </div>
               </div>
             </motion.div>
@@ -411,28 +400,16 @@ function VerificationResult({
   );
 }
 
-function ResultShell({
-  children,
-  resultKey,
-}: {
-  children: React.ReactNode;
-  resultKey: string;
-}) {
+function ResultShell({ children, resultKey }: { children: React.ReactNode; resultKey: string }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={resultKey}
-        initial={
-          reduceMotion ? false : { opacity: 0, y: 10, filter: "blur(4px)" }
-        }
+        initial={reduceMotion ? false : { opacity: 0, y: 10, filter: "blur(4px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        exit={
-          reduceMotion
-            ? { opacity: 1 }
-            : { opacity: 0, y: -6, filter: "blur(3px)" }
-        }
+        exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -6, filter: "blur(3px)" }}
         transition={{
           duration: reduceMotion ? 0 : 0.28,
           ease: [0.22, 1, 0.36, 1],

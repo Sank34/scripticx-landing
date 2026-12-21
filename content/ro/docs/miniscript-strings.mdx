@@ -1,0 +1,48 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+
+## LEN, CHAR și SUBSTR
+
+În `"Braila"`, litera B este la poziția 0, iar ultima literă este la poziția 5. MiniScript+ numără punctele de cod Unicode, așa că și `"Brăila"` are lungimea 6.
+
+<HighlightedCodeBlock code={`city = "Brăila"
+PRINT LEN(city)
+PRINT CHAR(city, 2)
+PRINT SUBSTR(city, 1, 3)`} />
+
+- **LEN** întoarce lungimea, aici 6.
+- **CHAR** citește un caracter. La poziția 2 găsești „ă”. Ultima poziție validă este `LEN(city) - 1`.
+- **SUBSTR** primește poziția de început și numărul de caractere dorite. În exemplu obții „răi”. Dacă ceri mai multe caractere decât au rămas, primești textul până la final.
+
+## FIND
+
+`FIND` întoarce poziția primei apariții sau −1 dacă nu găsește textul. Poziția 0 este un rezultat valid.
+
+<HighlightedCodeBlock code={`file = "robot.msp"
+dot = FIND(file, ".")
+IF dot >= 0 THEN
+  PRINT SUBSTR(file, 0, dot)
+ELSE
+  PRINT file
+END`} />
+
+Programul afișează „robot”. Încearcă și „robot” fără extensie. Condiția împiedică folosirea lui −1 drept lungime.
+
+## LOWER, UPPER și STR
+
+| Expresie | Rezultat |
+| --- | --- |
+| `LOWER("Mousey")` | `"mousey"` |
+| `UPPER("Brăila")` | `"BRĂILA"` |
+| `STR(42)` | `"42"` |
+
+Pentru o căutare care ignoră diferența dintre litere mari și mici, scrie `FIND(LOWER("Robotrix"), "bot")`. Obții 2.
+
+## ORD și CHR
+
+`ORD("A")` întoarce codul Unicode 65. Invers, `CHR(65)` întoarce „A”. Pentru `ORD` ai nevoie de exact un caracter. Dacă ai un cuvânt, extrage prima literă cu `CHAR` înainte de conversie.
+
+<HighlightedCodeBlock code={`letter = CHAR("ABC", 0)
+PRINT ORD(letter)
+PRINT CHR(ORD(letter) + 1)`} />
+
+Pe ecran apar 65 și B.

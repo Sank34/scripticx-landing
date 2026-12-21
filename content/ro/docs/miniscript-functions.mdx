@@ -1,0 +1,57 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+
+## FUNCTION și RETURN
+
+Scrie numele funcției după `FUNCTION`, apoi parametrii între paranteze. Încheie blocul cu `END`. La apel, valorile ajung la parametri în ordinea în care le-ai scris.
+
+<HighlightedCodeBlock code={`FUNCTION price(count, unitPrice)
+  RETURN count * unitPrice
+END
+total = price(4, 3)
+PRINT total`} />
+
+Pentru patru caiete a câte 3 lei, `price(4, 3)` întoarce 12. Dacă schimbi prețul în 5, aceeași funcție întoarce 20. Doar linia cu `PRINT` afișează rezultatul.
+
+## Ieșirea dintr-o funcție
+
+`RETURN` încheie apelul imediat, chiar și în interiorul unei bucle. Exemplul caută prima cifră 7 de la stânga. Pozițiile încep de la zero.
+
+<HighlightedCodeBlock code={`FUNCTION firstSeven(text)
+  FOR i FROM 0 TO LEN(text) - 1
+    IF CHAR(text, i) == "7" THEN
+      RETURN i
+    END
+  END
+  RETURN -1
+END
+PRINT firstSeven("3177")
+PRINT firstSeven("123")`} />
+
+Rezultatele sunt 2 și −1. Fără ultimul `RETURN`, al doilea apel ar ajunge la final fără rezultat. Dacă folosești acel apel într-o expresie, primești mesajul `did not return a value`.
+
+Pentru aceeași căutare poți folosi direct [FIND](/docs/miniscript-strings#find).
+
+## Variabile locale
+
+<HighlightedCodeBlock code={`x = 9
+bonus = 2
+FUNCTION score(x)
+  points = x + bonus
+  RETURN points
+END
+PRINT score(3)
+PRINT x`} />
+
+Funcția citește variabila globală `bonus`, dar parametrul `x` are valoarea 3 în interiorul apelului. Pe ecran apar 5 și 9. Variabila `points` există doar în funcție.
+
+## Funcții numerice
+
+| Expresie | Rezultat | Ce face |
+| --- | --- | --- |
+| `ABS(-8)` | 8 | Valoarea absolută |
+| `INT(-2.8)` | −2 | Elimină partea fracționară |
+| `TRUNC(-2.8)` | −2 | La fel ca INT |
+| `FLOOR(-2.8)` | −3 | Rotunjește în jos |
+| `ROUND(2.86, 1)` | 2.9 | Păstrează o zecimală |
+
+La `ROUND`, al doilea argument este opțional. Fără el, obții un număr întreg. Pentru a înțelege diferența dintre `INT` și `FLOOR`, încearcă aceleași exemple cu 2.8 și cu −2.8.

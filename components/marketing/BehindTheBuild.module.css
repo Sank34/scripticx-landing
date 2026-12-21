@@ -1,0 +1,53 @@
+.mat {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1.48;
+  border-radius: 1rem;
+  background-color: #104c3c;
+  background-image: linear-gradient(#a7f3d023 1px, transparent 1px),
+    linear-gradient(90deg, #a7f3d023 1px, transparent 1px);
+  background-size: 4% 5.92%;
+  box-shadow: inset 0 0 0 2px #111f1c;
+}
+
+.paper {
+  position: relative;
+  box-shadow: 0 6px 16px #081f1c55;
+  outline: 2px solid white;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.photo:active { cursor: grabbing; }
+
+.mat[data-preview="false"] .photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #fffc 1px, transparent 1px), linear-gradient(#fffc 1px, transparent 1px);
+  background-size: calc(100% / 3) calc(100% / 3);
+}
+
+.mat[data-preview="true"] .paper {
+  transform: rotate(-4deg);
+  outline-width: clamp(6px, 1vw, 14px);
+  box-shadow: 4px 12px 24px #081f1caa;
+}
+
+.mat[data-preview="true"] .photo {
+  cursor: default;
+  touch-action: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper { transition: transform 280ms ease-out, outline-width 240ms ease-out; }
+}

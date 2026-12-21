@@ -1,5 +1,5 @@
 export type KnowledgeLocale = "en" | "ro";
-export type KnowledgeSection = "Learn" | "Developers" | "Trust" | "Legal";
+export type KnowledgeSection = "Learn" | "Language" | "Teachers" | "Education" | "Clients" | "Developers" | "Trust" | "Legal";
 
 export type KnowledgeArticleMeta = {
   slug: string;
@@ -29,59 +29,395 @@ type ArticleDefinition = Omit<
 
 const sectionLabels: Record<KnowledgeLocale, Record<KnowledgeSection, string>> = {
   en: {
-    Learn: "Learn",
+    Learn: "ScripticX Platform",
+    Language: "MiniScript+",
+    Teachers: "For teachers",
+    Education: "Education",
+    Clients: "For clients",
     Developers: "Developers",
-    Trust: "Trust",
+    Trust: "Security and privacy",
     Legal: "Legal",
   },
   ro: {
-    Learn: "Învață",
+    Learn: "Platforma ScripticX",
+    Language: "MiniScript+",
+    Teachers: "Pentru profesori",
+    Education: "Educație",
+    Clients: "Pentru clienți",
     Developers: "Dezvoltatori",
-    Trust: "Încredere",
+    Trust: "Siguranță și confidențialitate",
     Legal: "Legal",
   },
 };
 
 const articles: ArticleDefinition[] = [
   {
+    slug: "navigation",
+    href: "/docs/navigation",
+    section: "Learn",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Finding your way around",
+      description: "Find the editor, your next lesson and the class your teacher invited you to.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "sign-in", title: "Sign in" },
+        { id: "use-the-main-menu", title: "Use the main menu" }
+      ]
+    },
+    ro: {
+      title: "Cum navighezi pe platformă",
+      description: "De unde începi dacă vrei să scrii cod, să parcurgi o lecție sau să intri în clasă.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "intra-in-cont", title: "Intră în cont" },
+        { id: "meniul-platformei", title: "Meniul platformei" }
+      ]
+    }
+  },
+  {
     slug: "getting-started",
     href: "/docs",
     section: "Learn",
-    updatedIso: "2026-06-13",
+    updatedIso: "2026-12-21",
     en: {
-      title: "Getting started",
-      description: "Understand ScripticX and begin your first learning session.",
-      updated: "June 13, 2026",
-      readingTime: "4 min read",
+      title: "Your first program",
+      description: "Write a few lines of MiniScript+ and see the result in your browser.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
       headings: [
-        { id: "what-is-scripticx", title: "What is ScripticX?" },
-        { id: "your-first-session", title: "Your first session" },
-        { id: "how-learning-works", title: "How learning works" },
-        { id: "next-steps", title: "Next steps" },
+        { id: "open-the-editor", title: "Open the editor" },
+        { id: "write-and-run-the-code", title: "Write and run the code" },
+        { id: "make-a-change", title: "Make a change" }
+      ]
+    },
+    ro: {
+      title: "Primul tău program",
+      description: "Scrie câteva linii de MiniScript+ și vezi imediat rezultatul în browser.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "deschide-editorul", title: "Deschide editorul" },
+        { id: "scrie-si-ruleaza-codul", title: "Scrie și rulează codul" },
+        { id: "incearca-o-schimbare", title: "Încearcă o schimbare" }
+      ]
+    }
+  },
+  {
+    slug: "editor",
+    href: "/docs/editor",
+    section: "Learn",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Using the code editor",
+      description: "Work with files, run your code and follow variable changes one step at a time.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "files-and-output", title: "Files and output" },
+        { id: "step-through-a-loop", title: "Step through a loop" }
+      ]
+    },
+    ro: {
+      title: "Editorul de cod",
+      description: "Cum lucrezi cu fișiere, rulezi un program și urmărești valorile variabilelor.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "fisiere-si-rezultate", title: "Fișiere și rezultate" },
+        { id: "urmareste-o-bucla-pas-cu-pas", title: "Urmărește o buclă pas cu pas" }
+      ]
+    }
+  },
+  {
+    slug: "live-share",
+    href: "/docs/live-share",
+    section: "Learn",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Pair programming with Live Share",
+      description: "Edit the same file together from two different computers.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "invite-a-teammate", title: "Invite a teammate" },
+        { id: "take-turns", title: "Take turns" }
+      ]
+    },
+    ro: {
+      title: "Cum lucrezi cu un coleg în Live Share",
+      description: "Scrieți și testați cod în același fișier, fiecare de la calculatorul lui.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "invita-un-coleg", title: "Invită un coleg" },
+        { id: "impartiti-munca", title: "Împărțiți munca" }
+      ]
+    }
+  },
+  {
+    slug: "profile",
+    href: "/docs/profile",
+    section: "Learn",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Profile and Rewards Shop",
+      description: "Check your progress and equip a reward from your inventory.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "find-your-activity", title: "Find your activity" },
+        { id: "using-the-rewards-shop", title: "Using the Rewards Shop" }
+      ]
+    },
+    ro: {
+      title: "Profil și Rewards Shop",
+      description: "Unde îți vezi progresul și cum folosești punctele din magazin.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "gaseste-activitatea-ta", title: "Găsește activitatea ta" },
+        { id: "cum-folosesti-rewards-shop", title: "Cum folosești Rewards Shop" }
+      ]
+    }
+  },
+  {
+    slug: "shortcuts",
+    href: "/docs/shortcuts",
+    section: "Learn",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Keyboard shortcuts",
+      description: "Default keys for search, Run, Submit and navigation, plus how to change them.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "navigation", title: "Navigation" },
+        { id: "run-and-submit", title: "Run and submit" },
+        { id: "inside-the-search-menu", title: "Inside the search menu" },
+        { id: "change-a-shortcut", title: "Change a shortcut" },
       ],
     },
     ro: {
-      title: "Primii pași",
-      description: "Descoperă ScripticX și începe prima sesiune de învățare.",
-      updated: "13 iunie 2026",
-      readingTime: "4 min de citit",
+      title: "Scurtături de tastatură",
+      description: "Tastele pentru căutare, Run, Submit și navigare și cum le poți schimba.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
       headings: [
-        { id: "ce-este-scripticx", title: "Ce este ScripticX?" },
-        { id: "prima-ta-sesiune", title: "Prima ta sesiune" },
-        { id: "cum-functioneaza-invatarea", title: "Cum funcționează învățarea" },
-        { id: "pasii-urmatori", title: "Pașii următori" },
+        { id: "navigare", title: "Navigare" },
+        { id: "rulare-si-trimitere", title: "Rulare și trimitere" },
+        { id: "in-meniul-de-cautare", title: "În meniul de căutare" },
+        { id: "cum-schimbi-o-combinatie", title: "Cum schimbi o combinație" },
       ],
     },
   },
   {
+    slug: "troubleshooting",
+    href: "/docs/troubleshooting",
+    section: "Learn",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Troubleshooting",
+      description: "Check a failed submission, find missing work or fix an invitation error.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "wrong-answer", title: "Wrong Answer" },
+        { id: "time-limit-exceeded", title: "Time Limit Exceeded" },
+        { id: "missing-or-closed-assignment", title: "Missing or closed assignment" },
+        { id: "invalid-invitation-code", title: "Invalid invitation code" },
+        { id: "missing-project", title: "Missing project" },
+      ],
+    },
+    ro: {
+      title: "Probleme frecvente și soluții",
+      description: "Cum verifici o soluție respinsă, o invitație sau o temă care lipsește.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "wrong-answer", title: "Wrong Answer" },
+        { id: "time-limit-exceeded", title: "Time Limit Exceeded" },
+        { id: "nu-gasesc-tema-sau-nu-o-pot-trimite", title: "Nu găsesc tema sau nu o pot trimite" },
+        { id: "codul-de-invitatie-nu-functioneaza", title: "Codul de invitație nu funcționează" },
+        { id: "nu-gasesc-proiectul", title: "Nu găsesc proiectul" },
+      ],
+    },
+  },
+  {
+    slug: "education",
+    href: "/docs/education",
+    section: "Education",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Lessons and quizzes",
+      description: "Find your first MiniScript+ lesson and check your understanding with a quiz.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "choose-a-lesson", title: "Choose a lesson" },
+        { id: "from-example-to-quiz", title: "From example to quiz" }
+      ]
+    },
+    ro: {
+      title: "Lecții și quizuri",
+      description: "Găsește prima lecție de MiniScript+ și verifică ce ai înțeles la final.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "alege-o-lectie", title: "Alege o lecție" },
+        { id: "de-la-exemplu-la-quiz", title: "De la exemplu la quiz" }
+      ]
+    }
+  },
+  {
+    slug: "problems",
+    href: "/docs/problems",
+    section: "Education",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Submitting a solution",
+      description: "Find a problem, test your code and inspect a previous submission.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "find-a-problem", title: "Find a problem" },
+        { id: "write-and-test-your-solution", title: "Write and test your solution" },
+        { id: "check-your-submission", title: "Check your submission" }
+      ]
+    },
+    ro: {
+      title: "Cum trimiți o soluție",
+      description: "Alege o problemă, testează codul și verifică în istoric ce ai trimis.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "gaseste-o-problema", title: "Găsește o problemă" },
+        { id: "scrie-si-testeaza-solutia", title: "Scrie și testează soluția" },
+        { id: "verifica-ce-ai-trimis", title: "Verifică ce ai trimis" }
+      ]
+    }
+  },
+  {
+    slug: "homework",
+    href: "/docs/homework",
+    section: "Education",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Joining a class and turning in homework",
+      description: "Use your teacher’s invitation code and check each submission before the deadline.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "join-with-a-code", title: "Join with a code" },
+        { id: "solve-each-problem", title: "Solve each problem" },
+        { id: "revise-a-solution", title: "Revise a solution" }
+      ]
+    },
+    ro: {
+      title: "Cum intri în clasă și predai tema",
+      description: "Folosește codul primit de la profesor și verifică fiecare problemă înainte de termen.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "intra-cu-un-cod", title: "Intră cu un cod" },
+        { id: "rezolva-fiecare-problema", title: "Rezolvă fiecare problemă" },
+        { id: "corecteaza-o-solutie", title: "Corectează o soluție" }
+      ]
+    }
+  },
+  {
+    slug: "competitions",
+    href: "/docs/competitions",
+    section: "Education",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Entering competitions",
+      description: "Check the registration deadline, join a contest and submit from the arena.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "check-registration", title: "Check registration" },
+        { id: "use-an-invitation", title: "Use an invitation" },
+        { id: "work-in-the-arena", title: "Work in the arena" }
+      ]
+    },
+    ro: {
+      title: "Înscrierea la competiții",
+      description: "Verifică termenul, înscrie-te și trimite soluțiile din arena concursului.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "verifica-inscrierile", title: "Verifică înscrierile" },
+        { id: "daca-ai-o-invitatie", title: "Dacă ai o invitație" },
+        { id: "lucreaza-in-concurs", title: "Lucrează în concurs" }
+      ]
+    }
+  },
+  {
+    slug: "teachers",
+    href: "/docs/teachers",
+    section: "Teachers",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Creating a class",
+      description: "Set up your class, invite students and find their assignments and resources.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "create-the-class", title: "Create the class" },
+        { id: "invite-students", title: "Invite students" }
+      ]
+    },
+    ro: {
+      title: "Cum creezi o clasă",
+      description: "Creează clasa, invită elevii și găsește materialele și temele grupei.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "creeaza-clasa", title: "Creează clasa" },
+        { id: "invita-elevii", title: "Invită elevii" }
+      ]
+    }
+  },
+  {
+    slug: "assignments",
+    href: "/docs/assignments",
+    section: "Teachers",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Assignments and grading",
+      description: "Choose problems, set deadlines and give students feedback on their code.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "prepare-the-assignment", title: "Prepare the assignment" },
+        { id: "set-submission-rules", title: "Set submission rules" },
+        { id: "review-solutions", title: "Review solutions" }
+      ]
+    },
+    ro: {
+      title: "Teme și evaluare",
+      description: "Alege exercițiile, stabilește termenul și lasă feedback pentru fiecare elev.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "pregateste-tema", title: "Pregătește tema" },
+        { id: "stabileste-cand-se-poate-lucra", title: "Stabilește când se poate lucra" },
+        { id: "evalueaza-solutiile", title: "Evaluează soluțiile" }
+      ]
+    }
+  },
+  {
     slug: "miniscript",
     href: "/docs/miniscript",
-    section: "Learn",
-    updatedIso: "2026-09-01",
+    section: "Language",
+    updatedIso: "2026-12-21",
     en: {
-      title: "MiniScript+ basics",
-      description: "Learn the core syntax of the language used on ScripticX.",
-      updated: "September 1, 2026",
+      title: "MiniScript+ Language Reference",
+      description: "Syntax, operators, control flow and examples you can run in the editor.",
+      updated: "December 21, 2026",
       readingTime: "13 min read",
       headings: [
         { id: "how-a-program-runs", title: "How a program runs" },
@@ -97,9 +433,9 @@ const articles: ArticleDefinition[] = [
       ],
     },
     ro: {
-      title: "Bazele MiniScript+",
-      description: "Învață sintaxa de bază a limbajului folosit pe ScripticX.",
-      updated: "1 septembrie 2026",
+      title: "MiniScript+ · Referința limbajului",
+      description: "Sintaxă, operatori, condiții și bucle, cu exemple pe care le poți rula în editor.",
+      updated: "21 decembrie 2026",
       readingTime: "13 min de citit",
       headings: [
         { id: "cum-ruleaza-un-program", title: "Cum rulează un program" },
@@ -116,44 +452,154 @@ const articles: ArticleDefinition[] = [
     },
   },
   {
-    slug: "api",
-    href: "/docs/api",
-    section: "Developers",
-    updatedIso: "2026-06-13",
+    slug: "miniscript-functions",
+    href: "/docs/miniscript-functions",
+    section: "Language",
+    updatedIso: "2026-12-21",
     en: {
-      title: "API overview",
-      description: "Plan integrations with the future ScripticX public API.",
-      updated: "June 13, 2026",
-      readingTime: "3 min read",
+      title: "Functions and return values",
+      description: "Define functions, use local variables and round numbers.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
       headings: [
-        { id: "api-status", title: "API status" },
-        { id: "design-principles", title: "Design principles" },
-        { id: "planned-resources", title: "Planned resources" },
-        { id: "updates", title: "Updates" },
+        { id: "function-and-return", title: "FUNCTION and RETURN" },
+        { id: "returning-early", title: "Returning early" },
+        { id: "local-variables", title: "Local variables" },
+        { id: "numeric-functions", title: "Numeric functions" },
       ],
     },
     ro: {
-      title: "Prezentare API",
-      description: "Planifică integrări cu viitorul API public ScripticX.",
-      updated: "13 iunie 2026",
-      readingTime: "3 min de citit",
+      title: "Funcții și valori returnate",
+      description: "Cum definești o funcție, folosești variabile locale și rotunjești numere.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
       headings: [
-        { id: "starea-api-ului", title: "Starea API-ului" },
-        { id: "principii-de-design", title: "Principii de design" },
-        { id: "resurse-planificate", title: "Resurse planificate" },
-        { id: "actualizari", title: "Actualizări" },
+        { id: "function-si-return", title: "FUNCTION și RETURN" },
+        { id: "iesirea-dintr-o-functie", title: "Ieșirea dintr-o funcție" },
+        { id: "variabile-locale", title: "Variabile locale" },
+        { id: "functii-numerice", title: "Funcții numerice" },
       ],
     },
+  },
+  {
+    slug: "miniscript-strings",
+    href: "/docs/miniscript-strings",
+    section: "Language",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Working with strings",
+      description: "Find, extract and convert characters in MiniScript+.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "len-char-and-substr", title: "LEN, CHAR and SUBSTR" },
+        { id: "find", title: "FIND" },
+        { id: "lower-upper-and-str", title: "LOWER, UPPER and STR" },
+        { id: "ord-and-chr", title: "ORD and CHR" },
+      ],
+    },
+    ro: {
+      title: "Șiruri de caractere",
+      description: "Cum cauți, extragi și transformi caractere în MiniScript+.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "len-char-si-substr", title: "LEN, CHAR și SUBSTR" },
+        { id: "find", title: "FIND" },
+        { id: "lower-upper-si-str", title: "LOWER, UPPER și STR" },
+        { id: "ord-si-chr", title: "ORD și CHR" },
+      ],
+    },
+  },
+  {
+    slug: "certificates",
+    href: "/docs/certificates",
+    section: "Education",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Verify a certificate",
+      description: "All you need is the code on the certificate. No account required.",
+      updated: "December 21, 2026",
+      readingTime: "1 min read",
+      headings: [
+        { id: "check-the-code", title: "Check the code" },
+        { id: "if-theres-no-match", title: "If there’s no match" }
+      ]
+    },
+    ro: {
+      title: "Cum verifici un certificat",
+      description: "Ai nevoie doar de codul de pe certificat. Poți face verificarea fără cont.",
+      updated: "21 decembrie 2026",
+      readingTime: "1 min de citit",
+      headings: [
+        { id: "verifica-numarul", title: "Verifică numărul" },
+        { id: "daca-nu-gasesti-certificatul", title: "Dacă nu găsești certificatul" }
+      ]
+    }
+  },
+  {
+    slug: "clients",
+    href: "/docs/clients",
+    section: "Clients",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "From quote to handover",
+      description: "What to include in a quote request and where to find files in the client portal.",
+      updated: "December 21, 2026",
+      readingTime: "2 min read",
+      headings: [
+        { id: "request-a-quote", title: "Request a quote" },
+        { id: "follow-your-project-in-the-portal", title: "Follow your project in the portal" },
+        { id: "handover-and-maintenance", title: "Handover and maintenance" }
+      ]
+    },
+    ro: {
+      title: "De la ofertă la predarea proiectului",
+      description: "Ce să incluzi în cererea de ofertă și unde găsești fișierele în portalul de client.",
+      updated: "21 decembrie 2026",
+      readingTime: "2 min de citit",
+      headings: [
+        { id: "cere-o-oferta", title: "Cere o ofertă" },
+        { id: "urmareste-proiectul-in-portal", title: "Urmărește proiectul în portal" },
+        { id: "predare-si-mentenanta", title: "Predare și mentenanță" }
+      ]
+    }
+  },
+  {
+    slug: "api",
+    href: "/docs/api",
+    section: "Developers",
+    updatedIso: "2026-12-21",
+    en: {
+      title: "Can I use the ScripticX API?",
+      description: "What to do if you want to connect an app to ScripticX.",
+      updated: "December 21, 2026",
+      readingTime: "1 min read",
+      headings: [
+        { id: "availability", title: "Availability" },
+        { id: "suggest-an-integration", title: "Suggest an integration" }
+      ]
+    },
+    ro: {
+      title: "Pot folosi API-ul ScripticX?",
+      description: "Ce poți face acum dacă vrei să conectezi o aplicație la ScripticX.",
+      updated: "21 decembrie 2026",
+      readingTime: "1 min de citit",
+      headings: [
+        { id: "disponibilitate", title: "Disponibilitate" },
+        { id: "propune-o-integrare", title: "Propune o integrare" }
+      ]
+    }
   },
   {
     slug: "security",
     href: "/trust",
     section: "Trust",
-    updatedIso: "2026-06-13",
+    updatedIso: "2026-12-21",
     en: {
       title: "Security at ScripticX",
       description: "How we approach platform safety and vulnerability reports.",
-      updated: "June 13, 2026",
+      updated: "December 21, 2026",
       readingTime: "4 min read",
       headings: [
         { id: "our-approach", title: "Our approach" },
@@ -165,7 +611,7 @@ const articles: ArticleDefinition[] = [
     ro: {
       title: "Securitatea la ScripticX",
       description: "Cum abordăm siguranța platformei și raportarea vulnerabilităților.",
-      updated: "13 iunie 2026",
+      updated: "21 decembrie 2026",
       readingTime: "4 min de citit",
       headings: [
         { id: "abordarea-noastra", title: "Abordarea noastră" },
@@ -179,11 +625,11 @@ const articles: ArticleDefinition[] = [
     slug: "privacy-principles",
     href: "/trust/privacy",
     section: "Trust",
-    updatedIso: "2026-06-13",
+    updatedIso: "2026-12-21",
     en: {
       title: "Privacy principles",
       description: "The principles guiding how ScripticX treats personal data.",
-      updated: "June 13, 2026",
+      updated: "December 21, 2026",
       readingTime: "4 min read",
       headings: [
         { id: "data-minimization", title: "Data minimization" },
@@ -195,7 +641,7 @@ const articles: ArticleDefinition[] = [
     ro: {
       title: "Principii de confidențialitate",
       description: "Principiile după care ScripticX tratează datele personale.",
-      updated: "13 iunie 2026",
+      updated: "21 decembrie 2026",
       readingTime: "4 min de citit",
       headings: [
         { id: "minimizarea-datelor", title: "Minimizarea datelor" },
@@ -248,11 +694,11 @@ const articles: ArticleDefinition[] = [
     slug: "terms",
     href: "/legal/terms",
     section: "Legal",
-    updatedIso: "2026-06-13",
+    updatedIso: "2026-12-21",
     en: {
       title: "Terms of Service",
       description: "The terms that apply when using ScripticX.",
-      updated: "June 13, 2026",
+      updated: "December 21, 2026",
       readingTime: "8 min read",
       headings: [
         { id: "using-scripticx", title: "Using ScripticX" },
@@ -265,7 +711,7 @@ const articles: ArticleDefinition[] = [
     ro: {
       title: "Termeni și condiții",
       description: "Termenii aplicabili atunci când folosești ScripticX.",
-      updated: "13 iunie 2026",
+      updated: "21 decembrie 2026",
       readingTime: "8 min de citit",
       headings: [
         { id: "utilizarea-scripticx", title: "Utilizarea ScripticX" },
@@ -280,11 +726,11 @@ const articles: ArticleDefinition[] = [
     slug: "cookies",
     href: "/legal/cookies",
     section: "Legal",
-    updatedIso: "2026-06-13",
+    updatedIso: "2026-12-21",
     en: {
       title: "Cookie Policy",
       description: "What cookies ScripticX uses and why.",
-      updated: "June 13, 2026",
+      updated: "December 21, 2026",
       readingTime: "4 min read",
       headings: [
         { id: "what-are-cookies", title: "What are cookies?" },
@@ -296,7 +742,7 @@ const articles: ArticleDefinition[] = [
     ro: {
       title: "Politica privind cookie-urile",
       description: "Ce cookie-uri folosește ScripticX și de ce.",
-      updated: "13 iunie 2026",
+      updated: "21 decembrie 2026",
       readingTime: "4 min de citit",
       headings: [
         { id: "ce-sunt-cookie-urile", title: "Ce sunt cookie-urile?" },
@@ -310,11 +756,11 @@ const articles: ArticleDefinition[] = [
     slug: "acceptable-use",
     href: "/legal/acceptable-use",
     section: "Legal",
-    updatedIso: "2026-06-13",
+    updatedIso: "2026-12-21",
     en: {
       title: "Acceptable Use Policy",
       description: "Rules that keep ScripticX safe and useful for everyone.",
-      updated: "June 13, 2026",
+      updated: "December 21, 2026",
       readingTime: "5 min read",
       headings: [
         { id: "be-respectful", title: "Be respectful" },
@@ -326,7 +772,7 @@ const articles: ArticleDefinition[] = [
     ro: {
       title: "Politica de utilizare acceptabilă",
       description: "Reguli care păstrează ScripticX sigur și util pentru toți.",
-      updated: "13 iunie 2026",
+      updated: "21 decembrie 2026",
       readingTime: "5 min de citit",
       headings: [
         { id: "respecta-i-pe-ceilalti", title: "Respectă-i pe ceilalți" },
@@ -337,24 +783,6 @@ const articles: ArticleDefinition[] = [
     },
   },
 ];
-
-const sectionDescriptions: Record<
-  KnowledgeLocale,
-  Record<KnowledgeSection, string>
-> = {
-  en: {
-    Learn: "Platform guides and MiniScript+ fundamentals.",
-    Developers: "Technical resources and API documentation.",
-    Trust: "Security, privacy principles, and responsible disclosure.",
-    Legal: "Policies and terms for using ScripticX.",
-  },
-  ro: {
-    Learn: "Ghiduri pentru platformă și bazele MiniScript+.",
-    Developers: "Resurse tehnice și documentație API.",
-    Trust: "Securitate, confidențialitate și raportare responsabilă.",
-    Legal: "Politici și termeni pentru utilizarea ScripticX.",
-  },
-};
 
 export function normalizeKnowledgeLocale(locale: string): KnowledgeLocale {
   return locale === "ro" ? "ro" : "en";
@@ -370,10 +798,9 @@ export function getKnowledgeArticles(locale: string): KnowledgeArticleMeta[] {
 
 export function getKnowledgeSections(locale: string) {
   const normalized = normalizeKnowledgeLocale(locale);
-  return (["Learn", "Developers", "Trust", "Legal"] as const).map((section) => ({
+  return (["Learn", "Education", "Teachers", "Language", "Clients", "Developers", "Trust", "Legal"] as const).map((section) => ({
     id: section,
     title: sectionLabels[normalized][section],
-    description: sectionDescriptions[normalized][section],
   }));
 }
 

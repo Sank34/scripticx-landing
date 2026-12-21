@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { useLocale } from "next-intl";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -19,12 +20,12 @@ type CodeToken = {
 };
 
 const KEYWORDS = new Set([
-  "AND", "DIV", "ELSE", "END", "FALSE", "FOR", "IF", "INPUT", "MOD",
+  "AND", "DIV", "ELSE", "END", "FALSE", "FOR", "FROM", "FUNCTION", "INCR", "RETURN", "IF", "INPUT", "MOD",
   "NOT", "OR", "PRINT", "STEP", "THEN", "TO", "TRUE", "WHILE",
 ]);
 
 const FUNCTIONS = new Set([
-  "ABS", "CEIL", "FLOOR", "INT", "MAX", "MIN", "ROUND", "SQRT", "TRUNC",
+  "ABS", "LEN", "FLOOR", "INT", "ROUND", "TRUNC", "CHAR", "SUBSTR", "FIND", "ORD", "CHR", "LOWER", "UPPER", "STR",
 ]);
 
 function getTokenClass(kind: TokenKind) {
@@ -112,39 +113,43 @@ export function HighlightedCodeBlock({
   code: string;
   languageLabel?: string;
 }) {
+  const ro = useLocale() === "ro";
   const [copied, setCopied] = useState(false);
   const lines = code.replace(/\s+$/, "").split("\n");
 
   async function handleCopy() {
-    setCopied(true);
     try {
       await navigator.clipboard.writeText(code);
     } catch {
-      // The visual feedback remains useful when clipboard access is restricted.
+      return;
     }
+    setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
   }
 
   return (
     <div className="mt-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 text-sm shadow-md">
       <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-3 py-2.5 sm:px-4">
-        <div className="flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-red-400" />
-          <span className="size-2.5 rounded-full bg-yellow-400" />
-          <span className="size-2.5 rounded-full bg-green-500" />
-          <span className="ml-2 text-xs font-medium text-zinc-400">
-            {languageLabel}
-          </span>
-        </div>
+        <span className="text-xs font-medium text-zinc-300 max-sm:[&:has(+a)]:hidden">{languageLabel === "text" ? (ro ? "Rezultat" : "Output") : languageLabel}</span>
+        {languageLabel === "MiniScript+" && (
+          <a
+            href={`https://platform.scripticx.org/editor?language=msp&code=${encodeURIComponent(code)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-1 text-xs font-medium text-[#93efcc] hover:underline sm:ml-auto sm:mr-3"
+          >
+            {ro ? "Deschide în editor" : "Open in editor"} <ArrowUpRight aria-hidden size={14} />
+          </a>
+        )}
         <Button
           type="button"
           size="sm"
           variant="ghost"
-          className="h-7 gap-1.5 px-2 text-xs text-zinc-300 hover:bg-zinc-800 hover:text-white"
+          className="h-10 gap-1.5 px-2 text-xs text-zinc-300 hover:bg-zinc-800 hover:text-white"
           onClick={handleCopy}
         >
           {copied ? <Check size={13} /> : <Copy size={13} />}
-          {copied ? "Copied" : "Copy"}
+          {copied ? (ro ? "Copiat" : "Copied") : (ro ? "Copiază" : "Copy")}
         </Button>
       </div>
       <pre className="max-h-[360px] overflow-auto p-0 font-mono text-[13px] leading-7 [scrollbar-width:thin]">

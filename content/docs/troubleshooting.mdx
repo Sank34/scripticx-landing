@@ -1,0 +1,43 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+
+## Wrong Answer
+
+Open **Submissions** on the [problem page](/docs/problems) and check the last submitted version. If you only fixed the code in the editor, the judge still has the previous version.
+
+Run the sample input and compare the output line by line. If the problem asks for a number, print only the number. Then try a case the sample misses.
+
+For example, try finding the larger of −8 and −3. If you initialise the maximum to 0, neither value will replace it. Start with the first input instead.
+
+<HighlightedCodeBlock code={`INPUT a
+INPUT b
+best = a
+IF b > best THEN
+  best = b
+END
+PRINT best`} />
+
+The correct answer is −3. Try two equal numbers before resubmitting.
+
+## Time Limit Exceeded
+
+If your program runs out of time, start with a small input. Choose **Step through** in **Run and debug** and watch the variable in the loop condition.
+
+- If it stays the same, check that every branch updates it, including ELSE.
+- If small cases finish, estimate the work for the largest allowed input. Two nested loops of 10,000 steps each can run the inner block 100 million times.
+- In MiniScript+, **Possible infinite loop detected** means the program exceeded its step budget. Even a finite loop can reach it. Check the [interpreter limits](/docs/miniscript#errors-and-limits).
+
+## Missing or closed assignment
+
+Open **My classes**, check the class name and select **Assignments**. If the assignment is missing, ask your teacher whether it was published for your group and whether its start time has passed.
+
+If you can read the assignment but can’t resubmit, check the deadline and **Attempts**. **Synced** confirms that your draft was saved. After [submitting homework](/docs/homework), look for **Submitted** next to each problem.
+
+## Invalid invitation code
+
+Use **Join class** for a [class](/docs/homework). For a [competition](/docs/competitions), open the contest and use **Invite code**. Paste the code without extra spaces. **Joined** means you’re already registered. If registration has closed, contact the organiser.
+
+## Missing project
+
+If you still see your code, copy it into a local file before reloading. Check the account email and active file name in **Explorer**. If you used [Live Share](/docs/live-share), ask the session host to open the project.
+
+If the problem persists, check [service status](https://status.scripticx.org). When you [contact us](/contact), include the page, approximate time, browser and error message. Hide passwords and invitation codes in screenshots.

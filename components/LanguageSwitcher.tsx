@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { languageSettings, type SiteLocale } from "@/config/languages";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 function persistLocale(locale: SiteLocale) {
   document.cookie = `${languageSettings.cookieName}=${locale}; path=/; max-age=${languageSettings.cookieMaxAgeSeconds}; samesite=lax`;
@@ -27,22 +28,24 @@ export default function LanguageSwitcher() {
 
   return (
     <div
-      className="inline-flex h-8 items-center rounded-lg border bg-background p-0.5 text-xs"
+      className="inline-flex items-center bg-background text-xs"
       aria-label="Language"
     >
       {languageSettings.supportedLocales.map((option) => (
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           key={option}
           type="button"
           onClick={() => setLocale(option)}
           aria-pressed={locale === option}
           className={cn(
-            "h-6 rounded-md px-2 font-medium uppercase text-muted-foreground transition-colors",
-            locale === option && "bg-muted text-foreground",
+            "size-11 cursor-pointer rounded-full text-xs uppercase text-muted-foreground",
+            locale === option && "bg-muted font-bold text-foreground",
           )}
         >
           {option}
-        </button>
+        </Button>
       ))}
     </div>
   );

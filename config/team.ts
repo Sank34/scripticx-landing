@@ -13,7 +13,7 @@ export const teamMembers: readonly TeamMember[] = [
     name: "Catalina Nedelea",
     roles: ["marketing", "finance"],
     image: "/team/Catalina-Nedelea.jpg",
-    email: "catalina@scripticx.org",
+    email: "cata@scripticx.org",
     linkedin:
       "https://www.linkedin.com/in/c%C4%83t%C4%83lina-ioana-nedelea-a6928a426/",
   },
@@ -22,7 +22,7 @@ export const teamMembers: readonly TeamMember[] = [
     name: "Andrei Lascu",
     roles: ["development", "publicRelationsEvents", "designScientific"],
     image: "/team/Andrei-Lascu-new.png",
-    email: "andrei.lascu.info@gmail.com",
+    email: "sanke@scripticx.org",
     linkedin: "https://www.linkedin.com/in/andrei-lascu-ba561a371/",
   },
   {

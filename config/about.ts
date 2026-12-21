@@ -6,6 +6,7 @@ export const aboutContent: Record<
     metadata: { title: string; description: string };
     eyebrow: string;
     title: string;
+    story: { title: string; paragraphs: string[] };
     facts: { founded: string; foundedValue: string; founder: string; location: string; locationValue: string };
     parts: {
       title: string;
@@ -21,10 +22,19 @@ export const aboutContent: Record<
     metadata: {
       title: "About ScripticX",
       description:
-        "What ScripticX is: an organization from Brăila, Romania, founded in February 2026, with an Education Center, a web development studio for clients and the ScripticX learning platform.",
+        "Meet the team behind ScripticX and see how a high school project in Brăila grew into a company.",
     },
     eyebrow: "About",
     title: "About ScripticX",
+    story: {
+      title: "How ScripticX started",
+      paragraphs: [
+        "ScripticX started at a high school in Brăila. MiniScript+, a programming language created for a final computer science project, went on to win several awards at competitions.",
+        "Next came a code editor where students could write and run MiniScript+ programs in their browsers. Over time, that editor grew into the ScripticX learning platform.",
+        "Every workshop and activity we ran with students helped shape ScripticX. In February 2026, the project became a company, fulfilling a childhood dream for our founder.",
+        "The project brought our team together. We all want to help kids go from writing their first lines of code to building projects of their own.",
+      ],
+    },
     facts: {
       founded: "Founded",
       foundedValue: "February 2026",
@@ -88,10 +98,19 @@ export const aboutContent: Record<
     metadata: {
       title: "Despre ScripticX",
       description:
-        "Ce este ScripticX: o organizație din Brăila, înființată în februarie 2026, cu un Centru Educațional, servicii de dezvoltare web pentru clienți și platforma de învățare ScripticX.",
+        "Cunoaște echipa ScripticX și află cum un proiect de atestat din Brăila a devenit o companie.",
     },
     eyebrow: "Despre",
     title: "Despre ScripticX",
+    story: {
+      title: "Cum a apărut ScripticX",
+      paragraphs: [
+        "Povestea ScripticX a început la un liceu din Brăila, cu MiniScript+, un limbaj de programare creat pentru atestatul la informatică. Proiectul a câștigat mai multe premii la concursurile la care a fost prezentat.",
+        "A urmat un editor de cod în care elevii puteau scrie și rula programe în MiniScript+ direct în browser. În timp, editorul a devenit platforma educațională ScripticX.",
+        "ScripticX a prins contur cu fiecare atelier și fiecare activitate alături de elevi. În februarie 2026, proiectul a devenit o companie. Pentru fondatorul nostru, a fost împlinirea unui vis din copilărie.",
+        "În jurul proiectului s-a format echipa de azi. Ne unește dorința de a-i ajuta pe copii să treacă de la primele linii de cod la propriile proiecte.",
+      ],
+    },
     facts: {
       founded: "Înființat",
       foundedValue: "Februarie 2026",

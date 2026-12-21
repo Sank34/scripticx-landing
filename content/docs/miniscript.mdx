@@ -1,18 +1,11 @@
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
+
 import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
 
-<Callout title="Learn by changing the examples">
-  Run each example in the ScripticX editor, then change one value and predict
-  the result before running it again. Every program on this page was executed
-  against the MiniScript+ interpreter, and the outputs shown are the real ones.
-</Callout>
+A MiniScript+ program can be as short as `PRINT "Hello"`. Try the examples in the [editor](https://platform.scripticx.org/editor) and change one value at a time.
 
-MiniScript+ (`.msp`) is the teaching language built into ScripticX. It keeps
-syntax intentionally compact so beginners can focus on reasoning and problem
-solving instead of punctuation.
-
-The whole language is seven statements: `PRINT`, `INPUT`, assignment, `IF`,
-`ELSE`, `END`, `WHILE`, plus expressions. There are no arrays and no
-user-defined functions (coming soon :>).
+- [Quick reference](#quick-reference) · [Operators](#expressions-and-operators) · [Errors](#errors-and-limits)
+- [Functions and return values](/docs/miniscript-functions) · [Working with strings](/docs/miniscript-strings)
 
 ## How a program runs
 
@@ -183,8 +176,7 @@ always return a boolean. Empty text and `0` count as false.
 
 ## Built-in functions
 
-Five functions exist. Arguments must be numbers, and names are
-case-insensitive.
+These functions work with numbers. For strings, try `PRINT LEN("Mousey")`. It prints `6`.
 
 | Call | Result | Example |
 | --- | --- | --- |
@@ -337,11 +329,37 @@ PRINT "Sum " + total`} />
 Note the shape: read once before the loop, then read again at the end of the
 body. That way the condition always has a fresh value to test.
 
+### When to use FOR
+
+Use `FOR` when you know both ends of a range. Both bounds are included. With `INCR -2`, this example prints 6, 4, 2 and 0.
+
+<HighlightedCodeBlock code={`FOR i FROM 6 TO 0 INCR -2
+  PRINT i
+END`} />
+
+### Write a function
+
+Give a calculation a name so you can reuse it. `RETURN` passes the result back to the caller. Here the two calls print 12 and 20.
+
+<HighlightedCodeBlock code={`FUNCTION doubleValue(n)
+  RETURN n * 2
+END
+PRINT doubleValue(6)
+PRINT doubleValue(10)`} />
+
+### Trace the counter
+
+Open [Count upward](https://platform.scripticx.org/examples/loops). Why doesn’t it print `5`?
+
+<GuideFigure screen="loops" alt="The counter in counter.msp" />
+
+- **WHILE** — The condition runs before each pass. The loop stops when counter reaches 5.
+- **Open in editor** — The counter changes after printing. Move this line above PRINT and try again.
+- **Expected result** — Originally you see 0, 1, 2, 3, 4. After the change you’ll see 1, 2, 3, 4, 5.
+
 ## Errors and limits
 
-**A program may execute at most 1000 instructions.** Passing that stops the run
-with `Possible infinite loop detected`. A simple counting loop spends about
-three instructions per pass, so roughly 330 iterations is the ceiling. 
+The default limit is 1,000 steps. If you see `Possible infinite loop detected`, check the loop condition and the number of steps per iteration. A finite loop can exceed the limit too. See [how to check a loop](/docs/troubleshooting#time-limit-exceeded).
 
 Errors report the line that failed. The most common ones:
 
@@ -355,8 +373,8 @@ Errors report the line that failed. The most common ones:
 | `ELSE without matching IF` | `ELSE` outside a block, or after the `END` that closed it |
 | `Operator < can only be used with numbers` | Comparing text with `<`, `>`, `<=`, or `>=` |
 | `Division by zero is not allowed` | A divisor reached `0`! Guard it with an `IF` |
-| `Possible infinite loop detected` | The condition never became false |
-| `Unknown function "SQRT"` | Only `INT`, `TRUNC`, `FLOOR`, `ROUND`, and `ABS` exist |
+| `Possible infinite loop detected` | The step limit was exceeded |
+| `Unknown function "SQRT"` | This function is not built in |
 
 When a result is wrong but nothing errors, switch from **Run** to **Step** and
 watch the variables panel. Nearly every logic bug shows up as one variable
@@ -370,6 +388,8 @@ holding a value you did not expect, one pass earlier than where you were looking
 | Input | `INPUT variable` |
 | Assignment | `variable = expression` |
 | Condition | `IF condition THEN` … `ELSE` … `END` |
+| Counted loop | `FOR i FROM 1 TO 5` … `END` |
+| Function | `FUNCTION f(x)` … `RETURN x` … `END` |
 | Loop | `WHILE condition` … `END` |
 | Comment | `# text` |
 
@@ -378,6 +398,4 @@ holding a value you did not expect, one pass earlier than where you were looking
 | `ELSE IF` | A nested `IF` inside `ELSE` |
 | `END IF`, `ENDWHILE` | Bare `END` |
 | `//` comments | `#` |
-| `FUNCTION`, `RETURN` | Inline the code |
-| Arrays, `FOR` loops | A `WHILE` loop over a counter |
 | `SQRT`, `CEIL`, `MIN`, `MAX` | An `IF` or a `WHILE` you write yourself |

@@ -140,9 +140,9 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
     },
     portal: {
       eyebrow: "Client portal",
-      title: "Your project. Your dedicated client portal.",
+      title: "Dedicated client portal",
       description:
-        "As a client, you get access to a dedicated portal to follow progress and manage your collaboration with our team. See the latest updates, share feedback and keep project files, approvals and documents together in one place.",
+        "Your project gets its own portal so we don’t end up with “final_v3_actually_final.pdf”! :)",
       points: [
         "Follow project updates, milestones and next steps",
         "Share feedback and manage approvals",
@@ -237,11 +237,11 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
       items: [
         {
           key: "direction",
-          title: "Direcție de produs",
+          title: "Design și prototipuri",
           description:
-            "Clarificăm publicul, obiectivul de business, scope-ul și direcția tehnică înainte să înceapă dezvoltarea.",
+            "Stabilim cine va folosi produsul, ce trebuie să poată face și cum arată primii pași pe ecran.",
           points: [
-            "Discovery și cerințe",
+            "Analiza cerințelor",
             "Fluxuri UX și prototipuri",
             "Planificare tehnică",
           ],
@@ -259,9 +259,9 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
         },
         {
           key: "care",
-          title: "Îngrijirea produsului",
+          title: "Mentenanță",
           description:
-            "Îmbunătățim și menținem un produs existent cu priorități transparente, update-uri documentate și atenție practică pentru calitate.",
+            "Corectăm erori, urmărim viteza site-ului și adăugăm funcții noi. Putem rezerva timp pentru asta în fiecare lună.",
           points: [
             "Accesibilitate și performanță",
             "Testare și monitorizare",
@@ -342,16 +342,16 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
         },
         {
           number: "02",
-          title: "Scope și acord",
+          title: "Ofertă și contract",
           description:
-            "Definim scope-ul, livrabilele și prețul. Dacă ambele părți sunt de acord, semnăm contractul și stabilim plata în avans, înainte de începerea producției.",
+            "Îți trimitem în scris ce construim, când livrăm și cât costă. Dacă oferta ți se potrivește, semnăm contractul și stabilim avansul.",
           note: "Acord comun · Contract · Plată în avans",
         },
         {
           number: "03",
           title: "Design și dezvoltare",
           description:
-            "După semnarea contractului și încasarea avansului începe producția: design, dezvoltare și feedback constant pe tot parcursul lucrului.",
+            "După ce primim avansul, îți prezentăm o primă propunere de design. Pe măsură ce construim site-ul, poți testa fiecare pagină și ne poți spune ce ai schimba.",
           note: "Feedback constant",
         },
         {
@@ -365,11 +365,11 @@ export const developmentContent: Record<SiteLocale, DevelopmentContent> = {
     },
     portal: {
       eyebrow: "Portal pentru clienți",
-      title: "Proiectul tău. Un portal dedicat ție.",
+      title: "Portal dedicat clienților",
       description:
-        "Ca client, ai acces la un portal dedicat în care urmărești progresul și gestionezi colaborarea cu echipa noastră. Vezi ultimele update-uri, trimiți feedback și păstrezi fișierele, aprobările și documentele proiectului într-un singur loc.",
+        "Ca să nu ajungem la „final_v3_chiar_final.pdf”, ai un portal dedicat proiectului tău! :)",
       points: [
-        "Urmărești update-urile, etapele și pașii următori",
+        "Vezi ce am terminat și ce urmează",
         "Trimiți feedback și gestionezi aprobările",
         "Accesezi fișierele și documentația de predare",
         "Păstrezi organizate contractele, facturile și istoricul proiectului",

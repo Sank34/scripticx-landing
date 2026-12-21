@@ -1,0 +1,43 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+
+## Wrong Answer
+
+Deschide **Submissions** în [pagina problemei](/docs/problems). Verifică ultima versiune trimisă. Dacă ai corectat codul doar în editor, evaluatorul are încă versiunea veche.
+
+Rulează exemplul din enunț și compară fiecare linie. Dacă problema cere un număr, afișează doar numărul. Apoi încearcă un caz pe care exemplul nu îl acoperă.
+
+De exemplu, pentru maximul dintre două numere, încearcă −8 și −3. Dacă pornești cu maximul egal cu 0, niciun număr nu îl va înlocui. Pornește de la primul număr citit.
+
+<HighlightedCodeBlock code={`INPUT a
+INPUT b
+best = a
+IF b > best THEN
+  best = b
+END
+PRINT best`} />
+
+Rezultatul corect este −3. Încearcă și două numere egale înainte să trimiți din nou.
+
+## Time Limit Exceeded
+
+Dacă programul depășește timpul alocat, testează mai întâi o intrare mică. În **Run and debug**, alege **Step through** și urmărește variabila din condiția buclei.
+
+- Dacă valoarea rămâne aceeași, verifică dacă actualizarea se execută pe toate ramurile, inclusiv în ELSE.
+- Dacă programul se termină pentru valori mici, numără operațiile pentru limita maximă din enunț. Două bucle de câte 10.000 de pași, una în alta, pot ajunge la 100 de milioane de repetări.
+- În MiniScript+, mesajul **Possible infinite loop detected** apare la depășirea limitei de pași. Chiar și o buclă finită o poate atinge. Verifică [limitele interpretorului](/docs/miniscript#erori-si-limite).
+
+## Nu găsesc tema sau nu o pot trimite
+
+Deschide **My classes**, verifică numele clasei și intră în **Assignments**. Dacă tema lipsește, întreabă profesorul dacă a publicat-o pentru grupa ta și dacă a trecut ora de început.
+
+Dacă poți citi tema, dar nu o poți retrimite, verifică termenul și **Attempts**. **Synced** confirmă salvarea ciornei. După [predare](/docs/homework), caută **Submitted** lângă fiecare problemă.
+
+## Codul de invitație nu funcționează
+
+Pentru o [clasă](/docs/homework), folosește **Join class**. Pentru o [competiție](/docs/competitions), deschide concursul și introdu codul la **Invite code**. Copiază codul fără spații. Dacă apare **Joined**, ești deja înscris. Dacă înscrierile s-au închis, contactează organizatorul.
+
+## Nu găsesc proiectul
+
+Dacă mai ai codul pe ecran, copiază-l într-un fișier local înainte să reîncarci pagina. Verifică adresa contului și numele fișierului activ în **Explorer**. Dacă ai lucrat prin [Live Share](/docs/live-share), cere-i persoanei care a pornit sesiunea să deschidă proiectul.
+
+Dacă problema persistă, verifică [starea serviciilor](https://status.scripticx.org). Când [ne scrii](/contact), include pagina, ora aproximativă, browserul și mesajul de eroare. Ascunde parolele și codurile de invitație din capturi.

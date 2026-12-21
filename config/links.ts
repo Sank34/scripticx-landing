@@ -3,6 +3,7 @@ const contact = "/contact";
 
 export const links = {
   platform: platformUrl,
+  status: "https://status.scripticx.org",
   contact,
   developmentContact: `${contact}?source=development`,
   platformContact: `${platformUrl}/contact`,
@@ -11,6 +12,8 @@ export const links = {
   examples: `${platformUrl}/examples`,
   roadmap: `${platformUrl}/roadmap`,
   editor: `${platformUrl}/editor`,
+  graphs: `${platformUrl}/workspace/student/graph`,
+  learn: `${platformUrl}/learn`,
   teacher: `${platformUrl}/teacher`,
   feedback: "https://forms.gle/T1sqKSPVyMzpYDSV9",
   github: "https://github.com/Sank34/scripticx",

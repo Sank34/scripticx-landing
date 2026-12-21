@@ -7,6 +7,7 @@ import { stripLocale } from "@/lib/locale-path";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { SearchTrigger } from "@/components/CommandPalette";
 import { BrandMark } from "@/components/BrandMark";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
@@ -28,11 +29,11 @@ export default function Navbar() {
   const pathname = stripLocale(usePathname() ?? "/");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b bg-background shadow-[0_1px_0_rgba(15,23,42,.025)]">
-      <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:px-8">
-        <BrandMark className="text-lg" />
+    <header className="sx-brand fixed inset-x-0 top-0 z-50 border-b bg-background">
+      <div className="mx-auto flex h-16 max-w-[var(--sx-max-content)] items-center gap-5 px-4 sm:px-6 lg:gap-2 xl:gap-5 xl:px-8">
+        <BrandMark className="studio-wordmark min-h-11 shrink-0 text-xl font-bold sm:text-2xl" />
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label={translate("ariaLabel")}>
+        <nav className="ml-auto hidden items-center min-[73rem]:flex xl:gap-1" aria-label={translate("ariaLabel")}>
           {navigationItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -40,7 +41,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                  "rounded-lg px-1.5 py-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-muted xl:px-3",
                   active && "bg-muted text-foreground",
                 )}
               >
@@ -50,34 +51,37 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-2 xl:flex">
+        <div className="ml-auto hidden items-center gap-1 min-[73rem]:flex xl:gap-3">
+          <SearchTrigger />
           <LanguageSwitcher />
-          <Button variant="ghost" asChild>
-            <Link href={links.login}>{translate("login")}</Link>
-          </Button>
-          <Button asChild>
+          <Button variant="ghost" className="min-h-11" asChild>
             <Link href={links.platform}>
               {translate("openPlatform")}
               <ArrowUpRight />
             </Link>
           </Button>
+          <Button asChild className="min-h-11 rounded-xl px-5">
+            <Link href={links.contact}>{translate("contact")}</Link>
+          </Button>
         </div>
 
-        <div className="ml-auto flex items-center gap-2 xl:hidden">
-          <LanguageSwitcher />
+        <div className="ml-auto flex items-center gap-2 min-[73rem]:hidden">
+          <SearchTrigger />
+          <div className="hidden min-[380px]:block"><LanguageSwitcher /></div>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" aria-label={translate("openMenu")}>
+              <Button variant="outline" size="icon" className="size-11" aria-label={translate("openMenu")}>
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-[min(88vw,360px)] p-0">
+            <SheetContent className="sx-brand w-[min(88vw,360px)] overflow-y-auto p-0">
               <SheetHeader className="border-b p-5 text-left">
                 <SheetTitle>
                   <BrandMark className="text-lg" />
                 </SheetTitle>
                 <SheetDescription>{translate("menuDescription")}</SheetDescription>
               </SheetHeader>
+              <div className="px-5 min-[380px]:hidden"><LanguageSwitcher /></div>
               <nav className="grid gap-1 p-4" aria-label={translate("ariaLabel")}>
                 {navigationItems.map((item) => (
                   <SheetClose asChild key={item.href}>
@@ -91,12 +95,14 @@ export default function Navbar() {
                 ))}
               </nav>
               <div className="mt-auto grid gap-2 border-t p-4">
-                <Button variant="outline" asChild>
-                  <Link href={links.login}>{translate("login")}</Link>
-                </Button>
-                <Button asChild>
+                <Button variant="outline" className="min-h-11" asChild>
                   <Link href={links.platform}>{translate("openPlatform")}</Link>
                 </Button>
+                <SheetClose asChild>
+                  <Button asChild className="min-h-11 rounded-full">
+                    <Link href={links.contact}>{translate("contact")}</Link>
+                  </Button>
+                </SheetClose>
               </div>
             </SheetContent>
           </Sheet>

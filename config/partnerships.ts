@@ -82,8 +82,7 @@ export const partnersContent: Record<SiteLocale, PartnersContent> = {
       switchLabel: "Choose a sponsorship model",
       tabs: { financial: "Financial tiers", inKind: "In-kind support" },
       includesLabel: "Partnership includes",
-      action: "Discuss this tier",
-      note: "Starting values are indicative. The final contribution and deliverables are confirmed in a written proposal.",
+      action: "Discuss a contribution",
       tiers: [
         {
           title: "Supporter",
@@ -314,8 +313,7 @@ export const partnersContent: Record<SiteLocale, PartnersContent> = {
         inKind: "Contribuții în natură",
       },
       includesLabel: "Parteneriatul include",
-      action: "Discută acest nivel",
-      note: "Valorile de pornire sunt orientative. Contribuția finală și livrabilele sunt confirmate printr-o propunere scrisă.",
+      action: "Discută o contribuție",
       tiers: [
         {
           title: "Supporter",

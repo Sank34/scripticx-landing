@@ -1,68 +1,52 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-
 import Link from "@/components/LocalizedLink";
-import { Button } from "@/components/ui/button";
+import { StudioHero } from "@/components/marketing/Studio";
+import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
 import { developmentClientProjects } from "@/config/development-projects";
 import { developmentWebsite } from "@/config/development-website";
 import type { SiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
+import { stickerUrl } from "@/config/mascots";
 
 export function DevelopmentHero({ locale }: { locale: SiteLocale }) {
   const content = developmentWebsite[locale];
-  const projects = developmentClientProjects[locale].slice(0, 2);
+  const projects = developmentClientProjects[locale];
 
   return (
-    <section className="border-b">
-      <div className="mx-auto grid max-w-[100rem] items-center gap-9 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-12 lg:px-12 lg:py-20">
-        <div>
-          <h1 className="max-w-[17ch] text-balance text-[clamp(2.25rem,4.4vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.05em]">
-            {content.heading}
-          </h1>
-          <p className="mt-5 max-w-lg text-pretty leading-7 text-muted-foreground sm:text-lg">
-            {content.intro}
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild className="min-h-11 px-5">
-              <Link href={links.developmentContact}>{content.quote}</Link>
-            </Button>
-            <Button asChild variant="outline" className="min-h-11 px-5">
-              <Link href="#work">
-                {content.work}
-                <ArrowDown aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-
-        <ul className="grid grid-cols-2 gap-3 sm:gap-5">
-          {projects.map((project) => (
-            <li key={project.key} className="min-w-0">
-              <Link
-                href={`#project-${project.key}`}
-                className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted">
-                  {project.cover && (
-                    <Image
-                      src={project.cover}
-                      alt=""
-                      fill
-                      loading="eager"
-                      sizes="(max-width: 1023px) 50vw, 26vw"
-                      className="object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none"
-                    />
-                  )}
-                </div>
-                <span className="mt-3 flex items-center justify-between gap-2 text-sm font-medium sm:text-base">
-                  <span>{project.name}</span>
-                  <ArrowDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <StudioHero
+      mark="circle"
+      title={content.heading}
+      intro={content.intro}
+      primary={{ label: content.quote, href: links.developmentContact }}
+      secondary={{ label: content.work, href: "#work" }}
+    >
+      <div className="studio-album relative mx-auto w-[96%]">
+        <Tabs defaultValue={projects[0].key} className="relative -rotate-2 gap-0 rounded-xl bg-foreground p-1.5 shadow-[7px_8px_0_var(--marker)]">
+          <TabsList indicatorClassName="rounded-t-md bg-white" indicatorLabelClassName="bg-white text-foreground"
+            aria-label={content.work} className="h-auto! w-full gap-0 bg-transparent p-0 [--tab-idle:white]">
+            {projects.map(project => (
+              <TabsTrigger key={project.key} value={project.key}
+                className="min-h-12 cursor-pointer rounded-b-none px-1 text-[.78rem] whitespace-normal text-white hover:text-[color:var(--marker)] data-active:bg-white data-active:text-foreground data-active:hover:text-foreground sm:text-sm">
+                {project.name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <TabsPanels>
+            {projects.map(project => (
+              <TabsContent forceMount key={project.key} value={project.key} className="overflow-hidden rounded-b-lg bg-white">
+                <Link href={"#project-" + project.key} className="group relative block aspect-[1.65] focus-visible:-outline-offset-4!">
+                  {project.cover && <Image src={project.cover} fill loading="eager" sizes="(min-width:1024px) 45vw, 95vw" alt={project.name}
+                    className="object-cover object-top motion-safe:transition-[object-position] motion-safe:duration-[1600ms] motion-safe:group-hover:object-bottom motion-safe:group-focus-visible:object-bottom" />}
+                </Link>
+              </TabsContent>
+            ))}
+          </TabsPanels>
+        </Tabs>
+        <Link href="/mascots#robotrix-builder" className="absolute -right-[4%] -bottom-[14%] w-[24%] rotate-6 drop-shadow-sm motion-safe:transition-transform motion-safe:hover:rotate-12">
+          <Image unoptimized src={stickerUrl("robotrix-builder", "png")} width={1200} height={1200}
+            alt={locale === "ro" ? "Robotrix pe șantier" : "Builder Robotrix"} />
+        </Link>
       </div>
-    </section>
+    </StudioHero>
   );
 }

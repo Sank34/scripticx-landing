@@ -17,7 +17,6 @@ export type SponsorshipContent = {
   tabs: { financial: string; inKind: string };
   includesLabel: string;
   action: string;
-  note: string;
   tiers: readonly {
     title: string;
     amount: string;

@@ -1,0 +1,153 @@
+:global(html[data-skip-intro]) .loader {
+  display: none;
+}
+
+.loader {
+  position: fixed;
+  inset: 0 auto 0 0;
+  /* Match the viewport even where the site reserves a scrollbar gutter. */
+  width: 100vw;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: black;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(2.75rem, 14vw, 3.375rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.045em;
+  /* Uncover the page even if the client bundle never hydrates. */
+  animation: fallback 1ms 7s forwards;
+}
+
+@keyframes fallback {
+  to { visibility: hidden; }
+}
+
+.loader svg {
+  /* Exclude the blank sides of the mobile mark from the word spacing. */
+  margin-inline: -12px;
+}
+
+@media (min-width: 64rem) {
+  .loader {
+    font-size: clamp(3.375rem, 1.875rem + 2.4vw, 7rem);
+  }
+
+  .loader svg {
+    width: 1.52em;
+    height: auto;
+    margin-inline: -.222em;
+  }
+}
+
+.trace,
+.mark {
+  transition: opacity 420ms ease-in-out;
+}
+
+.mark {
+  opacity: 0;
+}
+
+/* The mobile loader hands a single dash from right to left halfway through. */
+.trace path {
+  animation: traceRight 3.2s linear infinite;
+}
+
+.trace path + path {
+  animation-name: traceLeft;
+}
+
+@keyframes traceRight {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  46% { opacity: 1; }
+  50%, 100% { stroke-dashoffset: -174; }
+  52%, 100% { opacity: 0; }
+}
+
+@keyframes traceLeft {
+  0%, 50% { stroke-dashoffset: -87; }
+  0%, 48% { opacity: 0; }
+  54%, 100% { opacity: 1; }
+  100% { stroke-dashoffset: -261; }
+}
+
+.loader[data-phase="writing"] {
+  --typing-duration: 1.6s;
+  --logo-hold: 1.5s;
+  animation: dismiss 240ms ease-in-out calc(var(--typing-duration) + var(--logo-hold)) forwards;
+}
+
+.loader[data-phase="writing"] .trace {
+  opacity: 0;
+}
+
+.loader[data-phase="writing"] .mark {
+  opacity: 1;
+}
+
+/* Each letter takes up its own natural width as it appears, keeping the group centered. */
+.letter {
+  display: grid;
+  grid-template-columns: 0fr;
+  clip-path: inset(-.2em -.04em);
+  opacity: 0;
+}
+
+.letter > span {
+  min-width: 0;
+}
+
+.loader[data-phase="writing"] .letter {
+  animation-name: type;
+  animation-duration: 160ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes type {
+  from { grid-template-columns: 0fr; opacity: 0; }
+  52% { opacity: 0; }
+  to { grid-template-columns: 1fr; opacity: 1; }
+}
+
+/* The caret travels with the text, then leaves just the wordmark's spacing. */
+.caret {
+  display: grid;
+  justify-items: center;
+  width: 0;
+  opacity: 0;
+}
+
+.caret::after {
+  content: "";
+  width: max(2px, .037em);
+  height: .82em;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.loader[data-phase="writing"] .caret {
+  animation: caret var(--typing-duration) ease-in-out forwards;
+}
+
+@keyframes caret {
+  0% { width: 0; opacity: 0; transform: scaleY(.5); }
+  10%, 58% { width: .22em; opacity: 1; transform: scaleY(1); }
+  /* Blink once after the last letter without moving the X. */
+  61%, 73% { opacity: 0; }
+  76%, 89% { width: .22em; opacity: 1; transform: scaleY(1); }
+  96% { opacity: 0; transform: scaleY(.5); }
+  100% { width: .1em; opacity: 0; }
+}
+
+@keyframes dismiss {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
+  .loader { display: none; }
+}

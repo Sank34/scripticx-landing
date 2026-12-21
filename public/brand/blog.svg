@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 245" fill="none" stroke="#112e27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="row" fill="#fffdf3" stroke-width="2">
+      <rect width="14" height="9" rx="4"/><rect x="19" width="14" height="9" rx="4"/>
+      <rect x="38" width="14" height="9" rx="4"/><rect x="57" width="14" height="9" rx="4"/>
+      <rect x="76" width="14" height="9" rx="4"/><rect x="95" width="14" height="9" rx="4"/>
+      <rect x="114" width="14" height="9" rx="4"/><rect x="133" width="14" height="9" rx="4"/>
+    </g>
+  </defs>
+  <ellipse cx="176" cy="222" rx="136" ry="12" fill="#b3e8ce" stroke="none"/>
+  <g stroke="#398266" stroke-width="2">
+    <path d="M75 143C-45 153 38 55 95 59M238 65c33-28 97-12 75 29-19 34-51-26 11-35" stroke-dasharray="4 8"/>
+    <path d="m45 41 4 14 14 4-14 4-4 14-4-14-14-4 14-4Z" fill="#fffdf3"/>
+    <path d="M78 20v17m-8-9h16m224 119 4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/>
+    <path d="M41 175v14m-7-7h14"/>
+  </g>
+  <g transform="rotate(-4 177 132)">
+    <path fill="#20674f" d="M86 200h28v18H86zm153 0h28v18h-28z"/>
+    <rect x="66" y="87" width="218" height="26" rx="8" fill="#205743"/>
+    <path d="M50 96h16m218 3h14m-21-9 10-17h11"/>
+    <path fill="#ffda79" d="M45 87h10v18H45zm248 4h10v17h-10z"/>
+    <path fill="#fff" d="M112 108V28q-1-12-10-12h122l22 21v71Z"/>
+    <path fill="#fff1ba" d="M224 16v22h22Z"/>
+    <path stroke="#267655" stroke-width="4" d="M132 37h45m-45 14h92m-92 13h92m-92 13h62"/>
+    <path d="M201 73v9"/>
+    <path fill="#ffdd84" d="M83 94h22l12 9h119l11-9h21v11H83Z"/>
+    <path fill="#20674f" d="M76 177v26q0 11 11 11h178q11 0 11-11v-26Z"/>
+    <path fill="#79e3b4" d="M96 105h161q8 0 10 10l20 68q4 17-11 17H76q-15 0-11-17l21-68q2-10 10-10Z"/>
+    <path fill="#b3f1cd" d="M86 116q2-11 10-11h161q8 0 10 11l5 16H81Z"/>
+    <rect x="156" y="113" width="41" height="12" rx="6" fill="#fffdf3" stroke-width="2"/>
+    <path d="m172 117-3 2 3 2m9-4 3 2-3 2m-5 1 1-6" stroke-width="1.7"/>
+    <use href="#row" x="100" y="139"/><use href="#row" x="106" y="152"/><use href="#row" x="99" y="165"/>
+    <rect x="126" y="179" width="101" height="11" rx="5" fill="#ffda79" stroke-width="2"/>
+    <path d="M73 80 57 67m30 7-6-15m-15 71-15-6" stroke="#267655"/>
+  </g>
+  <path d="m282 28 59-15-21 45-9-18-29-12Z" fill="#fffdf3"/>
+  <path d="m311 40 30-27-39 21v18l9-12Z" fill="#78e6b7" stroke-width="2.3"/>
+</svg>

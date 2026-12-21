@@ -3,7 +3,7 @@ import Link from "@/components/LocalizedLink";
 import { ArrowUpRight } from "lucide-react";
 import { getLocale } from "next-intl/server";
 
-import { ConstellationField } from "@/components/marketing/ConstellationField";
+import { StarField } from "@/components/marketing/StarField";
 import { Reveal } from "@/components/marketing/Reveal";
 import { MascotPeek } from "@/components/marketing/MascotPeek";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export default async function MarketingCTA() {
     <section className="py-20 sm:py-28">
       <div className="mx-auto max-w-[var(--sx-max-content)] px-4 sm:px-6 lg:px-8">
         <Reveal className="relative isolate overflow-hidden rounded-[20px] border bg-[#0d0e10] px-6 py-14 text-white sm:px-10 sm:py-20 lg:px-16">
-          <ConstellationField compact />
+          <StarField compact />
           <div className="pointer-events-none absolute -bottom-32 right-36 hidden size-80 rounded-full bg-emerald-300/12 blur-3xl lg:block" />
           <MascotPeek delay={-4.2} className="absolute -bottom-24 right-72 hidden w-40 opacity-95 lg:block" />
           <MascotPeek mascot="robot" delay={-1.4} className="absolute -bottom-10 right-44 hidden w-36 opacity-95 lg:block" />

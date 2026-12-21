@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./useReducedMotion";
 import { useSyncExternalStore } from "react";
 
 import { cn } from "@/lib/utils";
@@ -29,10 +30,10 @@ export function Reveal({
   return (
     <motion.div
       initial={reduceMotion ? false : { opacity: 0, y: distance }}
-      animate={!supportsInView ? { opacity: 1, y: 0 } : undefined}
+      animate={reduceMotion || !supportsInView ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: reduceMotion ? 0 : 0.62, delay, ease }}
+      transition={{ duration: reduceMotion ? 0 : 0.62, delay: reduceMotion ? 0 : delay, ease }}
       className={cn(className)}
     >
       {children}

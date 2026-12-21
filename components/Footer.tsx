@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { links } from "@/config/links";
 import Link from "@/components/LocalizedLink";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import {
   siBuymeacoffee,
@@ -9,8 +10,9 @@ import {
   siYoutube,
 } from "simple-icons";
 
-import { BrandMark } from "@/components/BrandMark";
-
+import { SearchTrigger } from "@/components/CommandPalette";
+import { PencilMark } from "@/components/marketing/PencilMark";
+import styles from "./Footer.module.css";
 import { footerGroups } from "@/config/navigation";
 
 const socials = [
@@ -47,32 +49,45 @@ export default async function Footer() {
   const translate = await getTranslations("MarketingFooter");
 
   return (
-    <footer className="border-t bg-muted/25">
-      <div className="mx-auto max-w-[var(--sx-max-content)] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
-          <div>
-            <BrandMark className="text-xl" />
-            <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">
-              {translate("description")}
-            </p>
-            <div className="mt-6">
-              <h2 className="text-sm font-medium">{translate("socials")}</h2>
-              <div className="mt-3 flex flex-wrap gap-2.5 text-muted-foreground">
+    <footer className="sx-brand">
+      <div className={styles.search}>
+        <h2 className="text-4xl font-bold tracking-[-0.055em] sm:text-5xl">
+          <PencilMark>{translate("next")}</PencilMark>
+        </h2>
+        <SearchTrigger className="group mt-8 h-14 w-full max-w-[25rem] rounded-full border-transparent bg-muted/70 pr-1.5 pl-5 text-base font-normal text-muted-foreground hover:bg-muted">
+          {translate("search")}
+          <span aria-hidden className="ml-auto grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+            <ArrowRight className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
+          </span>
+        </SearchTrigger>
+      </div>
+
+      <div className={`sx-brand-inverse ${styles.grid}`}>
+        <div className={styles.inner}>
+          <div className={styles.desk}>
+            <Image unoptimized src="/brand/mascots/footer.svg" width={600} height={600} alt="" />
+            <a href="#top" className={styles.key} aria-label={translate("backToTop")} title={translate("backToTop")}>
+              <ArrowUp aria-hidden strokeWidth={2.5} />
+            </a>
+          </div>
+
+          <div className={styles.directory}>
+            <div className={styles.intro}>
+              <Link href="/" className="inline-flex min-h-11 items-center">
+                <Image unoptimized src="/logo-text.svg" width={203} height={41} alt="ScripticX" className="w-48 invert sm:w-56" />
+              </Link>
+              <p className="mt-4 max-w-[18rem] text-pretty leading-7 text-muted-foreground">
+                {translate("description")}
+              </p>
+              <Link href={links.contact} className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+                {translate("contact")} <ArrowUpRight aria-hidden className="size-4" />
+              </Link>
+              <div role="group" aria-label={translate("socials")} className="mt-4 flex flex-wrap max-sm:justify-center sm:-ml-2.5">
                 {socials.map(({ href, icon, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`ScripticX on ${label}`}
-                    title={label}
-                    className="flex size-9 items-center justify-center rounded-[var(--sx-radius-control)] border bg-background transition-colors hover:border-foreground/20 hover:bg-muted hover:text-foreground"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                      className="size-[17px] fill-current"
-                    >
+                  <a key={label} href={href} target="_blank" rel="noreferrer"
+                    aria-label={label} title={label}
+                    className="grid size-11 place-items-center rounded-md transition-colors hover:text-primary">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[22px] fill-current">
                       <path d={icon.path} />
                     </svg>
                   </a>
@@ -80,26 +95,15 @@ export default async function Footer() {
               </div>
             </div>
 
-            <Link
-              href={links.contact}
-              className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
-            >
-              {translate("contact")}
-              <ArrowUpRight className="size-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            {footerGroups.map((group) => (
-              <div key={group.key}>
-                <h2 className="text-sm font-medium">{translate(`groups.${group.key}`)}</h2>
-                <ul className="mt-4 space-y-3">
+            {footerGroups.map(group => (
+              <div key={group.key} className={group.key === "legal" ? styles.legal : undefined}>
+                <h2 className={group.key === "legal" ? "sr-only" : "mb-3 text-lg font-bold tracking-tight"}>
+                  {translate(`groups.${group.key}`)}
+                </h2>
+                <ul>
                   {group.links.map(({ key, href }) => (
                     <li key={key}>
-                      <Link
-                        href={href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
+                      <Link href={href} className="inline-flex min-h-11 min-w-11 items-center py-1 text-sm text-balance text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:text-primary lg:pointer-fine:min-h-9">
                         {translate(`links.${key}`)}
                       </Link>
                     </li>
@@ -107,12 +111,10 @@ export default async function Footer() {
                 </ul>
               </div>
             ))}
+            <div className={styles.credit}>
+              © {new Date().getFullYear()} ScripticX SRL <span aria-hidden>·</span> {translate("registered")}
+            </div>
           </div>
-        </div>
-
-        <div className="mt-14 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} ScripticX SRL</span>
-          <span>{translate("registered")}</span>
         </div>
       </div>
     </footer>

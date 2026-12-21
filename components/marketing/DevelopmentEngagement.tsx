@@ -269,6 +269,7 @@ export function DevelopmentEngagement({ locale }: { locale: SiteLocale }) {
                     transition={transition}
                   >
                     <motion.rect
+                      initial={false}
                       animate={{
                         width: project === 2 ? 80 : 230,
                         height: project === 2 ? 68 : 110,

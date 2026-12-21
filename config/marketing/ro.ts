@@ -87,7 +87,7 @@ export const marketingContent = {
     ],
   },
   showcase: {
-    title: "Toate lucrurile utile. O singură platformă.",
+    title: "Cum folosești platforma",
     tabs: [
       {
         key: "editor",
