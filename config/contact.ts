@@ -7,6 +7,13 @@ export const contactDepartments = {
 
 export type ContactDepartment = keyof typeof contactDepartments;
 
+export const careersEmail = "careers@scripticx.org";
+
+export const contactInboxes = [
+  { email: "contact@scripticx.org", ro: "Întrebări generale", en: "General enquiries" },
+  { email: careersEmail, ro: "Cariere", en: "Careers" },
+] as const;
+
 export const contactContent = {
   ro: {
     title: "Contact",

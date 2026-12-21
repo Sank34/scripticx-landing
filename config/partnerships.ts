@@ -83,7 +83,6 @@ export const partnersContent: Record<SiteLocale, PartnersContent> = {
       tabs: { financial: "Financial tiers", inKind: "In-kind support" },
       includesLabel: "Partnership includes",
       action: "Discuss a contribution",
-      note: "Starting values are indicative. The final contribution and deliverables are confirmed in a written proposal.",
       tiers: [
         {
           title: "Supporter",
@@ -315,7 +314,6 @@ export const partnersContent: Record<SiteLocale, PartnersContent> = {
       },
       includesLabel: "Parteneriatul include",
       action: "Discută o contribuție",
-      note: "Valorile de pornire sunt orientative. Contribuția finală și livrabilele sunt confirmate printr-o propunere scrisă.",
       tiers: [
         {
           title: "Supporter",

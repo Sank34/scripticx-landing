@@ -1,0 +1,48 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+
+## LEN, CHAR and SUBSTR
+
+In `"Braila"`, B is at position 0 and the last letter is at position 5. MiniScript+ counts Unicode code points, so `"Brăila"` also has length 6.
+
+<HighlightedCodeBlock code={`city = "Brăila"
+PRINT LEN(city)
+PRINT CHAR(city, 2)
+PRINT SUBSTR(city, 1, 3)`} />
+
+- **LEN** returns the length, here 6.
+- **CHAR** reads one character. Position 2 holds “ă”. The last valid position is `LEN(city) - 1`.
+- **SUBSTR** takes a starting position and a character count. Here you get “răi”. If the count exceeds the remaining length, you get the rest of the text.
+
+## FIND
+
+`FIND` returns the position of the first match or −1 if there is no match. Position 0 is a valid result.
+
+<HighlightedCodeBlock code={`file = "robot.msp"
+dot = FIND(file, ".")
+IF dot >= 0 THEN
+  PRINT SUBSTR(file, 0, dot)
+ELSE
+  PRINT file
+END`} />
+
+The program prints “robot”. Try “robot” without an extension too. The condition prevents using −1 as a length.
+
+## LOWER, UPPER and STR
+
+| Expression | Result |
+| --- | --- |
+| `LOWER("Mousey")` | `"mousey"` |
+| `UPPER("Brăila")` | `"BRĂILA"` |
+| `STR(42)` | `"42"` |
+
+For a case-insensitive search, try `FIND(LOWER("Robotrix"), "bot")`. The result is 2.
+
+## ORD and CHR
+
+`ORD("A")` returns the Unicode code point 65. In reverse, `CHR(65)` returns “A”. Pass exactly one character to `ORD`. For a word, extract its first letter with `CHAR` before converting it.
+
+<HighlightedCodeBlock code={`letter = CHAR("ABC", 0)
+PRINT ORD(letter)
+PRINT CHR(ORD(letter) + 1)`} />
+
+The program prints 65 and B.

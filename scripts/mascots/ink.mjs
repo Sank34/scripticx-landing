@@ -1,7 +1,14 @@
+import { readFileSync } from "node:fs";
+
 // The same ink drawing is rendered twice for print. The lower pass expands
 // each stroke in white to make a cut line without raster filters.
 export const ink = "#101d1c", milk = "#fffdf3", mint = "#79efbd", jade = "#21ad88",
   shell = "#c4d6ce", grey = "#b9b9b4", honey = "#ffd262", coral = "#ff8765";
+
+// Use the original outlines in standalone SVGs, including offline downloads.
+const symbol = readFileSync(new URL("../../public/logoSCX.svg", import.meta.url), "utf8");
+const outlines = Array.from(symbol.matchAll(/<path d="([^"]+)"/g), match => match[1]);
+if (outlines.length !== 2) throw new Error("Check the two paths in logoSCX.svg");
 
 export function pens(cut = false) {
   function paint(fill, width, stroke) {
@@ -19,8 +26,8 @@ export function pens(cut = false) {
   const glint = (x, y, scale = 1, color = honey) => g(x,y,6,scale,
     p("M0-24Q3-4 19 0Q3 3 0 23Q-4 4-19 0Q-3-4 0-24Z",color,4));
   const cross = (x, y, scale = 1, color = mint) => g(x,y,0,scale,
-    l("M-15-13-3-3-13 10M12-11 0 3 14 14",ink,11) +
-    l("M-15-13-3-3-13 10M12-11 0 3 14 14",color,5));
+    '<g transform="translate(-24 -16.75)" stroke-linejoin="miter">' +
+    outlines.map(d => p(d, color, 2)).join("") + "</g>");
   const paw = (x,y,angle,fill = grey) => g(x,y,angle,1,
     p("M-24-4C-27-33 20-34 25-8 31 26-21 26-24-4Z",fill,5) +
     l("M-6 15-7 7M5 15 4 9",ink,3));
@@ -41,7 +48,7 @@ export function pens(cut = false) {
       l("M-66 32l4-5m3 7 4-5m1 6 4-5M55 32l4-5m2 6 4-5","#ffb298",3.5) +
       (withHat ? hat : "");
   }
-  function robot(mood = "happy") {
+  function robot(mood = "happy", badge = cross(-8,68,.97)) {
     const eyes = {
       happy: "M-71 2-53-24-34 0M13 1 32-24 51 1",
       focused: "M-63-22-41-8-64 4M41-22 19-8 42 5",
@@ -55,7 +62,7 @@ export function pens(cut = false) {
       p("M-88-57Q-88-68-77-68Q-6-77 61-68Q74-67 74-56L73 29Q73 43 60 44Q-7 50-78 43Q-90 42-90 29Z","#0b1919",5) +
       f("M-83-52Q-85-62-71-63L19-66-72 34Q-84 39-84 25Z","#1c302c") +
       l("M-80-32Q-83-58-69-58L-37-60",shell,3) +
-      l(eyes[mood],"#acffd4",11) + cross(-8,66,.94) +
+      l(eyes[mood],"#acffd4",11) + badge +
       l("M-87 60h21m-19 7h15m173-116v11m1-1v6m-2 8v9",ink,3.4) +
       dot(55,64,5,jade) + dot(71,63,4,ink);
   }

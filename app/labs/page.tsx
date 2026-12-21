@@ -13,8 +13,8 @@ import {
 import { createPageMetadata } from "@/lib/metadata";
 
 const description = {
-  ro: "Cercetarea ne ajută să facem informatica mai ușor de înțeles pentru toți.",
-  en: "Research helps us make computer science easier for everyone to understand.",
+  ro: "Echipa noastră combină cercetarea în robotică, AI și algoritmică cu dezvoltarea sistemelor de navigație autonomă și a limbajului MiniScript+.",
+  en: "Our team researches robotics, AI and algorithms through projects ranging from autonomous navigation to the MiniScript+ programming language.",
 };
 
 export async function generateMetadata() {

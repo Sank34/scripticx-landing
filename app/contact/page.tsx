@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
 import { ContactForm } from "@/components/marketing/ContactForm";
 import { BracketWaveField } from "@/components/events/BracketWaveField";
-import { contactContent, contactDepartments, type ContactDepartment } from "@/config/contact";
+import { contactContent, contactDepartments, contactInboxes, type ContactDepartment } from "@/config/contact";
 import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
 import { teamMembers } from "@/config/team";
@@ -47,7 +47,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 {content.team}
                 <Image src="/brand/mascota-soricel.png" width={402} height={677} alt="" className="-mt-16 -mb-5 mr-4 w-16 rotate-6" />
               </h2>
-              <ul className="mt-4 divide-y border-y">
+              <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-x-4 gap-y-2 border-t py-4">
+                {contactInboxes.map((inbox) => (
+                  <a key={inbox.email} href={`mailto:${inbox.email}`}
+                    className="group flex min-h-11 flex-col justify-center rounded-sm text-sm focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <span className="text-xs font-medium text-muted-foreground">{inbox[locale]}</span>
+                    <span className="font-semibold leading-6 underline-offset-4 group-hover:underline [overflow-wrap:anywhere]">{inbox.email}</span>
+                  </a>
+                ))}
+              </div>
+              <ul className="divide-y border-y">
                 {departments.map((department) => {
                   const person = teamMembers.find(({ slug }) => slug === contactDepartments[department]);
                   if (!person?.email) return null;

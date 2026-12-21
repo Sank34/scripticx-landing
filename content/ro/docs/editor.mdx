@@ -1,0 +1,24 @@
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
+
+## Fișiere și rezultate
+
+Deschide [editorul](https://platform.scripticx.org/editor) și alege MiniScript+. În exemplul de mai jos, fișierul main.msp conține o buclă care afișează trei numere.
+
+<GuideFigure screen="editor" alt="Explorer în stânga, codul în centru și consola sub el" />
+
+- **Explorer** arată fișierele proiectului. Folosește **New file** pentru un fișier nou sau **New folder** pentru a grupa mai multe exerciții. Deschide un fișier din listă ca să îl editezi.
+- **main.msp** este fila activă. Dacă ai deschis mai multe fișiere, alege fila cu programul pe care vrei să îl rulezi.
+- **Run / Save** sunt în dreapta sus. Triunghiul pornește programul, iar discheta salvează modificările.
+- **Output** arată ce afișează programul. În exemplu ar trebui să vezi 0, 1 și 2 pe linii separate. Dacă apare o eroare, caută în cod linia indicată în mesaj.
+
+## Urmărește o buclă pas cu pas
+
+Deschide **Run and debug** din bara din stânga. Înainte de rulare, încearcă să ghicești dacă programul va afișa și 3.
+
+<GuideFigure screen="debug" alt="Opțiunile de rulare pentru fișierul activ" />
+
+- **Run active file** execută fișierul selectat. Verifică numele din filă dacă vezi rezultatul altui exercițiu.
+- **Step through** îți permite să avansezi câte o instrucțiune. Urmărește variabila X în **Debugger**. Când X ajunge la 3, condiția `X < 3` devine falsă. Bucla se oprește înainte de următorul PRINT.
+- **Analyze complexity** deschide analiza programului. În **Complexity**, urmărește cum se schimbă numărul de operații când mărești limita buclei.
+
+Pentru a lucra împreună în același proiect, pornește [Live Share](/docs/live-share). Pentru evaluare, trimite codul din [pagina problemei](/docs/problems).

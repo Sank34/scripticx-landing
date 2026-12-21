@@ -35,6 +35,7 @@ export const footerGroups = [
       { key: "blog", href: "/blog" },
       { key: "docs", href: "/docs" },
       { key: "trust", href: "/trust" },
+      { key: "status", href: links.status },
       { key: "verify", href: "/verify" },
     ],
   },

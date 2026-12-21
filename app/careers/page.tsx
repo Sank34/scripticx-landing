@@ -7,6 +7,7 @@ import { StarField } from "@/components/marketing/StarField";
 import { action, container, heading, StudioNight, workshopPath } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
 import { careerRoles, sampleRoles, showSampleRoles } from "@/config/careers";
+import { careersEmail } from "@/config/contact";
 import { getSiteLocale } from "@/config/languages";
 import { teamMembers } from "@/config/team";
 import { createPageMetadata } from "@/lib/metadata";
@@ -112,6 +113,13 @@ export default async function CareersPage() {
                       : "No experience needed. You’ll learn new skills as you work alongside our team on projects and workshops."}
                   </p>
                 )}
+                <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">
+                  {group.id === "volunteers"
+                    ? (ro ? "Pentru voluntariat, scrie-ne la " : "To volunteer, email ")
+                    : (ro ? "Ca să aplici, scrie-ne la " : "To apply, email ")}
+                  <a href={`mailto:${careersEmail}`} className="font-semibold text-primary underline underline-offset-4 hover:text-foreground">{careersEmail}</a>
+                  {ro ? " și spune-ne ce rol te interesează." : " and tell us which role interests you."}
+                </p>
                 <ul data-nosnippet={preview || undefined} className="mt-8 grid gap-4 md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2">
                   {group.roles.map(role => (
                     <RoleCard key={role.id} role={role} locale={locale} preview={preview} />

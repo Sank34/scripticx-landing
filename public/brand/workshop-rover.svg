@@ -5,7 +5,11 @@
   <g transform="rotate(-7 360 112)">
     <path d="m277 110 6-84m-2 2c-30 3-37-22-79-11l15 18-21 26c40-14 60 14 84 7Z" stroke="#a3f2d3"/>
     <path d="M279 28c-27 4-42-21-76-11l14 18-21 26c40-14 60 14 84 7Z" fill="#87edbf"/>
-    <path d="m230 29 9 12-10 8m28-15-16 18m10-6 7 9"/>
+    <!-- ScripticX symbol from /logoSCX.svg, aligned with the slope of the flag. -->
+    <g transform="translate(246 41) rotate(13) scale(.82) translate(-24 -16.75)" stroke-width="2" stroke-linejoin="miter">
+      <path d="M36.6756 32.1014L21.6211 19.6272L32.9464 5.95932L36.3138 8.7496L27.943 18.852L39.63 28.5359L36.6756 32.1014Z"/>
+      <path d="M11.3264 1.40809L26.3809 13.8823L15.0556 27.5502L11.6881 24.7599L20.059 14.6576L8.37196 4.97363L11.3264 1.40809Z"/>
+    </g>
     <path d="m256 114 23-1v13l-23-1Z" fill="#edf6f1"/>
     <path d="M263 115v8m5-9v9" stroke-width="2"/>
     <path d="M279 93h135l9 36-152 1Z" fill="#87edbf"/>

@@ -1,19 +1,11 @@
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
+
 import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
 
-<Callout title="Învață modificând exemplele">
-  Rulează fiecare exemplu în editorul ScripticX, apoi schimbă o singură valoare
-  și încearcă să prezici rezultatul înainte de a-l rula din nou. Fiecare program
-  de pe această pagină a fost executat cu interpretorul MiniScript+, iar
-  rezultatele afișate sunt cele reale.
-</Callout>
+În MiniScript+ poți începe cu o singură linie, `PRINT "Salut"`. Încearcă exemplele în [editor](https://platform.scripticx.org/editor) și schimbă câte o valoare înainte de fiecare rulare.
 
-MiniScript+ (`.msp`) este limbajul de învățare integrat în ScripticX. Sintaxa
-lui este intenționat compactă, ca începătorii să se poată concentra pe
-raționament și pe rezolvarea problemelor, nu pe punctuație.
-
-Tot limbajul înseamnă șapte instrucțiuni: `PRINT`, `INPUT`, atribuirea, `IF`,
-`ELSE`, `END`, `WHILE`, plus expresii. Nu există tablouri și nici funcții
-definite de tine (în curând :>).
+- [Instrucțiuni pe scurt](#referinta-rapida) · [Operatori](#expresii-si-operatori) · [Erori](#erori-si-limite)
+- [Funcții și valori returnate](/docs/miniscript-functions) · [Șiruri de caractere](/docs/miniscript-strings)
 
 ## Cum rulează un program
 
@@ -188,8 +180,7 @@ ele obții eroare. `==` și `!=` merg cu orice două valori și compară și val
 
 ## Funcții predefinite
 
-Există cinci funcții. Argumentele trebuie să fie numere, iar numele nu țin cont
-de majuscule.
+Iată câteva funcții care lucrează cu numere. Pentru text, încearcă `PRINT LEN("Mousey")`. Vei obține `6`.
 
 | Apel | Rezultat | Exemplu |
 | --- | --- | --- |
@@ -346,12 +337,37 @@ PRINT "Suma " + total`} />
 Observă forma: citești o dată înainte de buclă, apoi citești din nou la finalul
 corpului. Așa condiția are mereu o valoare proaspătă de testat.
 
+### Când folosești FOR
+
+Dacă știi de unde începi și unde vrei să te oprești, poți scrie o buclă `FOR`. Ambele capete ale intervalului sunt incluse. Cu `INCR -2`, exemplul de mai jos afișează 6, 4, 2 și 0.
+
+<HighlightedCodeBlock code={`FOR i FROM 6 TO 0 INCR -2
+  PRINT i
+END`} />
+
+### Cum scrii o funcție
+
+Dacă repeți un calcul, dă-i un nume. `RETURN` trimite rezultatul înapoi în locul unde ai apelat funcția. În acest exemplu, `PRINT` afișează mai întâi 12, apoi 20.
+
+<HighlightedCodeBlock code={`FUNCTION doubleValue(n)
+  RETURN n * 2
+END
+PRINT doubleValue(6)
+PRINT doubleValue(10)`} />
+
+### Urmărește contorul
+
+Deschide [Count upward](https://platform.scripticx.org/examples/loops). De ce nu apare și `5`?
+
+<GuideFigure screen="loops" alt="Contorul din counter.msp" />
+
+- **WHILE** — Condiția se verifică înainte de fiecare trecere. Când counter ajunge la 5, bucla se oprește.
+- **Open in editor** — Contorul crește după afișare. Mută această linie înainte de PRINT și încearcă din nou.
+- **Expected result** — Inițial vezi 0, 1, 2, 3, 4. După schimbare vei vedea 1, 2, 3, 4, 5.
+
 ## Erori și limite
 
-**Un program poate executa cel mult 1000 de instrucțiuni.** Peste această
-limită, rularea se oprește cu `Possible infinite loop detected`. O buclă simplă
-de numărare consumă aproximativ trei instrucțiuni per trecere, deci plafonul
-este pe la 330 de repetări.
+Limita implicită este de 1.000 de pași. Dacă apare `Possible infinite loop detected`, urmărește condiția buclei și numărul de pași din fiecare iterație. O buclă finită poate depăși limita. Vezi [cum verifici o buclă](/docs/troubleshooting#time-limit-exceeded).
 
 Erorile indică linia care a eșuat. Cele mai frecvente:
 
@@ -365,8 +381,8 @@ Erorile indică linia care a eșuat. Cele mai frecvente:
 | `ELSE without matching IF` | `ELSE` în afara unui bloc sau după `END`-ul care l-a închis |
 | `Operator < can only be used with numbers` | Text comparat cu `<`, `>`, `<=` sau `>=` |
 | `Division by zero is not allowed` | Un împărțitor a ajuns `0`! Protejează-l cu un `IF` |
-| `Possible infinite loop detected` | Condiția nu a devenit niciodată falsă |
-| `Unknown function "SQRT"` | Există doar `INT`, `TRUNC`, `FLOOR`, `ROUND` și `ABS` |
+| `Possible infinite loop detected` | Programul a depășit limita de pași |
+| `Unknown function "SQRT"` | Funcția nu este predefinită |
 
 Când rezultatul este greșit, dar nu apare nicio eroare, treci de la **Rulează**
 la **Pas** și urmărește panoul Variabile. Aproape orice eroare de logică apare
@@ -381,6 +397,8 @@ locul în care te uitai.
 | Citire | `INPUT variabila` |
 | Atribuire | `variabila = expresie` |
 | Condiție | `IF conditie THEN` … `ELSE` … `END` |
+| Buclă cu limite | `FOR i FROM 1 TO 5` … `END` |
+| Funcție | `FUNCTION f(x)` … `RETURN x` … `END` |
 | Buclă | `WHILE conditie` … `END` |
 | Comentariu | `# text` |
 
@@ -389,6 +407,4 @@ locul în care te uitai.
 | `ELSE IF` | Un `IF` imbricat în `ELSE` |
 | `END IF`, `ENDWHILE` | `END` simplu |
 | Comentarii `//` | `#` |
-| `FUNCTION`, `RETURN` | Codul scris direct în loc |
-| Tablouri, bucle `FOR` | O buclă `WHILE` peste un contor |
 | `SQRT`, `CEIL`, `MIN`, `MAX` | Un `IF` sau un `WHILE` scris de tine |

@@ -3,6 +3,7 @@ const contact = "/contact";
 
 export const links = {
   platform: platformUrl,
+  status: "https://status.scripticx.org",
   contact,
   developmentContact: `${contact}?source=development`,
   platformContact: `${platformUrl}/contact`,

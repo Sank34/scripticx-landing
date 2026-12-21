@@ -55,6 +55,15 @@ export const publications: readonly Publication[] = [
     area: "ai",
     type: "paper",
     title: "Vision-Based Autonomous Mobile Robotics System",
+    authors: ["Maia Pricop", "Lascu Andrei"],
+    comingSoon: true,
+  },
+  {
+    id: "miniscript-plus-robotics",
+    area: "robotics",
+    type: "paper",
+    title: "MiniScript+ Robotics",
+    authors: ["Maia Pricop", "Lascu Andrei"],
     comingSoon: true,
   },
   {

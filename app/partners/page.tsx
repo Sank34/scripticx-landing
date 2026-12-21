@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { StudioAccordion } from "@/components/marketing/StudioAccordion";
 import Footer from "@/components/Footer";
 import Link from "@/components/LocalizedLink";
+import { DeliveryDivider } from "./DeliveryDivider";
 import { SponsorshipOptions } from "@/components/marketing/SponsorshipOptions";
 import { action, container, heading, StudioHero, StudioNight, workshopPath } from "@/components/marketing/Studio";
 import { Button } from "@/components/ui/button";
@@ -37,21 +38,24 @@ export default async function PartnersPage() {
     <>
       <main className="sx-brand pt-16">
         <StudioHero
+          mark="wave"
           title={content.metadata.title}
           intro={ro ? "O sală, câteva laptopuri sau o după-amiază cu un mentor pot face posibil un atelier gratuit în Brăila. Dacă ai o idee, ne-ar plăcea să o auzim." : "A room, a few laptops or an afternoon with a mentor can make a free workshop in Brăila possible. We’d love to hear your idea."}
           primary={{ href: links.contact, label: content.hero.primary }}
           secondary={{ href: "#sponsorship", label: ro ? "Sponsorizări" : "Sponsorship" }}
         >
-          <div className="studio-album relative mx-auto w-[86%]">
+          <div className="studio-album relative mx-auto mb-4 w-[86%]">
             <figure className="studio-print relative rotate-3 bg-white p-3">
               <Image src={workshopPath + "/IMG_1137.jpg"} width={1100} height={780} alt="" priority sizes="(min-width:1024px) 42vw, 90vw" className="aspect-[1.5] w-full object-cover" />
-              <figcaption className="px-1 pt-3 pb-1 text-sm font-semibold sm:text-lg">{ro ? "Atelier de programare, Brăila" : "Programming workshop, Brăila"}</figcaption>
+              <figcaption className="max-w-[72%] px-1 pt-3 pb-1 text-sm font-semibold sm:text-lg">{ro ? "Atelier de programare, Brăila" : "Programming workshop, Brăila"}</figcaption>
             </figure>
+            <Image unoptimized src="/brand/mousey-heart.svg" width={310} height={252} alt=""
+              className="pointer-events-none absolute -right-[12%] -bottom-[11%] w-[41%] rotate-6" />
           </div>
         </StudioHero>
         <StudioNight id="current-partners">
           <h2 className={heading}>{ro ? "Cine ne susține" : "Our supporters"}</h2>
-          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-2 gap-6 pb-10 sm:grid-cols-3 lg:grid-cols-5">
             {partners.map(partner => (
               <Link key={partner.name} href={partner.url} target="_blank" rel="noreferrer" className="group min-w-0">
                 <span className="flex aspect-[1.7] items-center justify-center rounded-xl bg-white p-4 motion-safe:transition-transform motion-safe:group-hover:-rotate-3">
@@ -63,11 +67,16 @@ export default async function PartnersPage() {
             ))}
           </div>
         </StudioNight>
-        <div id="sponsorship"><SponsorshipOptions content={content.sponsorship} /></div>
+        <div id="sponsorship" className="relative scroll-mt-16">
+          <DeliveryDivider />
+          <SponsorshipOptions content={content.sponsorship} />
+        </div>
         <section className={container + " grid gap-10 py-16 sm:py-24 lg:grid-cols-[.8fr_1.2fr]"}>
-          <div>
+          <div className="relative">
             <h2 className={heading}>{ro ? "Parteneriate" : "Partnerships"}</h2>
             <Button asChild size="lg" className={action + " mt-7"}><Link href={links.contact}>{content.process.action}</Link></Button>
+            <Image unoptimized src="/brand/paper-flight.svg" width={440} height={171} alt=""
+              className="pointer-events-none mt-7 w-[72%] max-w-xs max-lg:hidden" />
           </div>
           <StudioAccordion triggerClassName="sm:text-xl" items={sections.map(section => ({
             key: section.title,

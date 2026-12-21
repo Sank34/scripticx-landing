@@ -1,9 +1,11 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import type { KnowledgeArticleMeta } from "@/lib/knowledge-data";
 
 export function ArticleOutline({ headings }: Pick<KnowledgeArticleMeta, "headings">) {
+  const locale = useLocale();
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function ArticleOutline({ headings }: Pick<KnowledgeArticleMeta, "heading
 
   return (
     <aside className="sticky top-36 hidden h-fit max-h-[calc(100svh-11rem)] overflow-y-auto py-3 pr-2 pl-1 xl:block">
-      <div className="mb-3 text-sm font-semibold">On this page</div>
+      <div className="mb-3 text-sm font-semibold">{locale === "ro" ? "Pe această pagină" : "On this page"}</div>
       <nav className="border-l text-sm">
         {headings.map((heading) => (
           <a

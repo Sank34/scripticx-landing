@@ -1,0 +1,37 @@
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
+
+## Find a problem
+
+Open [Problems](https://platform.scripticx.org/problems). For [homework](/docs/homework) or a [competition](/docs/competitions), start on the activity page so your submission counts there.
+
+<GuideFigure screen="problems" alt="Chapters and topics in Problems" />
+
+- **By chapter** groups exercises by topic. Choose **Conditional statements** to practise IF or **Loops** for WHILE.
+- **All problems** shows the full list. Use it when you know the title but can’t remember the chapter.
+
+<GuideFigure screen="library" alt="Filtered list showing Absolute Value" />
+
+- **Search problems** looks up a title. Choose **Easy** for simpler exercises and **All progress** to include ones you’ve already solved.
+- **Absolute Value** is our example. Open it and sign in if prompted.
+
+## Write and test your solution
+
+<GuideFigure screen="submit" alt="The active file, language selector and Submit button" />
+
+- **Problem** contains the instructions. This exercise asks for the absolute value of an integer.
+- **MiniScript+** is the selected language. In **absolute-value.msp**, read the input and print only the answer without any extra text.
+
+<HighlightedCodeBlock code={`INPUT N
+PRINT ABS(N)`} />
+
+Run the program three times in the [editor](/docs/editor). Both −7 and 7 should give you 7, and 0 should give you 0. If you edited the code there, copy the tested version back to the problem page.
+
+Select **Submit** at the top right or press **Ctrl + Enter** or **⌘ + Enter** on a Mac. If the button is disabled, check that the file contains code and wait for syncing to finish.
+
+## Check your submission
+
+<GuideFigure screen="test" alt="The sidebar and submission history" />
+
+- **My solution** (test tube) shows the evaluation result. If a test fails, check the output format and try a boundary case such as 0.
+- **Submissions** (clock) opens your history. Select an attempt to read or copy the submitted code. Compare it with the current version before submitting again.

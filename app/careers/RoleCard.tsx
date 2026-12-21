@@ -3,6 +3,7 @@ import Link from "@/components/LocalizedLink";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import type { CareerRole } from "@/config/careers";
+import { careersEmail } from "@/config/contact";
 import type { SiteLocale } from "@/config/languages";
 
 function Details({ title, items }: { title: string; items: string[] }) {
@@ -55,9 +56,14 @@ export function RoleCard({ role, locale, preview }: { role: CareerRole; locale: 
             <Details title="Nice to have" items={role.niceToHave[locale]} />
             {role.category === "volunteer" && <Details title={ro ? "Ce vei învăța" : "What you’ll learn"} items={role.learning[locale]} />}
           </div>
-          <div className="flex items-center justify-between border-t px-5 py-4 font-medium sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 border-t px-5 py-4 font-medium sm:px-7">
             {status}
-            {applyUrl && <Button asChild className="min-h-11"><Link href={applyUrl}>{ro ? "Aplică" : "Apply"}</Link></Button>}
+            {applyUrl ? <Button asChild className="min-h-11"><Link href={applyUrl}>{ro ? "Aplică" : "Apply"}</Link></Button> : (
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#287452]"
+                href={`mailto:${careersEmail}?subject=${encodeURIComponent(`${category} - ${title}`)}`}>
+                {careersEmail}
+              </a>
+            )}
           </div>
         </DialogContent>
       </Dialog>

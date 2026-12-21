@@ -23,9 +23,9 @@ export function builder({p,l,g,glint,cross,paw,robot,tube}) {
     glint(44,119,.78,mint) + glint(318,299,.9);
 }
 
-export function repair({p,l,g,glint,paw,robot,tube}) {
+export function repair({p,l,g,glint,cross,paw,robot,tube}) {
   return tube("M39 312C107 353 143 288 98 288C61 288 85 376 201 348Q349 310 322 237",10,mint) +
-    g(192,148,-9,1,robot("focused")) +
+    g(192,148,-9,1,robot("focused", cross(-30,63,.68))) +
     tube("M88 165Q38 210 96 253M291 122Q346 138 311 210",32) +
     l("M56 185l25 15m-25 16 26 1m237-94-12 29m33 1-28 11",ink,3) +
     tube("M41 311Q61 249 141 251",10,mint) +
@@ -39,14 +39,15 @@ export function repair({p,l,g,glint,paw,robot,tube}) {
     glint(66,99,.85) + glint(311,58,.68,mint);
 }
 
-export function winter({p,f,l,e,g,glint,paw,robot,tube}) {
+export function winter({p,f,l,e,g,glint,cross,paw,robot,tube}) {
   return g(197,201,-7,1,
     p("M-71 83Q-129 148-149 92L-167 134Q-145 182-53 121Z",coral) +
     l("M-145 110l-15 33m31-23-12 30",milk,6) +
-    robot("wink") +
+    robot("wink", "") +
     p("M-105-79Q-112-165 24-164Q91-167 135-80Q115-101 82-94L76-74Z",coral) +
     f("M60-127Q66-90 20-89L81-84Z","#d35438") +
     p("M-114-90Q-86-115 82-97Q106-96 94-65Q-2-75-113-56Q-125-76-114-90Z",milk) +
+    cross(-36,-86,.72) +
     e(138,-74,26,26,milk,5) +
     l("M-99-81v14m15-17 1 13m68-16 1 10m15-11-1 11m67-10v10",shell,4) +
     p("M-94 78Q-5 91 89 71L86 112Q10 125-97 115Z",coral) +

@@ -20,13 +20,19 @@
       </g>
     </g>
     <path d="m146 105-31-9m32 16-35 3m39 4-28 12m114-32 19-9m-19 16 29-1m-30 7 19 6"/>
-    <path d="m177 132 10 8-8 9m26-17-16 17m11-6 7 6" stroke="#86edbf" stroke-width="5"/>
+    <g transform="translate(191 142) scale(.71) translate(-24 -16.75)" stroke-width="2" stroke-linejoin="miter" fill="#86edbf">
+      <path d="M36.6756 32.1014L21.6211 19.6272L32.9464 5.95932L36.3138 8.7496L27.943 18.852L39.63 28.5359L36.6756 32.1014Z"/>
+      <path d="M11.3264 1.40809L26.3809 13.8823L15.0556 27.5502L11.6881 24.7599L20.059 14.6576L8.37196 4.97363L11.3264 1.40809Z"/>
+    </g>
   </g>
   <!-- Mint clamshell and an X cut into the lid. -->
   <path d="M170 168h153q0 8-11 8H175Z" fill="white"/>
   <path d="M214 168 232 106q1-6 8-6l95-1q6 0 4 7l-21 62Z" fill="#8aeac2"/>
   <path d="M220 164 239 106l94-2" stroke="#edfff8" stroke-width="2.6"/>
-  <path d="m265 124 8 9-12 10m29-20-19 20m12-7 6 7" stroke-width="4"/>
+  <g transform="translate(278 135) scale(.94) translate(-24 -16.75)" stroke-width="2" stroke-linejoin="miter">
+    <path d="M36.6756 32.1014L21.6211 19.6272L32.9464 5.95932L36.3138 8.7496L27.943 18.852L39.63 28.5359L36.6756 32.1014Z"/>
+    <path d="M11.3264 1.40809L26.3809 13.8823L15.0556 27.5502L11.6881 24.7599L20.059 14.6576L8.37196 4.97363L11.3264 1.40809Z"/>
+  </g>
   <path d="M189 167c-3-17 19-22 25-8q3 10-5 8t-9 0Z" fill="#cacdc9"/>
   <path d="m201 166 1-5" stroke-width="2"/>
   <path d="m346 145 38-1q0 30-10 31h-16q-10 0-12-30Zm38 5q16-6 12 6-1 7-14 8" fill="#fffdf5"/>

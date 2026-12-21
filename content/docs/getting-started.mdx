@@ -1,50 +1,35 @@
-<Callout title="Welcome to ScripticX">
-  This guide gives you the shortest path from creating an account to running
-  your first program.
-</Callout>
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
 
-## What is ScripticX?
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
 
-ScripticX is a learning platform for practicing programming through focused
-problems, instant execution, and community feedback. It is designed to make the
-first steps approachable without hiding the logic that matters later.
+## Open the editor
 
-The platform combines:
+[Sign in](https://platform.scripticx.org/login) or create an account. Open the [editor](https://platform.scripticx.org/editor) and choose MiniScript+. Everything runs in your browser.
 
-- interactive programming exercises;
-- a browser-based editor and execution environment;
-- classes and assignments;
-- progress tracking;
-- solution sharing and community features.
+Prefer to start with a working file? Go to [Basic programs](https://platform.scripticx.org/examples/basics) and find **Display two messages**. Predict the output before you run it.
 
-## Your first session
+<GuideFigure screen="basics" alt="The hello.msp example in Basic programs" />
 
-1. Create or sign in to your account on the [ScripticX platform](https://platform.scripticx.org).
-2. Open **Problems** and choose an introductory exercise.
-3. Read the expected input and output carefully.
-4. Write your solution in the editor.
-5. Select **Run** to inspect the result, then submit when you are ready.
+- **hello.msp** — Read the PRINT lines. Each displays one word.
+- **Open in editor** — Open the file to edit the example.
+- **Expected result** — Check what the console should display.
 
-Your work is associated with your account so you can return to it and review
-your progress.
+Run the example once. You should see `Hello` and `World` on separate lines. Replace both lines for the next exercise.
 
-## How learning works
+## Write and run the code
 
-ScripticX encourages short feedback loops: understand a problem, write a small
-solution, run it, and improve it. Exercises introduce concepts gradually and
-give you space to experiment.
+See [the editor guide](/docs/editor) if you need help finding Run or Output.
 
-| Area | What it helps you do |
-| --- | --- |
-| Problems | Practice one concept at a time |
-| Editor | Write and run code in the browser |
-| Classes | Follow structured assignments |
-| Community | Compare approaches and share solutions |
-| Dashboard | Track activity and progress |
+Mousey has 3 apples. Robotrix brings 2 more. Copy this into the editor and press **Run**.
 
-## Next steps
+<HighlightedCodeBlock code={`apples = 3
+apples = apples + 2
+PRINT apples`} />
 
-Continue with [MiniScript+ basics](/docs/miniscript) to learn variables,
-conditions, loops, and input. You can also open the
-[online editor](https://platform.scripticx.org/editor) and experiment as you
-read.
+You should see **5** in the console. The second line takes the value of `apples`, adds 2 and saves the result back to the same variable.
+
+## Make a change
+
+What if Robotrix eats two apples instead? Replace `+ 2` with `- 2` and run it again. If you see **1**, you’ve got it.
+
+Next, [try a problem](/docs/problems) or [learn how loops work in MiniScript+](/docs/miniscript).

@@ -46,7 +46,6 @@ export function SponsorshipOptions({ content }: { content: SponsorshipContent })
                     </article>
                   ))}
                 </div>
-                {mode === "financial" && <p className="mt-6 max-w-2xl leading-6 text-muted-foreground">{content.note}</p>}
               </TabsContent>
             ))}
           </TabsPanels>

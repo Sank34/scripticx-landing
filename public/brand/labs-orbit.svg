@@ -6,7 +6,10 @@
     <circle cx="234" cy="95" r="73" fill="#fffdf3"/>
     <path d="M185 149q78 9 105-99c49 58-40 154-105 99" fill="#b9f4d8" stroke="none"/>
     <path d="M171 67c38 26 88-26 121-16m-112 2q32 8 74-27m-26 128q24-9 47-8" stroke="#25855b" stroke-width="2.4"/>
-    <path d="m219 77 10 11-10 10m30-21-19 21m13-7 7 8" stroke-width="4"/>
+    <g transform="translate(234 86) scale(1.05) translate(-24 -16.75)" stroke-width="2" stroke-linejoin="miter">
+      <path d="M36.6756 32.1014L21.6211 19.6272L32.9464 5.95932L36.3138 8.7496L27.943 18.852L39.63 28.5359L36.6756 32.1014Z"/>
+      <path d="M11.3264 1.40809L26.3809 13.8823L15.0556 27.5502L11.6881 24.7599L20.059 14.6576L8.37196 4.97363L11.3264 1.40809Z"/>
+    </g>
     <path d="M72 95c0 41 324 41 324 0l-21 0c0 26-282 26-282 0Z" fill="#85eec2"/>
     <path d="M122 114q103 16 210 2" stroke="#fff" stroke-width="2"/>
   </g>

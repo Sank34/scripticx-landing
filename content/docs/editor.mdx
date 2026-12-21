@@ -1,0 +1,24 @@
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
+
+## Files and output
+
+Open the [editor](https://platform.scripticx.org/editor) and choose MiniScript+. In this example main.msp contains a loop that prints three numbers.
+
+<GuideFigure screen="editor" alt="Explorer on the left, code in the centre and the console below" />
+
+- **Explorer** lists the files in your project. Use **New file** to create a file or **New folder** to group exercises. Select a file to edit it.
+- **main.msp** is the active tab. When several files are open, select the tab containing the program you want to run.
+- **Run / Save** are at the top right. The triangle runs your program and the disk saves your changes.
+- **Output** shows what your program prints. Expect 0, 1 and 2 on separate lines. If you see an error, find the line mentioned in the message.
+
+## Step through a loop
+
+Open **Run and debug** on the left. Before running the program, predict whether it will print 3.
+
+<GuideFigure screen="debug" alt="Run options for the active file" />
+
+- **Run active file** executes the selected file. Check the tab name if you see output from another exercise.
+- **Step through** lets you advance one instruction at a time. Watch X in **Debugger**. When X reaches 3, the condition `X < 3` becomes false. The loop ends before the next PRINT.
+- **Analyze complexity** runs the analysis. In **Complexity**, see how the operation count changes as you raise the loop limit.
+
+Start [Live Share](/docs/live-share) to work with a teammate. To get a score, submit your code from the [problem page](/docs/problems).

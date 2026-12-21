@@ -1,8 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" fill="none" stroke="#112e27" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .rest { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion { animation: 4.2s cubic-bezier(.42,0,.32,1) infinite alternate both }
+      .shoulder { transform-origin: 369px 224px; animation-name: shoulder }
+      .elbow { transform-origin: 296px 65px; animation-name: elbow }
+      .wrist { transform-origin: 152px 92px; animation-name: wrist }
+      .jaw { transform-origin: 138px 114px; animation-name: grip }
+      .start { animation-name: start }
+      .end { animation-name: end }
+      .held { animation-name: held }
+      .rays { animation-name: rays }
+    }
+    /* Angles relative to the parent joint. The wrist cancels both rotations
+       so the claw stays upright during pickup, transfer and release. */
+    @keyframes shoulder {
+      0%, 4%, 38% { transform: rotate(.722deg) }
+      16%, 22% { transform: rotate(0deg) }
+      61%, 96%, 100% { transform: rotate(31.132deg) }
+      78%, 84% { transform: rotate(26.914deg) }
+    }
+    @keyframes elbow {
+      0%, 4%, 38% { transform: rotate(14.632deg) }
+      16%, 22% { transform: rotate(0deg) }
+      61%, 96%, 100% { transform: rotate(-29.482deg) }
+      78%, 84% { transform: rotate(-42.119deg) }
+    }
+    @keyframes wrist {
+      0%, 4%, 38% { transform: rotate(-15.354deg) }
+      16%, 22% { transform: rotate(0deg) }
+      61%, 96%, 100% { transform: rotate(-1.65deg) }
+      78%, 84% { transform: rotate(15.205deg) }
+    }
+    @keyframes grip {
+      0%, 16%, 84%, 100% { transform: rotate(17deg) }
+      22%, 78% { transform: rotate(0deg) }
+    }
+    /* Swap the ball only while the arm is stationary. */
+    @keyframes start { 0%, 19% { opacity: 1 } 19.01%, 100% { opacity: 0 } }
+    @keyframes held { 0%, 19%, 81%, 100% { opacity: 0 } 19.01%, 80.99% { opacity: 1 } }
+    @keyframes end { 0%, 80.99% { opacity: 0 } 81%, 100% { opacity: 1 } }
+    @keyframes rays {
+      0%, 19%, 30%, 70%, 81%, 100% { opacity: 0 }
+      22%, 78% { opacity: 1 }
+    }
+  </style>
   <defs>
-    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#86bfa7" stroke="none"/>
-    </pattern>
+    <g id="ball">
+      <circle cx="152" cy="143" r="17" fill="#ffc76c"/>
+      <path d="M144 141q1-6 7-7" stroke="#fff9dd"/>
+    </g>
+    <path id="finger" d="M138 110v6l-12 13v21l8 6 1-21 13-12v-13" fill="#fffdf3"/>
     <g id="joint">
       <circle r="31" fill="#6ee7b7"/>
       <circle r="21" fill="#fffdf3"/>
@@ -15,39 +63,55 @@
     </g>
     <path id="spark" d="M0-15Q2-2 14 0Q2 2 0 15Q-2 2-14 0Q-2-2 0-15Z"/>
   </defs>
-  <rect x="36" y="21" width="463" height="277" fill="url(#dots)" opacity=".55" stroke="none"/>
   <g stroke="#398266" stroke-width="2">
     <path d="M35 299h468M73 318h96m12 0h19M411 311h64"/>
     <path d="M103 106C187-16 415-13 482 146M28 247c22-93 131-127 202-76" stroke-dasharray="4 8"/>
     <path d="m469 138 14 11 2-19M36 78h22m-11-11v22m411 144h22m-11-11v22"/>
     <use href="#spark" transform="translate(243 216) scale(.8)" fill="#fffdf3"/>
-    <use href="#spark" transform="translate(422 74)" fill="#fffdf3"/>
+    <use href="#spark" transform="translate(451 62)" fill="#fffdf3"/>
   </g>
   <!-- The graph and the node in the gripper -->
   <path d="m57 241 55-50 37 78 46-62-83-16-18 97-37-47 92 28-55 19m101-81 19 75-65-13" stroke="#386452" stroke-width="2.7"/>
-  <path d="m112 191 40-48 43 64" stroke="#276249" stroke-width="2.5" stroke-dasharray="5 6"/>
+  <path d="m112 191 40-48 43 64 49-43" stroke="#276249" stroke-width="2.5" stroke-dasharray="5 6"/>
+  <g fill="#fffdf3" stroke="#398266" stroke-width="2.5">
+    <circle cx="152" cy="143" r="13"/>
+    <circle cx="244" cy="164" r="13"/>
+  </g>
   <use href="#node" x="57" y="241"/><use href="#node" x="94" y="288"/>
   <use href="#node" x="149" y="269"/><use href="#node" x="214" y="282"/>
   <circle cx="112" cy="191" r="13" fill="#6ee7b7"/><circle cx="195" cy="207" r="12" fill="#6ee7b7"/>
-  <circle cx="152" cy="143" r="17" fill="#ffc76c"/>
-  <path d="M144 141q1-6 7-7" stroke="#fff9dd"/>
-  <path d="m113 136-11-4m15-9-8-8m81 20 12-4m-17-10 9-9" stroke="#21694f"/>
+  <g class="motion rest end">
+    <use href="#ball" x="92" y="21"/>
+  </g>
+  <use class="motion rest start" href="#ball"/>
   <!-- Arm base, cable and articulated links -->
   <ellipse cx="371" cy="299" rx="115" ry="9" fill="#b3e8ce" stroke="none"/>
   <path d="M300 298v-18q0-9 10-9h121q10 0 10 9v18Z" fill="#6ee7b7"/>
   <path d="M316 271v-13q0-7 8-7h93q8 0 8 7v13Z" fill="#fafff9"/>
   <path d="M333 251v-17a37 37 0 0 1 74 0v17Z" fill="#143d32"/>
   <path d="M306 289h66m40-4h14m-25 0h1"/>
-  <path d="M370 228q87-56-15-143-33-28-60-22L165 91" stroke-width="10"/>
-  <path d="M370 228q87-56-15-143-33-28-60-22L165 91" stroke="#62cda3" stroke-width="3"/>
-  <path d="m345 241-75-146 55-25 68 142q7 19-9 29t-39 0Z" fill="#38b78b"/>
-  <path d="m340 216-68-129 43-19 64 135q11 23-8 29t-31-16Z" fill="#fffdf3"/>
-  <path d="m350 205-44-88 12-6 43 88Z" fill="#6ee7b7" stroke-width="2.5"/>
-  <use href="#joint" transform="translate(369 224) scale(.83)"/>
-  <path d="m148 86 135-40 12 47-139 26Z" fill="#38b78b"/>
-  <path d="m148 77 136-36 11 44-141 25Z" fill="#fffdf3"/>
-  <path d="m185 82 59-14m-55 22 32-7m16-3 9-2" stroke="#21694f"/>
-  <use href="#joint" x="296" y="65"/>
-  <path d="M138 102v14l-17 13v21l8 6 1-21 22-13 22 13 1 21 8-6v-21l-17-13v-14Z" fill="#fffdf3"/>
-  <use href="#joint" transform="translate(152 92) scale(.72)"/>
+  <g class="motion shoulder">
+    <path d="M370 228q87-56-15-143-33-28-59-20" stroke-width="10"/>
+    <path d="M370 228q87-56-15-143-33-28-59-20" stroke="#62cda3" stroke-width="3"/>
+    <path d="m345 241-75-146 55-25 68 142q7 19-9 29t-39 0Z" fill="#38b78b"/>
+    <path d="m340 216-68-129 43-19 64 135q11 23-8 29t-31-16Z" fill="#fffdf3"/>
+    <path d="m350 205-44-88 12-6 43 88Z" fill="#6ee7b7" stroke-width="2.5"/>
+    <use href="#joint" transform="translate(369 224) scale(.83)"/>
+    <g class="motion elbow">
+      <path d="m148 86 135-40 12 47-139 26Z" fill="#38b78b"/>
+      <path d="m148 77 136-36 11 44-141 25Z" fill="#fffdf3"/>
+      <path d="m185 82 59-14m-55 22 32-7m16-3 9-2" stroke="#21694f"/>
+      <use href="#joint" x="296" y="65"/>
+      <g class="motion wrist">
+        <use class="motion held" href="#ball"/>
+        <use class="motion jaw" href="#finger"/>
+        <g transform="translate(304 0) scale(-1 1)">
+          <use class="motion jaw" href="#finger"/>
+        </g>
+        <path d="M138 102v14l14 6 14-6v-14Z" fill="#fffdf3"/>
+        <use href="#joint" transform="translate(152 92) scale(.72)"/>
+        <path class="motion rays" d="m113 136-11-4m15-9-8-8m81 20 12-4m-17-10 9-9" stroke="#21694f"/>
+      </g>
+    </g>
+  </g>
 </svg>

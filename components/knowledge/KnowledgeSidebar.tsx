@@ -3,7 +3,7 @@
 import Link from "@/components/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { stripLocale } from "@/lib/locale-path";
-import { BookOpen, Code2, FileText, LayoutGrid, PanelLeft, ShieldCheck } from "lucide-react";
+import { LayoutGrid, PanelLeft } from "lucide-react";
 import { useLocale } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -20,19 +20,13 @@ import {
 import { getKnowledgeArticles, getKnowledgeSections } from "@/lib/knowledge-data";
 import { cn } from "@/lib/utils";
 
-const sectionIcons = {
-  Learn: BookOpen,
-  Developers: Code2,
-  Trust: ShieldCheck,
-  Legal: FileText,
-};
+import { sectionIcons } from "./sectionIcons";
 
 function SidebarContent({ closeOnSelect = false }: { closeOnSelect?: boolean }) {
   const pathname = stripLocale(usePathname() ?? "/");
   const locale = useLocale();
   const articles = getKnowledgeArticles(locale);
-  // Navigation chrome stays English; only article titles follow the locale.
-  const sections = getKnowledgeSections("en");
+  const sections = getKnowledgeSections(locale);
 
   const overview = (
     <Link
@@ -41,12 +35,12 @@ function SidebarContent({ closeOnSelect = false }: { closeOnSelect?: boolean }) 
       className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm font-semibold hover:bg-muted/60 aria-[current=page]:bg-[#cdf4df] aria-[current=page]:text-[#124930]"
     >
       <LayoutGrid className="size-4" />
-      Overview
+      {locale === "ro" ? "Toate ghidurile" : "All guides"}
     </Link>
   );
 
   return (
-    <nav aria-label="Knowledge Center navigation" className="space-y-6 p-1">
+    <nav aria-label={locale === "ro" ? "Navigare în ghiduri" : "Knowledge Center navigation"} className="space-y-6 p-1">
       {closeOnSelect ? <SheetClose asChild>{overview}</SheetClose> : overview}
       {sections.map((section) => {
         const Icon = sectionIcons[section.id];
@@ -93,6 +87,7 @@ function SidebarContent({ closeOnSelect = false }: { closeOnSelect?: boolean }) 
 }
 
 export function KnowledgeSidebar() {
+  if (stripLocale(usePathname() ?? "/") === "/knowledge") return null;
   return (
     <aside className="sticky top-[7.5rem] hidden h-[calc(100svh-7.5rem)] w-[16rem] shrink-0 self-start border-r lg:block xl:w-[18rem]">
       <div className="h-full px-3 py-5 xl:px-4">
@@ -105,6 +100,7 @@ export function KnowledgeSidebar() {
 }
 
 export function KnowledgeMobileNavigation() {
+  const ro = useLocale() === "ro";
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -112,17 +108,17 @@ export function KnowledgeMobileNavigation() {
           variant="outline"
           size="sm"
           className="h-11 min-w-11 cursor-pointer rounded-xl px-2.5 sm:h-10 lg:hidden"
-          aria-label="Open navigation"
+          aria-label={ro ? "Deschide meniul" : "Open navigation"}
         >
           <PanelLeft className="size-4" />
-          <span className="hidden sm:inline">Browse</span>
+          <span className="hidden sm:inline">{ro ? "Meniu" : "Browse"}</span>
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="sx-brand w-[min(88vw,330px)] gap-0 p-0">
         <SheetHeader className="border-b">
           <SheetTitle>Knowledge Center</SheetTitle>
           <SheetDescription className="sr-only">
-            Browse ScripticX guides and policies.
+            {ro ? "Ghiduri și politici ScripticX" : "Browse ScripticX guides and policies."}
           </SheetDescription>
         </SheetHeader>
         <ScrollArea className="min-h-0 flex-1 px-3 py-4">

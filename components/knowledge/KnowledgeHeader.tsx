@@ -1,9 +1,14 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { stripLocale } from "@/lib/locale-path";
 import Link from "@/components/LocalizedLink";
 import { BookOpen } from "lucide-react";
 import { KnowledgeSearch } from "@/components/knowledge/KnowledgeSearch";
 import { KnowledgeMobileNavigation } from "@/components/knowledge/KnowledgeSidebar";
 
 export function KnowledgeHeader() {
+  const overview = stripLocale(usePathname() ?? "/") === "/knowledge";
   return (
     <div className="sticky top-16 z-30 border-b bg-[var(--paper)]">
       <div className="mx-auto flex h-14 max-w-[96rem] items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
@@ -14,11 +19,11 @@ export function KnowledgeHeader() {
           <BookOpen className="size-5 text-[#216447]" />
           Knowledge Center
         </Link>
-        <span className="hidden border-l pl-4 text-sm text-muted-foreground md:inline">
+        <span className="hidden border-l pl-4 text-sm text-muted-foreground lg:inline">
           ScripticX
         </span>
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
-          <KnowledgeSearch />
+          {!overview && <KnowledgeSearch />}
           <KnowledgeMobileNavigation />
         </div>
       </div>

@@ -1,48 +1,35 @@
-<Callout title="Bine ai venit pe ScripticX">
-  Acest ghid îți arată cel mai scurt drum de la crearea contului până la
-  rularea primului program.
-</Callout>
+import { GuideFigure } from "@/components/knowledge/GuideFigure";
 
-## Ce este ScripticX?
+import { HighlightedCodeBlock } from "@/components/knowledge/HighlightedCodeBlock";
 
-ScripticX este o platformă de învățare a programării prin probleme clare,
-execuție instant și feedback din comunitate. Primii pași sunt accesibili, fără
-să ascundem logica de care vei avea nevoie mai târziu.
+## Deschide editorul
 
-Platforma combină:
+[Intră în cont](https://platform.scripticx.org/login) sau creează unul. Deschide [editorul](https://platform.scripticx.org/editor) și alege MiniScript+. Ai tot ce îți trebuie în browser.
 
-- exerciții interactive de programare;
-- un editor și un mediu de execuție în browser;
-- clase și teme;
-- urmărirea progresului;
-- distribuirea soluțiilor și funcții de comunitate.
+Poți începe și cu un fișier gata scris. Deschide [Basic programs](https://platform.scripticx.org/examples/basics) și caută **Display two messages**. Încearcă să ghicești ce va apărea în consolă înainte să rulezi codul.
 
-## Prima ta sesiune
+<GuideFigure screen="basics" alt="Exemplul hello.msp din Basic programs" />
 
-1. Creează un cont sau autentifică-te pe [platforma ScripticX](https://platform.scripticx.org).
-2. Deschide **Probleme** și alege un exercițiu introductiv.
-3. Citește cu atenție datele de intrare și rezultatul așteptat.
-4. Scrie soluția în editor.
-5. Apasă **Rulează**, verifică rezultatul și trimite soluția când ești pregătit.
+- **hello.msp** — Citește liniile cu PRINT. Fiecare afișează câte un cuvânt.
+- **Open in editor** — Deschide fișierul în editor ca să poți modifica exemplul.
+- **Expected result** — Aici vezi ce ar trebui să apară în consolă.
 
-Activitatea este asociată contului tău, astfel încât să poți reveni și să-ți
-urmărești progresul.
+Dacă ai deschis exemplul, rulează-l o dată. Vei vedea `Hello` și `World` pe linii separate. Pentru exercițiul de mai jos, înlocuiește ambele linii.
 
-## Cum funcționează învățarea
+## Scrie și rulează codul
 
-ScripticX încurajează cicluri scurte de feedback: înțelegi problema, scrii o
-soluție mică, o rulezi și o îmbunătățești.
+Vezi [cum funcționează editorul](/docs/editor) dacă nu găsești Run sau Output.
 
-| Zonă | Cum te ajută |
-| --- | --- |
-| Probleme | Exersezi câte un concept |
-| Editor | Scrii și rulezi cod în browser |
-| Clase | Urmezi teme structurate |
-| Comunitate | Compari abordări și distribui soluții |
-| Dashboard | Urmărești activitatea și progresul |
+Mousey are 3 mere. Robotrix îi mai aduce 2. Copiază codul în editor și apasă **Run**.
 
-## Pașii următori
+<HighlightedCodeBlock code={`mere = 3
+mere = mere + 2
+PRINT mere`} />
 
-Continuă cu [Bazele MiniScript+](/docs/miniscript) pentru variabile, condiții,
-bucle și input. Poți deschide și
-[editorul online](https://platform.scripticx.org/editor) pentru a experimenta.
+În consolă ar trebui să apară **5**. Pe a doua linie, programul ia valoarea lui `mere`, adaugă 2 și salvează rezultatul în aceeași variabilă.
+
+## Încearcă o schimbare
+
+Ce se întâmplă dacă Robotrix mănâncă două mere? Înlocuiește `+ 2` cu `- 2` și rulează din nou. Dacă vezi **1**, ai prins ideea.
+
+Mai departe, poți [rezolva o problemă](/docs/problems) sau poți vedea [cum scrii o buclă în MiniScript+](/docs/miniscript).
