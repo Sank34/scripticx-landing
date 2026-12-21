@@ -60,48 +60,19 @@ function withoutTrailingBrand(title: string) {
   return title.replace(/\s*(?:\||—|-)\s*ScripticX\s*$/i, "").trim();
 }
 
-function getSocialSection(path: string, locale: KnowledgeLocale) {
-  if (
-    path.startsWith("/knowledge") ||
-    path.startsWith("/docs") ||
-    path.startsWith("/legal") ||
-    path.startsWith("/trust")
-  ) {
-    return "Knowledge Center";
-  }
-
-  if (path.startsWith("/education")) return "Education Center";
-  if (path.startsWith("/events")) return locale === "ro" ? "Evenimente" : "Events";
-  if (path.startsWith("/development")) return "Development";
-  if (path.startsWith("/platform")) return "Platform";
-  if (path.startsWith("/labs")) return "ScripticX Research Labs";
-  if (path.startsWith("/brand-kit")) return "ScripticX Brand Kit";
-  if (path.startsWith("/about")) return locale === "ro" ? "Despre noi" : "About us";
-  if (path.startsWith("/careers")) return locale === "ro" ? "Cariere" : "Careers";
-  if (path.startsWith("/members")) return locale === "ro" ? "Echipa" : "Our team";
-  if (path.startsWith("/partners")) return locale === "ro" ? "Parteneri" : "Partners";
-  if (path.startsWith("/verify")) return locale === "ro" ? "Certificate" : "Certificates";
-
-  return locale === "ro"
-    ? "Educație · Development · Platform"
-    : "Education · Development · Platform";
-}
-
 export function createSocialImageUrl({
   title,
   description,
-  section,
   path = "/",
 }: {
   title: string;
   description: string;
-  section: string;
   path?: string;
 }) {
   const url = new URL("/api/social-image", siteConfig.url);
+  url.searchParams.set("v", "2");
   url.searchParams.set("title", title);
   url.searchParams.set("description", description);
-  url.searchParams.set("section", section);
   url.searchParams.set("path", path);
   return url.toString();
 }
@@ -127,7 +98,6 @@ export function createPageMetadata({
   const socialImage = createSocialImageUrl({
     title: pageTitle,
     description: pageDescription,
-    section: getSocialSection(path, normalized),
     path,
   });
 

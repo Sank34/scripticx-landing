@@ -18,6 +18,7 @@ import { getSiteLocale } from "@/config/languages";
 import { links } from "@/config/links";
 import { partners } from "@/config/partners";
 import { teamMembers } from "@/config/team";
+import { homeHero } from "@/config/home-hero";
 
 const supporterGroups = [
   {
@@ -43,9 +44,7 @@ const supporterGroups = [
 
 const home = {
   ro: {
-    titleStart: "Unde tehnologia",
-    titleEnd: "întâlnește educația.",
-    intro: "Ai nevoie de un site? Vrei să înveți programare? Sau doar arunci o privire? Atunci ai ajuns unde trebuie :)",
+    ...homeHero.ro,
     courses: "Vezi programele",
     work: "Vreau un website",
     learn: "Vreau să învăț",
@@ -72,9 +71,7 @@ const home = {
     contact: "Scrie-ne",
   },
   en: {
-    titleStart: "Where software",
-    titleEnd: "meets education.",
-    intro: "Need a website? Curious about coding? Or just here to explore? You're in the right place :)",
+    ...homeHero.en,
     courses: "Explore programs",
     work: "I need a website",
     learn: "I want to learn",

@@ -7,6 +7,7 @@ import { getLocale } from "next-intl/server";
 import { CommandPalette } from "@/components/CommandPalette";
 import { getSiteCommands } from "@/lib/site-commands";
 import { getSiteLocale } from "@/config/languages";
+import { homeHero } from "@/config/home-hero";
 import Navbar from "@/components/Navbar";
 import BrandLoader from "@/components/marketing/BrandLoader";
 import { JsonLd, siteStructuredData } from "@/lib/structured-data";
@@ -37,12 +38,10 @@ export const viewport: Viewport = {
 };
 
 function homeSocialImage(locale: string) {
+  const hero = homeHero[getSiteLocale(locale)];
   return createSocialImageUrl({
-    title: locale === "ro"
-      ? "Predăm informatică. Construim software."
-      : "We teach coding. We build software.",
-    description: getSiteDescription(locale),
-    section: locale === "ro" ? "Brăila, România" : "Brăila, Romania",
+    title: `${hero.titleStart} ${hero.titleEnd}`,
+    description: hero.intro,
     path: "/",
   });
 }

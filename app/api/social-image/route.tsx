@@ -1,311 +1,233 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-
-import { ImageResponse } from "next/og";
+import {
+  createCanvas,
+  GlobalFonts,
+  loadImage,
+  Path2D,
+  type SKRSContext2D,
+} from "@napi-rs/canvas";
+import { homeHero } from "@/config/home-hero";
+import { pencilLine } from "@/components/marketing/PencilMark";
+import { glyphPixels, motif } from "@/lib/bracket-glyphs";
+import colors from "@/public/brand/colors.json";
 
 export const runtime = "nodejs";
 
-const geistFont = readFile(
-  join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf"),
-);
-const logoFile = readFile(join(process.cwd(), "public/logoSCX.svg"), "utf8");
-const logoWordmarkFile = readFile(join(process.cwd(), "public/logo-text.svg"), "utf8");
+const fonts = join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans");
+GlobalFonts.registerFromPath(join(fonts, "Geist-Black.ttf"), "CardHeading");
+GlobalFonts.registerFromPath(join(fonts, "Geist-Regular.ttf"), "CardBody");
 
-function cleanText(value: string | null, fallback: string, maxLength: number) {
-  const cleaned = (value || fallback)
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+const artwork = new Map([
+  ["development", "mascots/robotrix-builder"],
+  ["platform", "mascots/spacewalk"],
+  ["education", "mascots/mousey-school"],
+  ["events", "workshop-rover"],
+  ["labs", "labs"],
+  ["knowledge", "knowledge"],
+  ["docs", "knowledge"],
+  ["legal", "knowledge"],
+  ["trust", "knowledge"],
+  ["blog", "blog"],
+  ["contact", "paper-flight"],
+  ["careers", "mascots/robotrix-repair"],
+  ["partners", "robotrix-delivery"],
+  ["verify", "credential"],
+  ["members", "mousey-heart"],
+  ["brand-kit", "mascots/mousey-astronaut"],
+]);
 
-  if (cleaned.length <= maxLength) return cleaned;
-  const shortened = cleaned.slice(0, maxLength - 1);
-  const lastSpace = shortened.lastIndexOf(" ");
-  return (lastSpace > maxLength * 0.65 ? shortened.slice(0, lastSpace) : shortened) + "…";
+// Only local artwork from the fixed catalog is ever decoded.
+async function vector(name: string) {
+  const svg = await readFile(
+    join(process.cwd(), "public", name + ".svg"),
+    "utf8",
+  );
+  const source = svg.replace(/<svg[^>]*>/, (tag) => {
+    const [, w, h] = tag.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) ?? [];
+    if (!w || !h) return tag;
+    return tag
+      .replace(/ (width|height)="[^"]*"/g, "")
+      .replace(
+        "<svg",
+        `<svg width="${Number(w) * 2}" height="${Number(h) * 2}"`,
+      );
+  });
+  return loadImage(Buffer.from(source));
 }
 
-function cleanPath(value: string | null) {
-  const path = cleanText(value, "/", 80).split(/[?#]/)[0];
-  return path.startsWith("/") ? path : `/${path}`;
+function clean(value: string | null, fallback: string) {
+  return (
+    value
+      ?.replace(/[\p{Cc}\p{Cf}\s]+/gu, " ")
+      .trim()
+      .normalize("NFC") || fallback
+  );
 }
 
-function getRouteTheme(path: string) {
-  if (path.startsWith("/education")) {
-    return { accent: "#15803d", tint: "#dcfce7", line: "#86efac" };
+function wrap(
+  ctx: SKRSContext2D,
+  text: string,
+  width: number,
+  maxLines: number,
+) {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const next = line ? line + " " + word : word;
+    if (ctx.measureText(next).width <= width) {
+      line = next;
+    } else {
+      if (line) lines.push(line);
+      if (lines.length === maxLines || ctx.measureText(word).width > width)
+        return null;
+      line = word;
+    }
   }
+  return [...lines, line];
+}
 
-  if (path.startsWith("/development")) {
-    return { accent: "#6d28d9", tint: "#ede9fe", line: "#c4b5fd" };
+function fit(
+  ctx: SKRSContext2D,
+  text: string,
+  width: number,
+  heading: boolean,
+) {
+  const min = heading ? 42 : 23;
+  for (let size = heading ? 84 : 27; size >= min; size -= 2) {
+    ctx.font = heading ? `900 ${size}px CardHeading` : `${size}px CardBody`;
+    ctx.letterSpacing = heading ? `${-size * 0.035}px` : "0px";
+    const count = heading ? Math.min(4, Math.floor(180 / size)) : 3;
+    const lines = wrap(ctx, text, width, count);
+    if (!lines) continue;
+    // Keep a short last line from becoming a single orphaned word.
+    if (
+      lines.length > 1 &&
+      ctx.measureText(lines[lines.length - 1]).width < width * 0.55
+    ) {
+      for (const ratio of [0.8, 0.9]) {
+        const balanced = wrap(ctx, text, width * ratio, lines.length);
+        if (balanced) return { size, lines: balanced };
+      }
+    }
+    return { size, lines };
   }
-
-  if (path.startsWith("/platform")) {
-    return { accent: "#0369a1", tint: "#e0f2fe", line: "#7dd3fc" };
+  const chars = Array.from(text);
+  while (chars.length) {
+    chars.pop();
+    const lines = wrap(
+      ctx,
+      chars.join("").trimEnd() + "…",
+      width,
+      heading ? 4 : 3,
+    );
+    if (lines) return { size: min, lines };
   }
+  return { size: min, lines: ["…"] };
+}
 
-  if (
-    path.startsWith("/knowledge") ||
-    path.startsWith("/docs") ||
-    path.startsWith("/legal") ||
-    path.startsWith("/trust")
-  ) {
-    return { accent: "#a16207", tint: "#fef3c7", line: "#fcd34d" };
+function background(ctx: SKRSContext2D, edge: number) {
+  ctx.fillStyle = colors.Paper;
+  ctx.fillRect(0, 0, 1200, 630);
+  for (let col = 0; col < 42; col++) {
+    for (let row = 0; row < 12; row++) {
+      const x = col * 30 - 6;
+      const y = row * 34 + Math.sin(col / 6) * 43 - 82;
+      const fade = Math.max(0, Math.min(1, (x - 490) / 530, 1.3 - y / 300));
+      ctx.fillStyle = `rgba(30,119,82,${0.14 * fade})`;
+      for (const [dx, dy] of glyphPixels[
+        motif[(col + 2 * row) % motif.length]
+      ]) {
+        ctx.fillRect(x + dx * 4, Math.round(y) + dy * 4, 4, 4);
+      }
+    }
   }
-
-  if (path.startsWith("/partners")) {
-    return { accent: "#be123c", tint: "#ffe4e6", line: "#fda4af" };
-  }
-
-  if (path.startsWith("/members")) {
-    return { accent: "#7e22ce", tint: "#f3e8ff", line: "#d8b4fe" };
-  }
-
-  if (path.startsWith("/verify")) {
-    return { accent: "#0f766e", tint: "#ccfbf1", line: "#5eead4" };
-  }
-
-  return { accent: "#047857", tint: "#d1fae5", line: "#6ee7b7" };
+  ctx.fillStyle = "#0a1512";
+  ctx.fillRect(0, edge, 1200, 630 - edge);
+  ctx.fillStyle = "#1a2925";
+  for (let i = 0; i < 1200; i += 54) ctx.fillRect(i, edge, 1, 630 - edge);
+  for (let i = edge; i < 630; i += 54) ctx.fillRect(0, i, 1200, 1);
 }
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const title = cleanText(
-    searchParams.get("title"),
-    "Education, development and programming.",
-    82,
-  );
-  const description = cleanText(
-    searchParams.get("description"),
-    "Education, software development and a platform for learning, projects and collaboration.",
-    158,
-  );
-  const section = cleanText(searchParams.get("section"), "ScripticX", 46);
-  const pagePath = cleanPath(searchParams.get("path"));
-  const displayPath = pagePath === "/" ? "scripticx.org" : `scripticx.org${pagePath}`;
-  const titleSize = title.length > 68 ? 50 : title.length > 48 ? 58 : 68;
-  const theme = getRouteTheme(pagePath);
-  const [fontData, logoSvg, logoWordmark] = await Promise.all([
-    geistFont,
-    logoFile,
-    logoWordmarkFile,
+  const params = new URL(request.url).searchParams;
+  const section = params.get("path")?.split("/").filter(Boolean)[0] ?? "";
+  const art = artwork.get(section);
+  const title = clean(
+    params.get("title"),
+    `${homeHero.en.titleStart} ${homeHero.en.titleEnd}`,
+  ).slice(0, 180);
+  const intro = clean(
+    params.get("description"),
+    section ? "" : homeHero.en.intro,
+  ).slice(0, 240);
+  const [logo, illustration, mark] = await Promise.all([
+    vector("logo-text"),
+    vector("brand/" + (art ?? "mascots/footer")),
+    vector("logoSCX"),
   ]);
-  const logoDataUrl =
-    "data:image/svg+xml;base64," + Buffer.from(logoSvg).toString("base64");
-  const logoWordmarkDataUrl =
-    "data:image/svg+xml;base64," + Buffer.from(logoWordmark).toString("base64");
+  const canvas = createCanvas(1200, 630);
+  const ctx = canvas.getContext("2d");
+  const edge = art ? 406 : 376;
+  background(ctx, edge);
+  ctx.drawImage(logo, 69, 55, 242, 49);
 
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          position: "relative",
-          overflow: "hidden",
-          backgroundColor: "#fafaf8",
-          color: "#101112",
-          fontFamily: "Geist",
-          padding: "54px 62px 48px",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            inset: 24,
-            display: "flex",
-            border: "1px solid rgba(16,17,18,0.09)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: 24,
-            left: 24,
-            width: 188,
-            height: 4,
-            display: "flex",
-            backgroundColor: theme.accent,
-          }}
-        />
-
-        <div
-          style={{
-            position: "relative",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            height: 48,
-          }}
-          >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt="ScripticX"
-              src={logoWordmarkDataUrl}
-              width={168}
-              height={34}
-            />
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              borderLeft: `3px solid ${theme.accent}`,
-              paddingLeft: 13,
-              color: "rgba(16,17,18,0.52)",
-              fontSize: 14,
-              letterSpacing: "0.11em",
-              textTransform: "uppercase",
-            }}
-          >
-            {section}
-          </div>
-        </div>
-
-        <div
-          style={{
-            position: "relative",
-            display: "flex",
-            flex: 1,
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div
-            style={{
-              width: "72%",
-              display: "flex",
-              flexDirection: "column",
-              paddingRight: 40,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                maxWidth: 790,
-                fontSize: titleSize,
-                fontWeight: 700,
-                lineHeight: 1.02,
-                letterSpacing: "-0.047em",
-              }}
-            >
-              {title}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                maxWidth: 735,
-                marginTop: 24,
-                color: "rgba(16,17,18,0.56)",
-                fontSize: 21,
-                lineHeight: 1.42,
-                letterSpacing: "-0.012em",
-              }}
-            >
-              {description}
-            </div>
-          </div>
-
-          <div
-            style={{
-              width: 274,
-              height: 286,
-              display: "flex",
-              position: "relative",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                top: 8,
-                right: 2,
-                width: 218,
-                height: 218,
-                display: "flex",
-                border: "1px solid rgba(16,17,18,0.12)",
-                borderRadius: 28,
-                transform: "rotate(7deg)",
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                left: 7,
-                bottom: 10,
-                width: 218,
-                height: 218,
-                display: "flex",
-                border: `1px solid ${theme.line}`,
-                borderRadius: 28,
-                backgroundColor: theme.tint,
-                transform: "rotate(-5deg)",
-              }}
-            />
-            <div
-              style={{
-                position: "relative",
-                width: 206,
-                height: 206,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                border: "1px solid rgba(16,17,18,0.12)",
-                borderRadius: 25,
-                backgroundColor: "rgba(255,255,255,0.88)",
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="" src={logoDataUrl} width={146} height={104} />
-            </div>
-            <div
-              style={{
-                position: "absolute",
-                right: 0,
-                bottom: 24,
-                width: 74,
-                height: 9,
-                display: "flex",
-                backgroundColor: theme.accent,
-              }}
-            />
-          </div>
-        </div>
-
-        <div
-          style={{
-            position: "relative",
-            height: 42,
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            borderTop: "1px solid rgba(16,17,18,0.1)",
-            paddingTop: 18,
-            color: "rgba(16,17,18,0.43)",
-            fontSize: 14,
-          }}
-        >
-          <span style={{ letterSpacing: "0.02em" }}>Practice deliberately.</span>
-          <span>{displayPath}</span>
-        </div>
-      </div>
-    ),
-    {
-      width: 1200,
-      height: 630,
-      fonts: [
-        {
-          name: "Geist",
-          data: fontData,
-          style: "normal",
-          weight: 400,
-        },
-      ],
-      headers: {
-        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-      },
-    },
+  const { size, lines } = fit(ctx, title, 590, true);
+  const baseline =
+    (edge + 104) / 2 + size * (0.29 + (lines.length - 1) * 0.525);
+  ctx.fillStyle = colors.Ink;
+  lines.forEach((line, i) =>
+    ctx.fillText(line, 68, baseline - (lines.length - 1 - i) * size * 1.05),
   );
+  const last = lines[lines.length - 1];
+  const prefix = last.slice(0, last.lastIndexOf(" ") + 1);
+  const start = ctx.measureText(prefix).width;
+  ctx.save();
+  const descent = ctx.measureText(
+    last.slice(prefix.length),
+  ).actualBoundingBoxDescent;
+  ctx.translate(68 + start, baseline + Math.max(size * 0.12, descent + 3));
+  ctx.scale((ctx.measureText(last).width - start) / 310, size / 70);
+  ctx.lineCap = "round";
+  ctx.strokeStyle = colors.Mint;
+  ctx.lineWidth = 6;
+  ctx.stroke(new Path2D(pencilLine));
+  ctx.restore();
+
+  if (intro) {
+    const description = fit(ctx, intro, art ? 607 : 640, false);
+    ctx.fillStyle = colors.Mist;
+    description.lines.forEach((line, i) =>
+      ctx.fillText(line, 72, edge + 58 + i * description.size * 1.32),
+    );
+  }
+  ctx.font = "25px CardBody";
+  ctx.letterSpacing = "0px";
+  ctx.fillStyle = colors.Leaf;
+  ctx.fillText("scripticx.org", 72, 577);
+
+  if (art) {
+    const scale = Math.min(455 / illustration.width, 415 / illustration.height);
+    const w = illustration.width * scale,
+      h = illustration.height * scale;
+    ctx.drawImage(illustration, 925 - w / 2, edge - h * 0.85, w, h);
+  } else {
+    ctx.drawImage(illustration, 681, 181, 445, 445);
+    ctx.translate(824, 483);
+    ctx.rotate(-0.12);
+    ctx.fillStyle = colors.Leaf;
+    ctx.fill(
+      new Path2D(
+        "M-28 -29H28Q38 -29 38 -19V19Q38 29 28 29H-28Q-38 29 -38 19V-19Q-38 -29 -28 -29",
+      ),
+    );
+    ctx.drawImage(mark, -23, -16, 46, 32);
+  }
+
+  return new Response(new Uint8Array(await canvas.encode("png")), {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+    },
+  });
 }

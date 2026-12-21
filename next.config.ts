@@ -5,6 +5,15 @@ import createMDX from "@next/mdx";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@napi-rs/canvas"],
+  outputFileTracingIncludes: {
+    "/api/social-image": [
+      "./node_modules/geist/dist/fonts/geist-sans/Geist-{Black,Regular}.ttf",
+      "./public/brand/**/*.svg",
+      "./public/logo-text.svg",
+      "./public/logoSCX.svg",
+    ],
+  },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
 };
 

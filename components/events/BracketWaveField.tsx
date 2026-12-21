@@ -2,48 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type BracketGlyph = "{" | "[" | "(" | "<" | ">" | ")" | "]" | "}";
-
-const glyphs: Record<BracketGlyph, readonly string[]> = {
-  "{": ["00110", "01000", "01000", "10000", "01000", "01000", "00110"],
-  "[": ["11100", "10000", "10000", "10000", "10000", "10000", "11100"],
-  "(": ["00110", "01000", "10000", "10000", "10000", "01000", "00110"],
-  "<": ["00010", "00100", "01000", "10000", "01000", "00100", "00010"],
-  ">": ["01000", "00100", "00010", "00001", "00010", "00100", "01000"],
-  ")": ["01100", "00010", "00001", "00001", "00001", "00010", "01100"],
-  "]": ["00111", "00001", "00001", "00001", "00001", "00001", "00111"],
-  "}": ["01100", "00010", "00010", "00001", "00010", "00010", "01100"],
-};
-
-const motif: readonly BracketGlyph[] = [
-  "{",
-  "{",
-  "[",
-  "[",
-  "(",
-  "(",
-  "<",
-  "<",
-  ">",
-  ">",
-  ")",
-  ")",
-  "]",
-  "]",
-  "}",
-  "}",
-];
-
-const glyphPixels = Object.fromEntries(
-  Object.entries(glyphs).map(([glyph, rows]) => [
-    glyph,
-    rows.flatMap((row, rowIndex) =>
-      [...row].flatMap((pixel, columnIndex) =>
-        pixel === "1" ? [[columnIndex, rowIndex] as const] : [],
-      ),
-    ),
-  ]),
-);
+import { type BracketGlyph, glyphPixels, motif } from "@/lib/bracket-glyphs";
 
 function modulo(value: number, divisor: number) {
   return ((value % divisor) + divisor) % divisor;

@@ -1,3 +1,5 @@
+export const pencilLine = "M4 13Q116 -1 298 7Q188 5 140 16";
+
 export type PencilStroke = "line" | "circle" | "wave";
 
 export function PencilMark({ children, stroke = "line" }: { children: string; stroke?: PencilStroke }) {
@@ -15,7 +17,7 @@ export function PencilMark({ children, stroke = "line" }: { children: string; st
         ) : stroke === "wave" ? (
           <path d="M4 13Q44 -1 72 9T143 9T214 9T306 5" strokeWidth="6" />
         ) : (
-          <path d="M4 13Q116 -1 298 7Q188 5 140 16" strokeWidth="6" />
+          <path d={pencilLine} strokeWidth="6" />
         )}
       </svg>
     </span>
